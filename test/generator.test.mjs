@@ -132,3 +132,18 @@ test('expression analysis and display symbols', () => {
   assert.equal(autoSymbol('R0'), 'R_0');
   assert.equal(autoSymbol('lam'), 'λ');
 });
+
+test('the plot gallery covers every library model with its current values (run `npm run gallery` to update)', () => {
+  const gallery = JSON.parse(fs.readFileSync(path.join(root, 'src', 'data', 'gallery.json'), 'utf8'));
+  assert.deepEqual(Object.keys(gallery.models).sort(), LIBRARY.map((m) => m.id).sort());
+  for (const m of LIBRARY) {
+    const g = gallery.models[m.id];
+    assert.ok(g.plots.length >= 1, `${m.id}: no plots`);
+    g.plots.forEach((f) => assert.ok(fs.existsSync(path.join(root, 'public', 'gallery', f)), `${m.id}: missing ${f}`));
+    assert.deepEqual(Object.keys(g.param), m.parameters.map((p) => p.name), `${m.id}: parameters changed`);
+    assert.deepEqual(Object.keys(g.init), m.compartments.map((c) => c.name), `${m.id}: compartments changed`);
+    m.parameters.forEach((p) => {
+      if (!Number.isNaN(Number(p.value))) assert.equal(g.param[p.name], Number(p.value), `${m.id}: ${p.name} changed`);
+    });
+  }
+});

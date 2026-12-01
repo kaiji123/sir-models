@@ -1,0 +1,3562 @@
+{
+  "R": "R version 4.6.1 (2026-06-24 ucrt)",
+  "deSolve": "1.42",
+  "models": {
+    "amr_bonhoeffer": {
+      "plots": [
+        "amr_bonhoeffer-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "lambda_in": 100,
+        "d_x": 1,
+        "c_inf": 1.5,
+        "b_tr": 0.05,
+        "h_max": 1,
+        "f_tr": 0.5,
+        "s_res": 0.001,
+        "r_w": 0,
+        "r_r": 0.1
+      },
+      "init": {
+        "X": 99,
+        "Yw": 1,
+        "Yr": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 100,
+        "n": 1001
+      }
+    },
+    "amr_hospital_lipsitch": {
+      "plots": [
+        "amr_hospital_lipsitch-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "mu_d": 0.1,
+        "m_s": 0.1,
+        "m_r": 0.01,
+        "beta_s": 1,
+        "beta_r": 1,
+        "tau1": 0.1,
+        "tau2": 0.05,
+        "gamma": 0.03
+      },
+      "init": {
+        "X": 90,
+        "Sc": 9,
+        "Rc": 1
+      },
+      "times": {
+        "from": 0,
+        "to": 365,
+        "n": 731
+      }
+    },
+    "asf_wild_boar_carcass": {
+      "plots": [
+        "asf_wild_boar_carcass-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "beta_dir": 0.3,
+        "beta_car": 0.05,
+        "sigma": 0.25,
+        "gamma": 0.2,
+        "cfr": 0.95,
+        "decay_c": 0.01111111111,
+        "remove_c": 0,
+        "bb": 0.004,
+        "mub": 0.002,
+        "hunt": 0,
+        "Kb": 2000
+      },
+      "init": {
+        "S": 2000,
+        "E": 0,
+        "Ii": 2,
+        "R": 0,
+        "Cr": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 1094,
+        "n": 548
+      }
+    },
+    "bluetongue_gubbins2008": {
+      "plots": [
+        "bluetongue_gubbins2008-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "T_mean": 15,
+        "T_amp": 7,
+        "t_shift": 110,
+        "b_vh": 0.9,
+        "p_hv": 0.05,
+        "phi_c": 0.75,
+        "r_cow": 0.0485,
+        "r_sh": 0.0625,
+        "d_sh": 0.006,
+        "k_eip": 3
+      },
+      "init": {
+        "Scow": 199,
+        "Icow": 1,
+        "Rcow": 0,
+        "Ssh": 800,
+        "Ish": 0,
+        "Rsh": 0,
+        "Sv": 100000,
+        "Ev1": 0,
+        "Ev2": 0,
+        "Ev3": 0,
+        "Iv": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 365,
+        "n": 731
+      }
+    },
+    "brucellosis_sheep_human_environment": {
+      "plots": [
+        "brucellosis_sheep_human_environment-1.png",
+        "brucellosis_sheep_human_environment-2.png"
+      ],
+      "hmax": null,
+      "param": {
+        "As": 250000,
+        "mu_s": 0.4,
+        "beta_ss": 2e-7,
+        "beta_sw": 0.000001,
+        "sigma_s": 2,
+        "nu_s": 0,
+        "wane_s": 0.5,
+        "shed": 15,
+        "decay": 3,
+        "disinf": 0,
+        "beta_hs": 1e-8,
+        "beta_hw": 1e-8,
+        "sigma_h": 4,
+        "chron": 1,
+        "gamma_a": 2,
+        "gamma_c": 0.4,
+        "mu_h": 0.006
+      },
+      "init": {
+        "Ss": 1000000,
+        "Es": 10000,
+        "Is": 1000,
+        "Vs": 0,
+        "W": 1000,
+        "Sh": 2000000,
+        "Eh": 0,
+        "Iah": 0,
+        "Ich": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 30,
+        "n": 601
+      }
+    },
+    "btb_cattle_badger": {
+      "plots": [
+        "btb_cattle_badger-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "beta_cc": 0.4,
+        "beta_bc": 0.02,
+        "beta_bb": 0.6,
+        "beta_cb": 0.002,
+        "sigma_c": 2,
+        "test": 1,
+        "mu_c": 0.25,
+        "sigma_b": 1.5,
+        "mu_b": 0.3,
+        "alpha_b": 0.2,
+        "cull_b": 0,
+        "perturb": 0
+      },
+      "init": {
+        "Sc": 10000,
+        "Ec": 0,
+        "Ic": 10,
+        "Sb": 1000,
+        "Eb": 0,
+        "Ib": 20,
+        "CRc": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 40,
+        "n": 801
+      }
+    },
+    "carrier": {
+      "plots": [
+        "carrier-1.png",
+        "carrier-2.png"
+      ],
+      "hmax": null,
+      "param": {
+        "beta": 4,
+        "eps": 0.1,
+        "gamma": 6,
+        "q": 0.1,
+        "gammaC": 0.025,
+        "mu": 0.01428571429
+      },
+      "init": {
+        "S": 99000,
+        "I": 10,
+        "C": 990,
+        "R": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 150,
+        "n": 1501
+      }
+    },
+    "chagas_household_cohen2001": {
+      "plots": [
+        "chagas_household_cohen2001-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "a_b": 0.1429,
+        "w_hum": 1,
+        "w_dog": 2.5,
+        "w_chk": 1,
+        "N_chk": 5,
+        "p_vh": 0.00058,
+        "p_vg": 0.001,
+        "p_hv": 0.05,
+        "p_gv": 0.49,
+        "mu_hum": 0.0000457,
+        "mu_dog": 0.000913,
+        "r_bug": 0.02,
+        "mu_bug": 0.005,
+        "K_bug": 1000
+      },
+      "init": {
+        "Hs": 5,
+        "Hi": 0,
+        "Gs": 1.9,
+        "Gi": 0.1,
+        "Vs": 990,
+        "Vi": 10
+      },
+      "times": {
+        "from": 0,
+        "to": 7300,
+        "n": 731
+      }
+    },
+    "chikungunya_yakob2013_reunion": {
+      "plots": [
+        "chikungunya_yakob2013_reunion-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "beta1": 0.14,
+        "beta2": 0.4,
+        "lat_h": 0.5,
+        "lat_v": 0.5,
+        "omega": 0.25,
+        "phi_s": 0.97,
+        "gam_h": 0.25,
+        "mu_v": 0.05
+      },
+      "init": {
+        "Sh": 785000,
+        "Eh": 0,
+        "Ish": 10,
+        "Iah": 0,
+        "Rh": 0,
+        "Xv": 1000000,
+        "Yv": 0,
+        "Zv": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 365,
+        "n": 731
+      }
+    },
+    "chlamydia_seirs_screening_althaus": {
+      "plots": [
+        "chlamydia_seirs_screening_althaus-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "cp": 0.002739726027,
+        "beta_mf": 0.3,
+        "beta_fm": 0.3,
+        "sig_inc": 0.07142857143,
+        "p_sym_f": 0.1,
+        "p_sym_m": 0.2,
+        "d_af": 433,
+        "d_am": 433,
+        "d_s": 30,
+        "w_imm": 0.002739726027,
+        "scr_f": 0.0005479452055,
+        "scr_m": 0.0001369863014
+      },
+      "init": {
+        "Sf": 0.95,
+        "Ef": 0,
+        "Iaf": 0.05,
+        "Isf": 0,
+        "Rf": 0,
+        "Sm": 0.95,
+        "Em": 0,
+        "Iam": 0.05,
+        "Ism": 0,
+        "Rm": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 3650,
+        "n": 731
+      }
+    },
+    "cholera_andrews_basu2011": {
+      "plots": [
+        "cholera_andrews_basu2011-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "beta_w": 1,
+        "beta_h": 0.1,
+        "kap_w": 1000000,
+        "p_sym": 0.2,
+        "rel_a": 0.1,
+        "gam_c": 0.2,
+        "cfr_rate": 0.002,
+        "xi_w": 10,
+        "del_w": 0.033,
+        "omega_r": 0.0009132420091,
+        "nu_v": 0,
+        "eff_v": 0.65,
+        "omega_v": 0.0009132420091,
+        "red_w": 0.001436,
+        "t_int": 120
+      },
+      "init": {
+        "S": 9,
+        "I": 1000,
+        "A": 0,
+        "R": 0,
+        "V": 0,
+        "W": 1000
+      },
+      "times": {
+        "from": 0,
+        "to": 300,
+        "n": 601
+      }
+    },
+    "cholera_codeco2001": {
+      "plots": [
+        "cholera_codeco2001-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "mu_h": 0.0001,
+        "a": 1,
+        "K": 1000000,
+        "r": 0.2,
+        "nb_mb": -0.33,
+        "e": 10
+      },
+      "init": {
+        "S": 9999,
+        "I": 1,
+        "R": 0,
+        "B": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 730,
+        "n": 731
+      }
+    },
+    "cholera_siwr": {
+      "plots": [
+        "cholera_siwr-1.png",
+        "cholera_siwr-2.png"
+      ],
+      "hmax": null,
+      "param": {
+        "betaI": 0.1,
+        "betaW": 0.4,
+        "gamma": 0.2,
+        "xi": 0.03333333333
+      },
+      "init": {
+        "S": 9990,
+        "I": 10,
+        "R": 0,
+        "W": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 200,
+        "n": 401
+      }
+    },
+    "chytrid_amphibian_zoospore": {
+      "plots": [
+        "chytrid_amphibian_zoospore-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "beta_hh": 0.0001,
+        "beta_z": 1e-7,
+        "alpha_z": 0.02,
+        "mu_z": 0.0003424657534,
+        "bz": 0.0003424657534,
+        "Kz": 1000,
+        "prod": 100,
+        "rz": 0.1,
+        "phi": 0.00001,
+        "clear_z": 0.1,
+        "rec": 0
+      },
+      "init": {
+        "S": 1000,
+        "Ii": 5,
+        "Zs": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 3650,
+        "n": 731
+      }
+    },
+    "covid_kucharski2020": {
+      "plots": [
+        "covid_kucharski2020-1.png"
+      ],
+      "hmax": "0.2",
+      "param": {
+        "inc_per": 5.2,
+        "inf_per": 2.9,
+        "rep_delay": 6.1,
+        "R_pre": 2.35,
+        "R_post": 1.05,
+        "t_switch": 23,
+        "p_rep": 1
+      },
+      "init": {
+        "S": 11000000,
+        "E1": 20,
+        "E2": 0,
+        "I1": 10,
+        "I2": 0,
+        "Rm": 0,
+        "Qr": 0,
+        "Cr": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 120,
+        "n": 601
+      }
+    },
+    "covid_sepiar": {
+      "plots": [
+        "covid_sepiar-1.png",
+        "covid_sepiar-2.png"
+      ],
+      "hmax": null,
+      "param": {
+        "R0": 2.5,
+        "sigma": 0.3333333333,
+        "delta": 0.5,
+        "gamma": 0.2,
+        "ps": 0.6,
+        "rP": 1,
+        "rA": 0.5
+      },
+      "init": {
+        "S": 999990,
+        "E": 10,
+        "P": 0,
+        "Is": 0,
+        "Ia": 0,
+        "R": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 300,
+        "n": 601
+      }
+    },
+    "covid_sidarthe": {
+      "plots": [
+        "covid_sidarthe-1.png"
+      ],
+      "hmax": "0.5",
+      "param": {
+        "Npop": 60000000,
+        "zeta": 0.125,
+        "lambda_h": 0.034,
+        "eta": 0.125,
+        "rho_h": 0.034,
+        "theta": 0.371,
+        "mu_t": 0.012,
+        "kappa_h": 0.017,
+        "nu_t": 0.027,
+        "xi_h": 0.017,
+        "tau_t": 0.003,
+        "sigma_h": 0.017
+      },
+      "init": {
+        "S": 59999777,
+        "Iu": 200,
+        "Dg": 20,
+        "A": 1,
+        "Rd": 2,
+        "Th": 0,
+        "H": 0,
+        "Ex": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 300,
+        "n": 601
+      }
+    },
+    "covid_vax_waning": {
+      "plots": [
+        "covid_vax_waning-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "R0_eff": 3,
+        "sig_lat": 0.3333333333,
+        "g_rec": 0.2,
+        "p_hosp": 0.02,
+        "h_rec": 0.125,
+        "p_die": 0.15,
+        "vac_rate": 0.005,
+        "ve_V": 0.8,
+        "ve_W": 0.3,
+        "vh_red": 0.8,
+        "wane_V": 0.008333333333,
+        "wane_R": 0.005555555556,
+        "boost_rate": 0.002
+      },
+      "init": {
+        "S": 700000,
+        "V": 0,
+        "Wv": 0,
+        "E": 100,
+        "Ip": 100,
+        "Hc": 0,
+        "R": 300000,
+        "Dead": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 730,
+        "n": 731
+      }
+    },
+    "crypto_oocyst": {
+      "plots": [
+        "crypto_oocyst-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "exp_c": 1,
+        "vol_d": 1,
+        "r_dose": 0.004,
+        "gam_c": 0.07142857143,
+        "sh_vol": 0.0002,
+        "mu_o": 0.05,
+        "omega_c": 0.002739726027,
+        "mu_h": 0.00003913894325,
+        "rem_t": 0
+      },
+      "init": {
+        "S": 9990,
+        "I": 10,
+        "R": 0,
+        "Oc": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 3,
+        "n": 601
+      }
+    },
+    "cwd_deer_environmental": {
+      "plots": [
+        "cwd_deer_environmental-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "beta_dir": 0.0008,
+        "beta_env": 0.0002,
+        "alpha": 0.55,
+        "mu": 0.15,
+        "bdeer": 0.35,
+        "Kd": 1500,
+        "shed": 1,
+        "carc": 10,
+        "decay_e": 0.05,
+        "harvest": 0
+      },
+      "init": {
+        "S": 1000,
+        "Ii": 1,
+        "Ev": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 100,
+        "n": 1001
+      }
+    },
+    "dengue_two_serotype": {
+      "plots": [
+        "dengue_two_serotype-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "a_bite": 0.5,
+        "p_vh": 0.5,
+        "p_hv": 0.5,
+        "gam_h": 0.1429,
+        "mu_h": 0.000042,
+        "mu_v": 0.0714,
+        "A_v": 1428,
+        "x_sec": 1
+      },
+      "init": {
+        "Sh": 9989,
+        "I1": 10,
+        "I2": 1,
+        "R1": 0,
+        "R2": 0,
+        "I12": 0,
+        "I21": 0,
+        "Rh": 0,
+        "Sv": 20000,
+        "Iv1": 0,
+        "Iv2": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 3650,
+        "n": 731
+      }
+    },
+    "dengue_vector": {
+      "plots": [
+        "dengue_vector-1.png",
+        "dengue_vector-2.png"
+      ],
+      "hmax": null,
+      "param": {
+        "a": 0.5,
+        "bh": 0.4,
+        "bv": 0.4,
+        "sigmaH": 0.1818181818,
+        "gammaH": 0.2,
+        "sigmaV": 0.1,
+        "muV": 0.07142857143
+      },
+      "init": {
+        "Sh": 99990,
+        "Eh": 0,
+        "Ih": 10,
+        "Rh": 0,
+        "Sv": 200000,
+        "Ev": 0,
+        "Iv": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 365,
+        "n": 731
+      }
+    },
+    "ebola": {
+      "plots": [
+        "ebola-1.png",
+        "ebola-2.png"
+      ],
+      "hmax": null,
+      "param": {
+        "betaI": 0.3,
+        "betaH": 0.05,
+        "betaF": 0.4,
+        "alpha": 0.1428571429,
+        "theta": 0.5,
+        "delta": 0.7,
+        "gammaH": 0.2,
+        "gammaD": 0.1041666667,
+        "gammaI": 0.1,
+        "gammaDH": 0.2173913043,
+        "gammaIH": 0.2,
+        "gammaF": 0.5
+      },
+      "init": {
+        "S": 99999,
+        "E": 1,
+        "I": 0,
+        "H": 0,
+        "Fu": 0,
+        "R": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 300,
+        "n": 601
+      }
+    },
+    "ebola_chowell_2004": {
+      "plots": [
+        "ebola_chowell_2004-1.png",
+        "ebola_chowell_2004-2.png"
+      ],
+      "hmax": "0.5",
+      "param": {
+        "beta0": 0.33,
+        "q": 0.98,
+        "tau": 130,
+        "k": 0.1887,
+        "gamma": 0.1783,
+        "cfr": 0.67
+      },
+      "init": {
+        "S": 5364500,
+        "E": 0,
+        "I": 1,
+        "R": 0,
+        "D": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 250,
+        "n": 501
+      }
+    },
+    "ebola_rivers_2014_intervention": {
+      "plots": [
+        "ebola_rivers_2014_intervention-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "beta_i": 0.16,
+        "beta_h": 0.062,
+        "beta_f": 0.489,
+        "alpha": 0.09090909091,
+        "theta": 0.248,
+        "gamma_h": 0.2427184466,
+        "gamma_i": 0.1,
+        "gamma_d": 0.125,
+        "gamma_dh": 0.1666666667,
+        "gamma_f": 0.4975124378,
+        "cfr": 0.7,
+        "nu": 0,
+        "eff": 0.9
+      },
+      "init": {
+        "S": 1000000,
+        "E": 0,
+        "I": 10,
+        "H": 0,
+        "Fn": 0,
+        "R": 0,
+        "V": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 365,
+        "n": 731
+      }
+    },
+    "flu_arino2008_antiviral": {
+      "plots": [
+        "flu_arino2008_antiviral-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "k_lat": 0.526,
+        "k_latT": 0.526,
+        "alpha_r": 0.244,
+        "eta_r": 0.244,
+        "alpha_T": 0.323,
+        "eta_T": 0.323,
+        "p_sym": 0.667,
+        "tau_av": 0.4,
+        "f_rec": 0.98,
+        "fT_rec": 1,
+        "eps_L": 0,
+        "delta_a": 0.5,
+        "phi_L": 1.61,
+        "phi_I": 1.61,
+        "phi_A": 1.61,
+        "theta_L": 0.0179,
+        "theta_I": 0.0179,
+        "theta_A": 0.0179,
+        "sig_S": 0.7,
+        "sig_L": 0.2,
+        "sig_I": 0.2,
+        "sig_A": 0.2,
+        "q_w": 0.4,
+        "b0": 0.581,
+        "g_vac": 0
+      },
+      "init": {
+        "S": 1,
+        "ST": 1988,
+        "L": 0,
+        "LT": 0,
+        "Ip": 12,
+        "IpT": 0,
+        "A": 0,
+        "AT": 0,
+        "R": 0,
+        "Dead": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 200,
+        "n": 1001
+      }
+    },
+    "flu_seasonal_vax": {
+      "plots": [
+        "flu_seasonal_vax-1.png"
+      ],
+      "hmax": "5",
+      "param": {
+        "R0_base": 1.3,
+        "g_rec": 0.25,
+        "amp": 0.2,
+        "t_peak": 15,
+        "two_pi": 6.283185,
+        "omega_R": 0.001369863014,
+        "omega_V": 0.004166666667,
+        "cov": 0.45,
+        "ve": 0.5,
+        "camp_start": 274,
+        "camp_len": 60,
+        "mu": 0.000039
+      },
+      "init": {
+        "S": 600000,
+        "Ip": 100,
+        "R": 400000,
+        "V": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 3650,
+        "n": 731
+      }
+    },
+    "gonorrhoea_amr_whittles": {
+      "plots": [
+        "gonorrhoea_amr_whittles-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "theta": 5.2,
+        "psi": 0.63,
+        "sig_inc": 77,
+        "nu": 1.8,
+        "alpha_r": 1.8,
+        "mu_t": 136,
+        "rho": 53,
+        "phi_f": 0.83,
+        "pi_cef": 0.3
+      },
+      "init": {
+        "S": 600000,
+        "Us": 0,
+        "Es": 0,
+        "As": 618,
+        "Tsc": 0,
+        "Tso": 0,
+        "Ur": 0,
+        "Er": 0,
+        "Ar": 49,
+        "Trc": 0,
+        "Tro": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 10,
+        "n": 1001
+      }
+    },
+    "gonorrhoea_core_group_hethcote_yorke": {
+      "plots": [
+        "gonorrhoea_core_group_hethcote_yorke-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "cp_c": 20,
+        "cp_n": 1,
+        "b_mf": 0.5,
+        "b_fm": 0.25,
+        "dur_m": 0.05,
+        "dur_f": 0.25,
+        "eps_mix": 0.6
+      },
+      "init": {
+        "Sm_c": 0.019,
+        "Im_c": 0.001,
+        "Sm_n": 0.98,
+        "Im_n": 0,
+        "Sf_c": 0.019,
+        "If_c": 0.001,
+        "Sf_n": 0.98,
+        "If_n": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 20,
+        "n": 1001
+      }
+    },
+    "h5n1_poultry_human_iwami": {
+      "plots": [
+        "h5n1_poultry_human_iwami-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "ca": 1000,
+        "mu_a": 0.002,
+        "beta_a": 0.00002,
+        "delta_a": 0.4,
+        "cull": 0,
+        "ch": 100,
+        "mu_h": 0.00003913894325,
+        "beta_ah": 1e-8,
+        "beta_m": 2e-7,
+        "nu": 0.0001,
+        "delta_i": 0.5,
+        "delta_m": 0.1,
+        "gamma_m": 0.1428571429
+      },
+      "init": {
+        "Sa": 100000,
+        "Ia": 10,
+        "S": 1000000,
+        "Ii": 0,
+        "Im": 0,
+        "R": 0,
+        "D": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 365,
+        "n": 731
+      }
+    },
+    "hbv_carrier_vaccination": {
+      "plots": [
+        "hbv_carrier_vaccination-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "beta_h": 0.95,
+        "eps_c": 0.16,
+        "gam_a": 4,
+        "q_c": 0.0886,
+        "gam_c": 0.025,
+        "pv": 0.11,
+        "pc0": 0.885,
+        "mu": 0.00693,
+        "mu_c": 0.002,
+        "vax": 0,
+        "w_v": 0.1
+      },
+      "init": {
+        "S": 0.6,
+        "Ac": 0.01,
+        "Cr": 0.09,
+        "R": 0.3,
+        "V": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 100,
+        "n": 1001
+      }
+    },
+    "hcv_neumann_interferon": {
+      "plots": [
+        "hcv_neumann_interferon-1.png"
+      ],
+      "hmax": "0.05",
+      "param": {
+        "sh": 100000,
+        "dh": 0.01,
+        "beta": 1e-7,
+        "delta": 0.14,
+        "p": 100,
+        "cV": 6.2,
+        "eta": 0.95,
+        "eps": 0,
+        "tau_rx": 0,
+        "tau_lag": 0.3
+      },
+      "init": {
+        "Tc": 10000000,
+        "Ii": 1000000,
+        "V": 1000000
+      },
+      "times": {
+        "from": 0,
+        "to": 28,
+        "n": 561
+      }
+    },
+    "hcv_pwid_treatment_martin": {
+      "plots": [
+        "hcv_pwid_treatment_martin-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "pi_inf": 0.2,
+        "Pi_h": 3.6,
+        "kappa": 0.8571428571,
+        "f_high": 0.33,
+        "delta_c": 0.26,
+        "psi_a": 2,
+        "mu1": 0.09090909091,
+        "mu2": 0.01,
+        "phi_tx": 8,
+        "omega": 4.333333333,
+        "alpha_svr": 0.9
+      },
+      "init": {
+        "X0": 503,
+        "A0": 5,
+        "Ch0": 150,
+        "Tx0": 0,
+        "Fail0": 12,
+        "X1": 230,
+        "A1": 5,
+        "Ch1": 90,
+        "Tx1": 0,
+        "Fail1": 5
+      },
+      "times": {
+        "from": 0,
+        "to": 30,
+        "n": 601
+      }
+    },
+    "hiv_art_tasp_granich": {
+      "plots": [
+        "hiv_art_tasp_granich-1.png"
+      ],
+      "hmax": "0.05",
+      "param": {
+        "lambda0": 0.6,
+        "alpha_h": 4,
+        "n_h": 1,
+        "rho_p": 0.4,
+        "rho_a": 0.1,
+        "eps_art": 0.01,
+        "tau": 1,
+        "dropout": 0.015,
+        "mu": 0.02,
+        "t_start": 10
+      },
+      "init": {
+        "S": 0.85,
+        "I1": 0.04,
+        "I2": 0.04,
+        "I3": 0.04,
+        "I4": 0.03,
+        "A1": 0,
+        "A2": 0,
+        "A3": 0,
+        "A4": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 50,
+        "n": 1001
+      }
+    },
+    "hiv_core_noncore_mixing": {
+      "plots": [
+        "hiv_core_noncore_mixing-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "cp_h": 10,
+        "cp_l": 1,
+        "beta_p": 0.05,
+        "eps_mix": 0.5,
+        "nu_i": 0.1,
+        "delta_y": 1,
+        "tau": 0.2,
+        "eps_art": 0.04,
+        "mu": 0.03,
+        "f_h": 0.05
+      },
+      "init": {
+        "S_h": 0.049,
+        "I_h": 0.001,
+        "Y_h": 0,
+        "A_h": 0,
+        "S_l": 0.95,
+        "I_l": 0,
+        "Y_l": 0,
+        "A_l": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 60,
+        "n": 601
+      }
+    },
+    "hiv_ctl_nowak_bangham": {
+      "plots": [
+        "hiv_ctl_nowak_bangham-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "lam": 10,
+        "dT": 0.1,
+        "beta": 0.002,
+        "aI": 0.5,
+        "pz": 1,
+        "kv": 50,
+        "uV": 5,
+        "cz": 0.1,
+        "bz": 0.05
+      },
+      "init": {
+        "Tc": 1000,
+        "Ii": 0,
+        "V": 0.001,
+        "Zc": 1
+      },
+      "times": {
+        "from": 0,
+        "to": 200,
+        "n": 1001
+      }
+    },
+    "hiv_prep_msm": {
+      "plots": [
+        "hiv_prep_msm-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "cp": 5,
+        "beta_c": 0.1,
+        "ra": 10,
+        "sig_a": 4,
+        "eff_prep": 0.86,
+        "eps_art": 0,
+        "kappa_p": 0.2,
+        "omega_p": 0.5,
+        "tau_d": 0.5,
+        "tau_a": 2,
+        "nu_d": 0.1,
+        "mu": 0.03,
+        "tau_p": 4
+      },
+      "init": {
+        "S": 0.88,
+        "Sp": 0,
+        "Ia": 0.005,
+        "Ic": 0.06,
+        "Dx": 0.02,
+        "Av": 0.035
+      },
+      "times": {
+        "from": 0,
+        "to": 30,
+        "n": 601
+      }
+    },
+    "hiv_stages": {
+      "plots": [
+        "hiv_stages-1.png",
+        "hiv_stages-2.png"
+      ],
+      "hmax": null,
+      "param": {
+        "cp": 2,
+        "b1": 0.1,
+        "b2": 0.02,
+        "b3": 0.05,
+        "k1": 4,
+        "k2": 0.1111111111,
+        "alpha": 0.5,
+        "mu": 0.02857142857
+      },
+      "init": {
+        "S": 99900,
+        "I1": 100,
+        "I2": 0,
+        "A": 0,
+        "D": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 50,
+        "n": 1001
+      }
+    },
+    "hiv_target_cell_therapy": {
+      "plots": [
+        "hiv_target_cell_therapy-1.png"
+      ],
+      "hmax": "0.1",
+      "param": {
+        "lam": 10,
+        "dT": 0.01,
+        "beta": 0.000024,
+        "delta": 0.5,
+        "p": 1000,
+        "cV": 3.07,
+        "eps_rt": 0,
+        "eps_pi": 0,
+        "tau_rx": 30
+      },
+      "init": {
+        "Tc": 1000,
+        "Ii": 0,
+        "V": 0.001
+      },
+      "times": {
+        "from": 0,
+        "to": 60,
+        "n": 601
+      }
+    },
+    "hpv_vaccination_simplified": {
+      "plots": [
+        "hpv_vaccination_simplified-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "cp": 2,
+        "beta_mf": 0.8,
+        "beta_fm": 0.7,
+        "clr_f": 1,
+        "clr_m": 1.5,
+        "p_imm_f": 0.5,
+        "p_imm_m": 0.2,
+        "w_nat": 0.1,
+        "w_vac": 0,
+        "vc_f": 0.7,
+        "vc_m": 0,
+        "ve": 0.9,
+        "mu": 0.03333333333
+      },
+      "init": {
+        "Sf": 0.9,
+        "If": 0.05,
+        "Rf": 0.05,
+        "Vf": 0,
+        "Sm": 0.9,
+        "Im": 0.05,
+        "Rm": 0.05,
+        "Vm": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 100,
+        "n": 1001
+      }
+    },
+    "hsv2_latent_reactivation": {
+      "plots": [
+        "hsv2_latent_reactivation-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "cp": 2,
+        "beta_p": 0.5,
+        "beta_r": 0.3,
+        "beta_l": 0.05,
+        "d_p": 0.05769230769,
+        "react": 4,
+        "d_r": 0.01369863014,
+        "mu": 0.03333333333,
+        "tx": 0
+      },
+      "init": {
+        "S": 0.8,
+        "Ip": 0.01,
+        "Lt": 0.17,
+        "Rc": 0.02
+      },
+      "times": {
+        "from": 0,
+        "to": 50,
+        "n": 1001
+      }
+    },
+    "htlv1_sexual_vertical": {
+      "plots": [
+        "htlv1_sexual_vertical-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "cp": 1,
+        "b_mf": 0.06,
+        "b_fm": 0.01,
+        "p_mtct": 0.2,
+        "dis": 0.001,
+        "mu": 0.02,
+        "mu_d": 0.5
+      },
+      "init": {
+        "Sf": 0.49,
+        "Hf": 0.01,
+        "Sm": 0.495,
+        "Hm": 0.005,
+        "Dz": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 200,
+        "n": 1001
+      }
+    },
+    "influenza_within_host_teiv": {
+      "plots": [
+        "influenza_within_host_teiv-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "beta": 0.000027,
+        "k": 4,
+        "delta": 2.4,
+        "p": 0.012,
+        "cV": 3,
+        "Tc0": 400000000
+      },
+      "init": {
+        "Tc": 400000000,
+        "I1": 0,
+        "I2": 0,
+        "V": 0.075
+      },
+      "times": {
+        "from": 0,
+        "to": 10,
+        "n": 1001
+      }
+    },
+    "leaky_vaccine": {
+      "plots": [
+        "leaky_vaccine-1.png",
+        "leaky_vaccine-2.png"
+      ],
+      "hmax": null,
+      "param": {
+        "beta": 0.4,
+        "gamma": 0.1428571429,
+        "eff": 0.6
+      },
+      "init": {
+        "S": 3999,
+        "V": 6000,
+        "I": 1,
+        "R": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 300,
+        "n": 301
+      }
+    },
+    "lepto_rodent_env": {
+      "plots": [
+        "lepto_rodent_env-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "b_r": 0.005555555556,
+        "K_r": 1000,
+        "mu_r": 0.002739726027,
+        "bd_r": 0.002,
+        "be_r": 0.05,
+        "sh_r": 1,
+        "del_b": 0.1,
+        "K_b": 1000,
+        "be_h": 0.0001,
+        "gam_h": 0.07142857143,
+        "cfr_h": 0.005,
+        "omega_h": 0.0005479452055,
+        "mu_h": 0.00003913894325
+      },
+      "init": {
+        "Sh": 9990,
+        "Ih": 0,
+        "Rh": 0,
+        "Sr": 900,
+        "Ir": 100,
+        "Bl": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 5,
+        "n": 1001
+      }
+    },
+    "lyme_tick_mouse": {
+      "plots": [
+        "lyme_tick_mouse-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "a_L": 0.0001,
+        "a_N": 0.0001,
+        "a_A": 0.005,
+        "Deer": 5,
+        "s_L": 0.3,
+        "s_N": 0.3,
+        "eps_egg": 1000,
+        "mu_L": 0.01,
+        "mu_L2": 0.000048,
+        "mu_N": 0.005,
+        "mu_A": 0.005,
+        "p_NM": 0.8,
+        "p_ML": 0.5,
+        "mu_m": 0.005,
+        "K_m": 100
+      },
+      "init": {
+        "L": 10000,
+        "Ns": 1000,
+        "Ni": 0,
+        "As": 100,
+        "Ai": 0,
+        "Ms": 95,
+        "Mi": 5
+      },
+      "times": {
+        "from": 0,
+        "to": 7300,
+        "n": 731
+      }
+    },
+    "malaria_chitnis2008_seirs_sei": {
+      "plots": [
+        "malaria_chitnis2008_seirs_sei-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "Lambda_h": 0.033,
+        "psi_h": 0.00011,
+        "psi_v": 0.13,
+        "sig_v": 0.5,
+        "sig_h": 19,
+        "bet_hv": 0.022,
+        "bet_vh": 0.48,
+        "bet_vh_r": 0.048,
+        "nu_h": 0.1,
+        "nu_v": 0.091,
+        "gam_h": 0.0035,
+        "delta_h": 0.00009,
+        "rho_h": 0.00055,
+        "mu1h": 0.000016,
+        "mu2h": 3e-7,
+        "mu1v": 0.033,
+        "mu2v": 0.00002
+      },
+      "init": {
+        "Sh": 500,
+        "Eh": 10,
+        "Ih": 10,
+        "Rh": 4,
+        "Sv": 4800,
+        "Ev": 30,
+        "Iv": 20
+      },
+      "times": {
+        "from": 0,
+        "to": 7300,
+        "n": 731
+      }
+    },
+    "malaria_superinfection_boosting": {
+      "plots": [
+        "malaria_superinfection_boosting-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "a_bite": 0.3,
+        "p_mh": 0.1,
+        "p_hm": 0.5,
+        "r_clear": 0.005,
+        "tau_imm": 1825,
+        "mu_h": 0.000055,
+        "mu_v": 0.1,
+        "nu_v": 0.1,
+        "m_ratio": 5
+      },
+      "init": {
+        "Sh": 990,
+        "Ih": 10,
+        "Rh": 0,
+        "Sv": 4950,
+        "Ev": 0,
+        "Iv": 50
+      },
+      "times": {
+        "from": 0,
+        "to": 7300,
+        "n": 731
+      }
+    },
+    "measles_mseir_2dose": {
+      "plots": [
+        "measles_mseir_2dose-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "R0_m": 15,
+        "sig_lat": 45.625,
+        "g_rec": 73,
+        "xi_m": 2,
+        "nu1": 1.5,
+        "nu2": 0.3,
+        "e1": 0.93,
+        "e2": 0.97,
+        "mu": 0.0133,
+        "N0": 1000000
+      },
+      "init": {
+        "M": 10000,
+        "S0": 50000,
+        "Sf": 10000,
+        "V": 600000,
+        "E": 10,
+        "Ip": 10,
+        "R": 330000
+      },
+      "times": {
+        "from": 0,
+        "to": 50,
+        "n": 1001
+      }
+    },
+    "meningo_carriage_trotter": {
+      "plots": [
+        "meningo_carriage_trotter-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "R0_c": 1.36,
+        "clr": 2,
+        "w_nat": 0.5,
+        "ve_c": 0.75,
+        "w_vac": 0.1,
+        "vac_rate": 0,
+        "p_vac": 0.9,
+        "ccr": 0.0001,
+        "mu": 0.0133,
+        "N0": 1000000
+      },
+      "init": {
+        "S": 600000,
+        "Ca": 10000,
+        "Rim": 390000,
+        "V": 0,
+        "Cases": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 30,
+        "n": 601
+      }
+    },
+    "mers_camel_human_hospital": {
+      "plots": [
+        "mers_camel_human_hospital-1.png",
+        "mers_camel_human_hospital-2.png"
+      ],
+      "hmax": null,
+      "param": {
+        "beta_cc": 0.25,
+        "gamma_c": 0.07142857143,
+        "mu_c": 0.0005479452055,
+        "wane_c": 0.001369863014,
+        "beta_ch": 2e-9,
+        "beta_com": 0.04,
+        "beta_hosp": 0.55,
+        "sigma": 0.1923076923,
+        "eta": 0.2,
+        "gamma_i": 0.1,
+        "gamma_h": 0.07692307692,
+        "cfr": 0.4
+      },
+      "init": {
+        "Sc": 9000,
+        "Ic": 1000,
+        "Rc": 0,
+        "S": 1000000,
+        "E": 0,
+        "Ii": 0,
+        "Hh": 0,
+        "R": 0,
+        "D": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 400,
+        "n": 801
+      }
+    },
+    "mpox_human_animal_reservoir": {
+      "plots": [
+        "mpox_human_animal_reservoir-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "br": 0.004,
+        "mu_r": 0.004,
+        "beta_rr": 0.15,
+        "sigma_r": 0.1428571429,
+        "gamma_r": 0.04761904762,
+        "beta_rh": 0.000002,
+        "beta_hh": 0.035,
+        "sigma_h": 0.1176470588,
+        "gamma_h": 0.04761904762,
+        "cfr": 0.035,
+        "nu": 0,
+        "eps_v": 0.85,
+        "wane_v": 0.0001369863014,
+        "mu_h": 0.00004566210046,
+        "bh": 5
+      },
+      "init": {
+        "Sr": 10000,
+        "Er": 0,
+        "Ir": 100,
+        "S": 100000,
+        "V": 20000,
+        "E": 0,
+        "Ii": 0,
+        "R": 0,
+        "D": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 1824,
+        "n": 913
+      }
+    },
+    "msir": {
+      "plots": [
+        "msir-1.png",
+        "msir-2.png"
+      ],
+      "hmax": null,
+      "param": {
+        "beta": 700,
+        "delta": 2,
+        "gamma": 52.14285714,
+        "mu": 0.01428571429
+      },
+      "init": {
+        "M": 500,
+        "S": 9500,
+        "I": 10,
+        "R": 89990
+      },
+      "times": {
+        "from": 0,
+        "to": 60,
+        "n": 3001
+      }
+    },
+    "mumps_waning_lewnard": {
+      "plots": [
+        "mumps_waning_lewnard-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "R0_mu": 7,
+        "sig_lat": 21.47058824,
+        "g_rec": 45.625,
+        "p_vac": 0.92,
+        "w_vac": 0.03703703704,
+        "boost_v": 0,
+        "mu": 0.0133,
+        "N0": 1000000
+      },
+      "init": {
+        "S": 50000,
+        "E": 10,
+        "Ip": 10,
+        "R": 300000,
+        "V": 650000
+      },
+      "times": {
+        "from": 0,
+        "to": 100,
+        "n": 1001
+      }
+    },
+    "nipah_bat_pig_human": {
+      "plots": [
+        "nipah_bat_pig_human-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "beta_bb": 0.02,
+        "gamma_b": 0.07142857143,
+        "mu_b": 0.0003424657534,
+        "wane_b": 0.002739726027,
+        "beta_bp": 0.00005,
+        "beta_pp": 1.2,
+        "sigma_p": 0.1428571429,
+        "gamma_p": 0.1,
+        "mu_p": 0.005555555556,
+        "beta_ph": 0.000001,
+        "beta_hh": 0.02,
+        "beta_hosp": 0.15,
+        "sigma_h": 0.1111111111,
+        "eta_h": 0.25,
+        "gamma_h": 0.07142857143,
+        "cfr_h": 0.7
+      },
+      "init": {
+        "Sb": 9000,
+        "Ib": 100,
+        "Rb": 900,
+        "Sp": 10000,
+        "Ep": 0,
+        "Ip": 0,
+        "Rp": 0,
+        "Sh": 50000,
+        "Eh": 0,
+        "Ih": 0,
+        "Hh": 0,
+        "Rh": 0,
+        "Dh": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 730,
+        "n": 731
+      }
+    },
+    "norovirus_simmons2013": {
+      "plots": [
+        "norovirus_simmons2013-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "inc_d": 1,
+        "sym_d": 2,
+        "shed_d": 10,
+        "eps_ea": 0.05,
+        "theta_d": 1861.5,
+        "R0_nv": 1.7,
+        "mu_h": 0.00003913894325,
+        "N0": 100000
+      },
+      "init": {
+        "S": 30000,
+        "E": 0,
+        "I": 100,
+        "A": 0,
+        "R": 70000
+      },
+      "times": {
+        "from": 0,
+        "to": 30,
+        "n": 601
+      }
+    },
+    "pertussis_hethcote_mild": {
+      "plots": [
+        "pertussis_hethcote_mild-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "R0_p": 15,
+        "g_rec": 17.4,
+        "rel_m": 0.5,
+        "w_nat": 0.03333333333,
+        "w_vac": 0.1,
+        "p_vac": 0.9,
+        "mu": 0.0133,
+        "N0": 1000000
+      },
+      "init": {
+        "S": 50000,
+        "Ip": 50,
+        "R": 500000,
+        "V": 300000,
+        "W": 150000,
+        "Im": 50
+      },
+      "times": {
+        "from": 0,
+        "to": 100,
+        "n": 1001
+      }
+    },
+    "plague_keeling_gilligan2000": {
+      "plots": [
+        "plague_keeling_gilligan2000-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "r_R": 5,
+        "p_inh": 0.975,
+        "K_R": 2500,
+        "d_R": 0.2,
+        "bet_R": 4.7,
+        "a_s": 0.004,
+        "m_R": 20,
+        "g_R": 0.02,
+        "r_F": 20,
+        "K_F": 6.57,
+        "d_F": 10,
+        "bet_H": 0.01,
+        "mu_hum": 0.02,
+        "m_H": 26,
+        "g_H": 0.4
+      },
+      "init": {
+        "Srat": 2499,
+        "Irat": 1,
+        "Rrat": 0,
+        "Nf": 6.57,
+        "Ff": 0,
+        "Shum": 10000,
+        "Ihum": 0,
+        "Rhum": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 50,
+        "n": 1001
+      }
+    },
+    "pneumo_vt_nvt_lipsitch": {
+      "plots": [
+        "pneumo_vt_nvt_lipsitch-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "b_vt": 0.06,
+        "b_nvt": 0.055,
+        "clr": 0.02380952381,
+        "comp": 0.3,
+        "ve": 0.9,
+        "p_vac": 0.9,
+        "mu": 0.0005479452055,
+        "N0": 100000
+      },
+      "init": {
+        "X": 60000,
+        "Y1": 15000,
+        "Y2": 15000,
+        "Y12": 10000,
+        "Xv": 0,
+        "Y1v": 0,
+        "Y2v": 0,
+        "Y12v": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 3650,
+        "n": 731
+      }
+    },
+    "polio_wpv_opv": {
+      "plots": [
+        "polio_wpv_opv-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "mu_h": 0.00005479452055,
+        "gam_p": 0.03571428571,
+        "R0_w": 6,
+        "rel_v": 0.4,
+        "rel_vd": 0.9,
+        "p_rev": 0.01,
+        "p_opv": 0.8,
+        "take_v": 0.5,
+        "omega_p": 0.0005479452055,
+        "par_ratio": 0.005,
+        "N0": 100000
+      },
+      "init": {
+        "S": 10000,
+        "IW": 10,
+        "IV": 0,
+        "IVD": 0,
+        "R": 90000
+      },
+      "times": {
+        "from": 0,
+        "to": 20,
+        "n": 1001
+      }
+    },
+    "rabies_density": {
+      "plots": [
+        "rabies_density-1.png",
+        "rabies_density-2.png"
+      ],
+      "hmax": null,
+      "param": {
+        "b": 1,
+        "mu": 0.5,
+        "K": 1000,
+        "beta": 0.08,
+        "sigma": 13,
+        "alpha": 73
+      },
+      "init": {
+        "S": 900,
+        "E": 0,
+        "I": 5
+      },
+      "times": {
+        "from": 0,
+        "to": 30,
+        "n": 3001
+      }
+    },
+    "rabies_dog_human_vaccination": {
+      "plots": [
+        "rabies_dog_human_vaccination-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "beta_d": 0.0807,
+        "beta_dh": 0.0002,
+        "area": 100,
+        "sigma_d": 0.3225806452,
+        "mu_d": 1.666666667,
+        "rd": 0.49,
+        "bd": 0.0052,
+        "md": 0.0048,
+        "nu_d": 0,
+        "wane_d": 0.01923076923,
+        "cull_d": 0,
+        "rh": 0.19,
+        "pep": 0,
+        "sigma_h": 0.1666666667,
+        "mu_h": 1
+      },
+      "init": {
+        "Sd": 23000,
+        "Ed": 10,
+        "Id": 2,
+        "Vd": 0,
+        "Sh": 600000,
+        "Eh": 0,
+        "Ih": 0,
+        "Dh": 0,
+        "Dd": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 520,
+        "n": 521
+      }
+    },
+    "ross_macdonald": {
+      "plots": [
+        "ross_macdonald-1.png",
+        "ross_macdonald-2.png"
+      ],
+      "hmax": null,
+      "param": {
+        "a": 0.3,
+        "b": 0.5,
+        "cv": 0.5,
+        "r": 0.01,
+        "g": 0.1
+      },
+      "init": {
+        "Sh": 9990,
+        "Ih": 10,
+        "Sv": 50000,
+        "Iv": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 730,
+        "n": 731
+      }
+    },
+    "rotavirus_pitzer2009": {
+      "plots": [
+        "rotavirus_pitzer2009-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "mu_h": 0.0003,
+        "omega_m": 0.07692307692,
+        "gam_1": 1,
+        "gam_2": 2,
+        "rho_inf": 0.5,
+        "sus_1": 0.62,
+        "sus_2": 0.37,
+        "omega_r": 0.01923076923,
+        "R0_rv": 15,
+        "amp_s": 0.15,
+        "phi_s": 0,
+        "ps1": 0.47,
+        "ps2": 0.25,
+        "ps3": 0.32,
+        "N0": 100000
+      },
+      "init": {
+        "M": 1000,
+        "S0": 5000,
+        "I1": 10,
+        "R1": 0,
+        "S1": 10000,
+        "I2": 0,
+        "R2": 0,
+        "S2": 20000,
+        "I3": 0,
+        "R3": 0,
+        "S3": 64000
+      },
+      "times": {
+        "from": 0,
+        "to": 30,
+        "n": 601
+      }
+    },
+    "rsv_weber2001_graded": {
+      "plots": [
+        "rsv_weber2001_graded-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "b0": 60,
+        "b1": 0.3,
+        "phase": 0,
+        "two_pi": 6.283185,
+        "sig_lat": 91.25,
+        "nu": 36.5,
+        "gam_w": 1.825,
+        "xi_m": 2,
+        "f2": 0.5,
+        "mu": 0.0133,
+        "N0": 1000000
+      },
+      "init": {
+        "M": 10000,
+        "S1": 50000,
+        "E1": 0,
+        "I1": 100,
+        "R1": 40000,
+        "S2": 850000,
+        "E2": 0,
+        "I2": 100,
+        "R2": 50000
+      },
+      "times": {
+        "from": 0,
+        "to": 30,
+        "n": 601
+      }
+    },
+    "rubella_crs": {
+      "plots": [
+        "rubella_crs-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "R0_r": 7,
+        "g_rec": 33.18181818,
+        "age_out": 0.06666666667,
+        "mu_ad": 0.01818181818,
+        "p_vac": 0.8,
+        "preg_frac": 0.015,
+        "q_crs": 0.6,
+        "births": 14285.71429,
+        "N0": 1000000
+      },
+      "init": {
+        "Sch": 100000,
+        "Ich": 50,
+        "Rch": 100000,
+        "Sad": 50000,
+        "Iad": 50,
+        "Rad": 600000,
+        "V": 150000,
+        "CRS": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 80,
+        "n": 801
+      }
+    },
+    "rvf_gaff2007": {
+      "plots": [
+        "rvf_gaff2007-1.png"
+      ],
+      "hmax": "1",
+      "param": {
+        "b_a": 0.2,
+        "q_tov": 0.05,
+        "th_a": 0.05,
+        "mu_ea": 0.001,
+        "K_a": 200000,
+        "mu_a": 0.05,
+        "eps_a": 0.143,
+        "a_a": 0.3,
+        "b_c": 0.2,
+        "th_c": 0.1,
+        "mu_ec": 0.1,
+        "K_c": 200000,
+        "mu_c": 0.05,
+        "eps_c": 0.143,
+        "a_c": 0.3,
+        "p_al": 0.3,
+        "p_cl": 0.3,
+        "p_la": 0.3,
+        "p_lc": 0.3,
+        "eps_l": 0.25,
+        "gam_l": 0.25,
+        "d_l": 0.025,
+        "mu_l": 0.00055,
+        "flood_len": 60
+      },
+      "init": {
+        "Pa": 1000000,
+        "Qa": 0,
+        "Sa": 100000,
+        "Ea": 0,
+        "Ia": 10,
+        "Pc": 100000,
+        "Sc": 100000,
+        "Ec": 0,
+        "Ic": 0,
+        "Sl": 1000,
+        "El": 0,
+        "Il": 0,
+        "Rl": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 730,
+        "n": 731
+      }
+    },
+    "sars_chowell_seijr": {
+      "plots": [
+        "sars_chowell_seijr-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "beta_s": 0.25,
+        "q_e": 0.1,
+        "l_iso": 0.43,
+        "p_low": 0.3333333333,
+        "rho_hr": 0.77,
+        "k_inc": 0.15707,
+        "alpha_d": 0.2061,
+        "g1": 0.035285,
+        "g2": 0.0426,
+        "delta_d": 0.0279,
+        "N0": 6700000
+      },
+      "init": {
+        "S1": 5159000,
+        "S2": 1541000,
+        "E": 0,
+        "Ip": 1,
+        "J": 0,
+        "R": 0,
+        "Dead": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 150,
+        "n": 751
+      }
+    },
+    "scabies_mda": {
+      "plots": [
+        "scabies_mda-1.png"
+      ],
+      "hmax": "0.005",
+      "param": {
+        "R0_sc": 1.5,
+        "dur_sc": 365,
+        "hatch": 0.1428571429,
+        "cover_s": 0.85,
+        "eff_s": 0.95,
+        "t1": 100,
+        "t2": 110,
+        "win_s": 1,
+        "N0": 100000
+      },
+      "init": {
+        "S": 70000,
+        "I": 30000,
+        "Ie": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 3,
+        "n": 601
+      }
+    },
+    "schisto_snail_mwb": {
+      "plots": [
+        "schisto_snail_mwb-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "H": 1000,
+        "r_s": 0.1,
+        "K_s": 10000,
+        "mu_n": 0.01666666667,
+        "sig_n": 0.025,
+        "mu_i": 0.1,
+        "beta_sn": 7.5e-7,
+        "lam_h": 0.0001,
+        "mu_wm": 0.0008302200083,
+        "mu_h": 0.00004566210046,
+        "k_agg": 0.2,
+        "tau_t": 0
+      },
+      "init": {
+        "Wm": 50,
+        "Sn": 7000,
+        "En": 300,
+        "In": 400
+      },
+      "times": {
+        "from": 0,
+        "to": 30,
+        "n": 601
+      }
+    },
+    "seachr": {
+      "plots": [
+        "seachr-1.png",
+        "seachr-2.png"
+      ],
+      "hmax": null,
+      "param": {
+        "beta": 0.35,
+        "rA": 0.5,
+        "nu": 0.1111111111,
+        "gamma": 0.7,
+        "tauA": 0.1428571429,
+        "tauC": 0.2,
+        "theta": 0.3,
+        "tauH": 0.1,
+        "omega": 0.4,
+        "sigma": 0.2,
+        "alpha": 0.002739726027
+      },
+      "init": {
+        "S": 99990,
+        "E": 10,
+        "A": 0,
+        "C": 0,
+        "R": 0,
+        "ER": 0,
+        "H": 0,
+        "D": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 365,
+        "n": 366
+      }
+    },
+    "seeiir": {
+      "plots": [
+        "seeiir-1.png",
+        "seeiir-2.png"
+      ],
+      "hmax": null,
+      "param": {
+        "beta": 0.5,
+        "sigma": 0.2,
+        "gamma": 0.1428571429
+      },
+      "init": {
+        "S": 9999,
+        "E1": 1,
+        "E2": 0,
+        "I1": 0,
+        "I2": 0,
+        "R": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 200,
+        "n": 201
+      }
+    },
+    "seiar": {
+      "plots": [
+        "seiar-1.png",
+        "seiar-2.png"
+      ],
+      "hmax": null,
+      "param": {
+        "beta": 0.5,
+        "rA": 0.5,
+        "sigma": 0.25,
+        "ps": 0.6,
+        "gamma": 0.1666666667
+      },
+      "init": {
+        "S": 99990,
+        "E": 10,
+        "I": 0,
+        "A": 0,
+        "R": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 200,
+        "n": 201
+      }
+    },
+    "seihrd": {
+      "plots": [
+        "seihrd-1.png",
+        "seihrd-2.png"
+      ],
+      "hmax": null,
+      "param": {
+        "beta": 0.45,
+        "sigma": 0.2,
+        "gamma": 0.1428571429,
+        "h": 0.05,
+        "tauH": 0.1,
+        "m": 0.2
+      },
+      "init": {
+        "S": 99990,
+        "E": 10,
+        "I": 0,
+        "R": 0,
+        "H": 0,
+        "D": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 300,
+        "n": 301
+      }
+    },
+    "seiqhr_sars": {
+      "plots": [
+        "seiqhr_sars-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "Pi_b": 136,
+        "mu": 0.00003913894325,
+        "beta": 0.2,
+        "eps_E": 0.3,
+        "eps_Q": 0,
+        "eps_H": 0.36,
+        "gamma1": 0.1,
+        "gamma2": 0.5,
+        "kappa1": 0.1,
+        "kappa2": 0.125,
+        "sigma1": 0.0337,
+        "sigma2": 0.0386,
+        "d1": 0.0068,
+        "d2": 0.0045
+      },
+      "init": {
+        "S": 4000000,
+        "E": 10,
+        "Q": 0,
+        "I": 1,
+        "H": 0,
+        "R": 0,
+        "Dd": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 200,
+        "n": 1001
+      }
+    },
+    "seir": {
+      "plots": [
+        "seir-1.png",
+        "seir-2.png"
+      ],
+      "hmax": null,
+      "param": {
+        "beta": 0.5,
+        "sigma": 0.2,
+        "gamma": 0.1428571429
+      },
+      "init": {
+        "S": 9999,
+        "E": 1,
+        "I": 0,
+        "R": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 200,
+        "n": 201
+      }
+    },
+    "seir_lockdown": {
+      "plots": [
+        "seir_lockdown-1.png",
+        "seir_lockdown-2.png"
+      ],
+      "hmax": null,
+      "param": {
+        "R0": 2.5,
+        "sigma": 0.2,
+        "gamma": 0.2,
+        "eff": 0.6,
+        "t_on": 50,
+        "t_off": 120
+      },
+      "init": {
+        "S": 999990,
+        "E": 10,
+        "I": 0,
+        "R": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 365,
+        "n": 366
+      }
+    },
+    "seir_seasonal": {
+      "plots": [
+        "seir_seasonal-1.png",
+        "seir_seasonal-2.png"
+      ],
+      "hmax": null,
+      "param": {
+        "beta0": 1250,
+        "beta1": 0.25,
+        "sigma": 45.625,
+        "gamma": 73,
+        "mu": 0.02
+      },
+      "init": {
+        "S": 6000,
+        "E": 10,
+        "I": 10,
+        "R": 93980
+      },
+      "times": {
+        "from": 0,
+        "to": 100,
+        "n": 10001
+      }
+    },
+    "seir_vital": {
+      "plots": [
+        "seir_vital-1.png",
+        "seir_vital-2.png"
+      ],
+      "hmax": null,
+      "param": {
+        "R0": 13,
+        "sigma": 45.625,
+        "gamma": 73,
+        "mu": 0.01428571429
+      },
+      "init": {
+        "S": 6000,
+        "E": 10,
+        "I": 10,
+        "R": 93980
+      },
+      "times": {
+        "from": 0,
+        "to": 50,
+        "n": 5001
+      }
+    },
+    "seird": {
+      "plots": [
+        "seird-1.png",
+        "seird-2.png"
+      ],
+      "hmax": null,
+      "param": {
+        "beta": 0.4,
+        "sigma": 0.2,
+        "gamma": 0.125,
+        "cfr": 0.01
+      },
+      "init": {
+        "S": 99990,
+        "E": 10,
+        "I": 0,
+        "R": 0,
+        "D": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 250,
+        "n": 251
+      }
+    },
+    "seirs": {
+      "plots": [
+        "seirs-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "beta": 0.5,
+        "sigma": 0.2,
+        "gamma": 0.1428571429,
+        "omega": 0.002739726027
+      },
+      "init": {
+        "S": 9999,
+        "E": 1,
+        "I": 0,
+        "R": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 1500,
+        "n": 1501
+      }
+    },
+    "si": {
+      "plots": [
+        "si-1.png",
+        "si-2.png"
+      ],
+      "hmax": null,
+      "param": {
+        "beta": 0.2
+      },
+      "init": {
+        "S": 999,
+        "I": 1
+      },
+      "times": {
+        "from": 0,
+        "to": 100,
+        "n": 101
+      }
+    },
+    "sidr_diagnosis": {
+      "plots": [
+        "sidr_diagnosis-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "beta": 0.4,
+        "delta_d": 0.2,
+        "kappa_d": 0.2,
+        "gamma_u": 0.1,
+        "gamma_d": 0.3333333333
+      },
+      "init": {
+        "S": 9990,
+        "Iu": 10,
+        "Id": 0,
+        "R": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 200,
+        "n": 1001
+      }
+    },
+    "siqr": {
+      "plots": [
+        "siqr-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "beta": 0.4,
+        "gamma": 0.1428571429,
+        "q": 0.1
+      },
+      "init": {
+        "S": 9990,
+        "I": 10,
+        "Q": 0,
+        "R": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 200,
+        "n": 201
+      }
+    },
+    "sir": {
+      "plots": [
+        "sir-1.png",
+        "sir-2.png"
+      ],
+      "hmax": null,
+      "param": {
+        "beta": 0.3,
+        "gamma": 0.1
+      },
+      "init": {
+        "S": 990,
+        "I": 10,
+        "R": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 160,
+        "n": 161
+      }
+    },
+    "sir_awareness": {
+      "plots": [
+        "sir_awareness-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "beta": 0.4,
+        "gamma": 0.2,
+        "phi_a": 2,
+        "omega_f": 0.05,
+        "sigma_a": 0.3
+      },
+      "init": {
+        "S": 9990,
+        "Sa": 0,
+        "I": 10,
+        "R": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 200,
+        "n": 1001
+      }
+    },
+    "sir_newborn_vacc": {
+      "plots": [
+        "sir_newborn_vacc-1.png",
+        "sir_newborn_vacc-2.png"
+      ],
+      "hmax": null,
+      "param": {
+        "R0": 15,
+        "gamma": 52.14285714,
+        "mu": 0.01428571429,
+        "p": 0.8
+      },
+      "init": {
+        "S": 10000,
+        "I": 10,
+        "R": 89990,
+        "V": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 80,
+        "n": 4001
+      }
+    },
+    "sir_reinfection_partial": {
+      "plots": [
+        "sir_reinfection_partial-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "mu": 0.01428571429,
+        "gamma": 52,
+        "beta": 260,
+        "sigma_r": 0.25,
+        "p_nb": 0
+      },
+      "init": {
+        "S": 9990,
+        "I": 10,
+        "R": 0,
+        "V": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 200,
+        "n": 1001
+      }
+    },
+    "sir_saturated_incidence": {
+      "plots": [
+        "sir_saturated_incidence-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "beta": 0.00005,
+        "alpha_s": 0.002,
+        "gamma": 0.2
+      },
+      "init": {
+        "S": 9990,
+        "I": 10,
+        "R": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 365,
+        "n": 731
+      }
+    },
+    "sir_saturated_treatment": {
+      "plots": [
+        "sir_saturated_treatment-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "Lambda": 0.391,
+        "mu": 0.00003913894325,
+        "beta": 0.00003,
+        "gamma": 0.1,
+        "d_dis": 0.001,
+        "r_max": 0.1,
+        "alpha_t": 0.01
+      },
+      "init": {
+        "S": 9990,
+        "I": 10,
+        "R": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 3650,
+        "n": 731
+      }
+    },
+    "sir_two_age": {
+      "plots": [
+        "sir_two_age-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "b_cc": 1000,
+        "b_ca": 300,
+        "b_ac": 300,
+        "b_aa": 400,
+        "gamma": 52.14285714,
+        "ageing": 0.06666666667,
+        "mu": 0.01428571429
+      },
+      "init": {
+        "Sc": 2000,
+        "Ic": 10,
+        "Rc": 17990,
+        "Sa": 1000,
+        "Ia": 0,
+        "Ra": 79000
+      },
+      "times": {
+        "from": 0,
+        "to": 50,
+        "n": 2501
+      }
+    },
+    "sir_vertical_transmission": {
+      "plots": [
+        "sir_vertical_transmission-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "b_birth": 0.05,
+        "mu": 0.05,
+        "q_v": 0.3,
+        "beta": 1.5,
+        "gamma": 0.5
+      },
+      "init": {
+        "S": 9900,
+        "I": 100,
+        "R": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 200,
+        "n": 1001
+      }
+    },
+    "sir_vital": {
+      "plots": [
+        "sir_vital-1.png",
+        "sir_vital-2.png"
+      ],
+      "hmax": null,
+      "param": {
+        "beta": 520,
+        "gamma": 52.14285714,
+        "mu": 0.01428571429
+      },
+      "init": {
+        "S": 10000,
+        "I": 10,
+        "R": 89990
+      },
+      "times": {
+        "from": 0,
+        "to": 60,
+        "n": 3001
+      }
+    },
+    "sird": {
+      "plots": [
+        "sird-1.png",
+        "sird-2.png"
+      ],
+      "hmax": null,
+      "param": {
+        "beta": 0.3,
+        "gamma": 0.1,
+        "cfr": 0.02
+      },
+      "init": {
+        "S": 9990,
+        "I": 10,
+        "R": 0,
+        "D": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 200,
+        "n": 201
+      }
+    },
+    "sirs": {
+      "plots": [
+        "sirs-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "beta": 0.3,
+        "gamma": 0.1,
+        "omega": 0.005555555556
+      },
+      "init": {
+        "S": 990,
+        "I": 10,
+        "R": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 1000,
+        "n": 1001
+      }
+    },
+    "sirv_booster": {
+      "plots": [
+        "sirv_booster-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "mu": 0.01428571429,
+        "p_nb": 0.9,
+        "omega1": 0.25,
+        "omega2": 0.1,
+        "omega_r": 0.05,
+        "b_rate": 0.2,
+        "eps1": 0.1,
+        "eps2": 0.1,
+        "eps_w": 0.5,
+        "beta": 300,
+        "gamma": 17.38095238
+      },
+      "init": {
+        "S": 9000,
+        "V1": 0,
+        "W": 0,
+        "V2": 0,
+        "I": 10,
+        "R": 990
+      },
+      "times": {
+        "from": 0,
+        "to": 50,
+        "n": 1001
+      }
+    },
+    "sirv_campaign": {
+      "plots": [
+        "sirv_campaign-1.png",
+        "sirv_campaign-2.png"
+      ],
+      "hmax": null,
+      "param": {
+        "beta": 0.3,
+        "gamma": 0.1,
+        "v": 0.02,
+        "t_vac": 30
+      },
+      "init": {
+        "S": 9990,
+        "I": 10,
+        "R": 0,
+        "V": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 200,
+        "n": 201
+      }
+    },
+    "sirws": {
+      "plots": [
+        "sirws-1.png",
+        "sirws-2.png"
+      ],
+      "hmax": null,
+      "param": {
+        "beta": 260,
+        "gamma": 17.38095238,
+        "kappa": 0.1,
+        "boost": 20,
+        "mu": 0.01428571429
+      },
+      "init": {
+        "S": 5000,
+        "I": 10,
+        "R": 70000,
+        "W": 24990
+      },
+      "times": {
+        "from": 0,
+        "to": 100,
+        "n": 5001
+      }
+    },
+    "sis": {
+      "plots": [
+        "sis-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "beta": 0.3,
+        "gamma": 0.1
+      },
+      "init": {
+        "S": 999,
+        "I": 1
+      },
+      "times": {
+        "from": 0,
+        "to": 200,
+        "n": 201
+      }
+    },
+    "sitr_treatment": {
+      "plots": [
+        "sitr_treatment-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "beta": 0.5,
+        "kappa": 0.6666666667,
+        "tau": 0.3,
+        "alpha": 0.25,
+        "eta": 0.4,
+        "delta": 0.5
+      },
+      "init": {
+        "S": 9990,
+        "E": 0,
+        "I": 10,
+        "Tr": 0,
+        "R": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 200,
+        "n": 1001
+      }
+    },
+    "siv_backward_bifurcation": {
+      "plots": [
+        "siv_backward_bifurcation-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "mu": 0.02,
+        "beta": 20,
+        "gamma": 10,
+        "phi_v": 1,
+        "theta_v": 0.1,
+        "sigma_v": 0.3
+      },
+      "init": {
+        "S": 9900,
+        "I": 100,
+        "V": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 50,
+        "n": 1001
+      }
+    },
+    "smallpox_emergency_vaccination_response": {
+      "plots": [
+        "smallpox_emergency_vaccination_response-1.png"
+      ],
+      "hmax": "0.2",
+      "param": {
+        "beta": 0.105,
+        "sigma": 0.07142857143,
+        "theta": 0.3333333333,
+        "gamma": 0.07142857143,
+        "cfr": 0.3,
+        "eps_pre": 0.95,
+        "eps_post": 0.5,
+        "tau_v": 7,
+        "nu_ring": 4,
+        "nu_mass": 0,
+        "cap": 200000
+      },
+      "init": {
+        "S": 10000000,
+        "E": 0,
+        "Ii": 10,
+        "Q": 0,
+        "V": 0,
+        "R": 0,
+        "D": 0,
+        "CV": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 180,
+        "n": 901
+      }
+    },
+    "sth_mean_worm": {
+      "plots": [
+        "sth_mean_worm-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "R0_sth": 3,
+        "mu_w": 1,
+        "mu_h": 0.02,
+        "mu_l": 6,
+        "k_agg": 0.5,
+        "z_dd": 0.93,
+        "lam_e": 1,
+        "tau_m": 0
+      },
+      "init": {
+        "Mw": 10,
+        "Lr": 5
+      },
+      "times": {
+        "from": 0,
+        "to": 30,
+        "n": 601
+      }
+    },
+    "superinfection_nowak_may": {
+      "plots": [
+        "superinfection_nowak_may-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "Lambda": 100,
+        "mu": 0.1,
+        "b1": 0.005,
+        "b2": 0.004,
+        "v1": 0.5,
+        "v2": 0.2,
+        "s_sup": 1
+      },
+      "init": {
+        "X": 990,
+        "Y1": 5,
+        "Y2": 5
+      },
+      "times": {
+        "from": 0,
+        "to": 200,
+        "n": 1001
+      }
+    },
+    "svirs_waning_vaccine": {
+      "plots": [
+        "svirs_waning_vaccine-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "mu": 0.01428571429,
+        "p_nb": 0.5,
+        "nu_v": 0.1,
+        "theta_v": 0.2,
+        "sigma_v": 0.2,
+        "beta": 100,
+        "gamma": 52.14285714,
+        "omega_r": 0.1
+      },
+      "init": {
+        "S": 9000,
+        "V": 0,
+        "I": 10,
+        "R": 990
+      },
+      "times": {
+        "from": 0,
+        "to": 100,
+        "n": 1001
+      }
+    },
+    "syphilis_staged_garnett": {
+      "plots": [
+        "syphilis_staged_garnett-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "cp": 15,
+        "beta_s": 0.3,
+        "sig_inc": 14.6,
+        "d_inf": 0.4219178082,
+        "f_prim": 0.3,
+        "tau": 0.4,
+        "tau_l": 0.1,
+        "rel": 0.25,
+        "el": 1,
+        "w_imm": 0.2,
+        "mu": 0.01591955859
+      },
+      "init": {
+        "S": 0.99,
+        "E": 0,
+        "P1": 0.005,
+        "P2": 0.005,
+        "Le": 0,
+        "Ll": 0,
+        "R": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 30,
+        "n": 601
+      }
+    },
+    "tb": {
+      "plots": [
+        "tb-1.png",
+        "tb-2.png"
+      ],
+      "hmax": null,
+      "param": {
+        "beta": 10,
+        "p": 0.1,
+        "v": 0.001,
+        "r": 0.5,
+        "relapse": 0.002,
+        "mu": 0.01428571429,
+        "muTB": 0.2
+      },
+      "init": {
+        "S": 99990,
+        "L": 0,
+        "I": 10,
+        "R": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 200,
+        "n": 2001
+      }
+    },
+    "tb_mdr_treatment": {
+      "plots": [
+        "tb_mdr_treatment-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "beta_s": 10,
+        "fit_r": 0.8,
+        "p_fast": 0.14,
+        "v_react": 0.0005,
+        "x_prot": 0.65,
+        "cure_nat": 0.2,
+        "mu_tb": 0.2,
+        "det": 0.7,
+        "succ_s": 0.85,
+        "a_res": 0.03,
+        "succ_r": 0.5,
+        "relapse": 0.002,
+        "mu": 0.02,
+        "N0": 1000000
+      },
+      "init": {
+        "S": 700000,
+        "Ls": 290000,
+        "Lr": 0,
+        "Is": 2000,
+        "Ir": 10,
+        "Rt": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 200,
+        "n": 1001
+      }
+    },
+    "trachoma_sis_mda": {
+      "plots": [
+        "trachoma_sis_mda-1.png"
+      ],
+      "hmax": "0.01",
+      "param": {
+        "dur_tr": 26,
+        "R0_tr": 2,
+        "cover_m": 0.8,
+        "eff_m": 0.95,
+        "int_m": 52,
+        "t_start": 52,
+        "win_m": 1
+      },
+      "init": {
+        "S": 500,
+        "I": 500
+      },
+      "times": {
+        "from": 0,
+        "to": 10,
+        "n": 1001
+      }
+    },
+    "trypanosomiasis_rogers1988": {
+      "plots": [
+        "trypanosomiasis_rogers1988-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "a_f": 0.25,
+        "f_hum": 0.1,
+        "b_fh": 0.6,
+        "b_fc": 0.6,
+        "p_hf": 0.05,
+        "p_cf": 0.05,
+        "mu_f": 0.03,
+        "eip": 25,
+        "nu_h": 0.0714,
+        "gam_h": 0.0083,
+        "d_h": 0.0017,
+        "rho_h": 0.0167,
+        "mu_h": 0.0000457,
+        "nu_c": 0.1,
+        "gam_c": 0.01,
+        "rho_c": 0.02,
+        "mu_c": 0.000365
+      },
+      "init": {
+        "Sh": 995,
+        "Eh": 0,
+        "Ih": 5,
+        "Rh": 0,
+        "Sc": 490,
+        "Ec": 0,
+        "Ic": 10,
+        "Rc": 0,
+        "Sf": 5000,
+        "Ef1": 0,
+        "Ef2": 0,
+        "If": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 7300,
+        "n": 731
+      }
+    },
+    "two_strain_cross_immunity": {
+      "plots": [
+        "two_strain_cross_immunity-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "mu": 0.00005479452055,
+        "beta1": 0.5,
+        "beta2": 0.45,
+        "gamma1": 0.1428571429,
+        "gamma2": 0.1428571429,
+        "sigma12": 0.5,
+        "sigma21": 0.5,
+        "N0": 100000
+      },
+      "init": {
+        "S": 90000,
+        "I1": 10,
+        "I2": 10,
+        "R1": 5000,
+        "R2": 5000,
+        "J1": 0,
+        "J2": 0,
+        "R12": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 50,
+        "n": 1001
+      }
+    },
+    "typhoid_pitzer2014": {
+      "plots": [
+        "typhoid_pitzer2014-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "R0_ty": 2.8,
+        "frac_short": 0.9,
+        "r_car": 0.01,
+        "theta_c": 0.03,
+        "p_clin": 0.1,
+        "rep_f": 0.0052,
+        "delta_i": 0.25,
+        "omega_r": 0.0096,
+        "xi_w": 0.333,
+        "mu_h": 0.000385,
+        "amp_w": 0.3
+      },
+      "init": {
+        "S1": 0.3,
+        "I1": 100,
+        "Car": 0.005,
+        "R": 0.4,
+        "S2": 0.3,
+        "I2": 0,
+        "W": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 50,
+        "n": 1001
+      }
+    },
+    "varicella_zoster_brisson": {
+      "plots": [
+        "varicella_zoster_brisson-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "R0_v": 8,
+        "sig_lat": 26.07142857,
+        "g_rec": 52.14285714,
+        "xi_m": 2,
+        "w_boost": 0.05,
+        "boost_f": 1,
+        "react": 0.004,
+        "z_rec": 17.38095238,
+        "rel_z": 0.2,
+        "p_vac": 0,
+        "mu": 0.0133,
+        "N0": 1000000
+      },
+      "init": {
+        "M": 5000,
+        "S": 80000,
+        "E": 0,
+        "Ip": 100,
+        "Lb": 500000,
+        "Zs": 410000,
+        "Zo": 0,
+        "Rz": 0,
+        "V": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 100,
+        "n": 1001
+      }
+    },
+    "vl_leishmaniasis_isc": {
+      "plots": [
+        "vl_leishmaniasis_isc-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "a_sf": 0.25,
+        "p_fh": 0.1,
+        "k_A": 0.025,
+        "k_K": 0.5,
+        "k_Tx": 0.25,
+        "k_P": 0.3,
+        "w_A": 0.00667,
+        "p_K": 0.1,
+        "r_tx": 0.0167,
+        "d_K": 0.00167,
+        "w_Tx": 0.0357,
+        "f_P": 0.025,
+        "w_P": 0.00091,
+        "rho_h": 0.000548,
+        "mu_h": 0.0000457,
+        "mu_f": 0.0714,
+        "nu_f": 0.2
+      },
+      "init": {
+        "Sh": 9800,
+        "Ah": 150,
+        "Kh": 10,
+        "Tx": 0,
+        "Ph": 0,
+        "Rh": 40,
+        "Sf": 49000,
+        "Ef": 500,
+        "If": 500
+      },
+      "times": {
+        "from": 0,
+        "to": 7300,
+        "n": 731
+      }
+    },
+    "wnv_bowman2005": {
+      "plots": [
+        "wnv_bowman2005-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "Pi_M": 20000,
+        "mu_M": 0.05,
+        "Pi_B": 1000,
+        "mu_B": 0.001,
+        "Pi_H": 30,
+        "mu_H": 0.00003914,
+        "b1": 0.09,
+        "b2_base": 0.09,
+        "comp_c": 0,
+        "q_eff": 0,
+        "bet1": 0.16,
+        "bet2": 0.88,
+        "bet3": 0.88,
+        "d_B": 0.00005,
+        "d_H": 5e-7,
+        "alpha_h": 0.0714,
+        "delta_h": 1,
+        "tau_h": 0.0714
+      },
+      "init": {
+        "Mu": 400000,
+        "Mi": 0,
+        "Bu": 999990,
+        "Bi": 10,
+        "Sh": 766500,
+        "Eh": 0,
+        "Ih": 0,
+        "Hh": 0,
+        "Rh": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 200,
+        "n": 1001
+      }
+    },
+    "yellow_fever_urban_vacc": {
+      "plots": [
+        "yellow_fever_urban_vacc-1.png"
+      ],
+      "hmax": "0.5",
+      "param": {
+        "a_bite": 0.5,
+        "p_vh": 0.5,
+        "p_hv": 0.5,
+        "nu_h": 0.2326,
+        "gam_h": 0.2222,
+        "p_sev": 0.12,
+        "cfr_sev": 0.47,
+        "w_sev": 0.1429,
+        "nu_v": 0.1,
+        "mu_v": 0.0714,
+        "v_rate": 0.01,
+        "v_eff": 0.99,
+        "t_vac": 60
+      },
+      "init": {
+        "Sh": 79990,
+        "Eh": 0,
+        "Ih": 10,
+        "Sev": 0,
+        "Rh": 0,
+        "Vh": 20000,
+        "Sv": 200000,
+        "Ev": 0,
+        "Iv": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 365,
+        "n": 731
+      }
+    },
+    "zika_gao2016_sexual": {
+      "plots": [
+        "zika_gao2016_sexual-1.png"
+      ],
+      "hmax": null,
+      "param": {
+        "a_bite": 0.5,
+        "b_vh": 0.4,
+        "p_hv": 0.5,
+        "eta": 0.1,
+        "bet_sex": 0.05,
+        "kappa": 0.6,
+        "tau_c": 0.3,
+        "theta": 0.18,
+        "m_ratio": 5,
+        "nu_h": 0.2,
+        "nu_v": 0.1,
+        "gam_h1": 0.2,
+        "gam_h2": 0.05,
+        "gam_ha": 0.1429,
+        "mu_v": 0.0714
+      },
+      "init": {
+        "Sh": 99990,
+        "Eh": 0,
+        "I1": 10,
+        "I2": 0,
+        "Ah": 0,
+        "Rh": 0,
+        "Sv": 500000,
+        "Ev": 0,
+        "Iv": 0
+      },
+      "times": {
+        "from": 0,
+        "to": 365,
+        "n": 731
+      }
+    }
+  }
+}

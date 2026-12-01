@@ -10,7 +10,8 @@
     "preview": "astro preview",
     "test": "node --test \"test/*.test.mjs\"",
     "generate": "node cli/generate.mjs",
-    "examples": "node cli/build-examples.mjs"
+    "examples": "node cli/build-examples.mjs",
+    "gallery": "node cli/build-gallery.mjs"
   },
   "dependencies": {
     "astro": "^7.4.12"

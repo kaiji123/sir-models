@@ -1,0 +1,175 @@
+---
+import '../../styles/app.css';
+import { LIBRARY, CATEGORIES } from '../../lib/library.js';
+import gallery from '../../data/gallery.json';
+
+// Plots are rendered by `npm run gallery`, which runs each examples/<id>.R unchanged in R.
+// Everything listed here is what that run used, so the plot can be reproduced exactly.
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const isUrl = (u) => /^https?:\/\//.test(u || '');
+const fmt = (x) => (x === undefined ? '' : String(x));
+// Show the evaluated number only when the expression is not already that number.
+const evaluated = (expr, x) => (x === undefined || Number(expr) === x ? '' : fmt(x));
+
+const entries = LIBRARY.filter((m) => gallery.models[m.id]).map((m) => ({ m, g: gallery.models[m.id] }));
+const counts = Object.fromEntries(CATEGORIES.map((c) => [c, entries.filter((e) => e.m.category === c).length]));
+const nPlots = entries.reduce((n, e) => n + e.g.plots.length, 0);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Plots produced by the generated R code for every library model, with the exact parameters, initial conditions and solver settings needed to reproduce them." />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <title>Plot Gallery</title>
+  </head>
+  <body>
+    <main class="lib">
+      <header>
+        <h1>Plot gallery</h1>
+        <span class="muted">{nPlots} plots from {entries.length} models, drawn by the generated R code</span>
+        <a class="button" href={`${base}library/`}>Model library</a>
+        <a class="button" href={base}>← Back to editor</a>
+      </header>
+      <p class="muted small">
+        Each plot is the output of running the model's downloadable <code>.R</code> file unchanged
+        (<code>Rscript &lt;model&gt;.R</code>) with {gallery.R} and deSolve {gallery.deSolve}.
+        The tables list every input of that run. Values are illustrative textbook or published values;
+        check them against the cited source before use.
+      </p>
+
+      <div class="lib-search">
+        <input id="q" type="search" placeholder="Search: malaria, vaccination, Keeling, has:E, cat:vector, -hiv" autocomplete="off" spellcheck="false" />
+        <span id="count" class="muted small"></span>
+      </div>
+      <div class="lib-cats" id="cats" style="padding:0 0 8px">
+        <button class="chip-btn on" data-cat="">All {entries.length}</button>
+        {CATEGORIES.map((c) => <button class="chip-btn" data-cat={c}>{c} {counts[c]}</button>)}
+      </div>
+
+      <div class="gal-list" id="grid">
+        {entries.map(({ m, g }) => (
+          <article class="gal-card" id={m.id} data-id={m.id}>
+            <div class="lib-hit-top">
+              <h3><a href={`#${m.id}`}>{m.name}</a></h3>
+              <span class="muted small">{m.category}</span>
+            </div>
+            <p class="gal-desc">{m.description}</p>
+            {m.reference && (
+              <p class="ref">
+                {isUrl(m.referenceUrl)
+                  ? <a href={m.referenceUrl} target="_blank" rel="noopener noreferrer">{m.reference} ↗</a>
+                  : m.reference}
+              </p>
+            )}
+
+            <div class="gal-plots">
+              {g.plots.map((f, i) => (
+                <a href={`${base}gallery/${f}`} target="_blank" rel="noopener">
+                  <img src={`${base}gallery/${f}`} width="960" height="600" loading="lazy"
+                       alt={`${m.name}: ${i === 0 ? 'compartments over time' : 'model outputs over time'}`} />
+                </a>
+              ))}
+            </div>
+
+            <div class="gal-repro">
+              <h4>Reproduce</h4>
+              <dl class="gal-settings">
+                <dt>Time</dt>
+                <dd><code>seq({m.time.start}, {m.time.stop}, by = {m.time.step})</code> {m.time.unit} · {g.times.n} output points</dd>
+                <dt>Solver</dt>
+                <dd><code>deSolve::ode()</code>, default method <code>lsoda</code>, <code>rtol = atol = 1e-6</code>{g.hmax && <>, <code>hmax = {g.hmax}</code></>}</dd>
+                <dt>Population</dt>
+                <dd><code>{m.population.name} = {m.compartments.filter((c) => c.inN).map((c) => c.name).join(' + ') || '0'}</code></dd>
+                <dt>Software</dt>
+                <dd>{gallery.R}, deSolve {gallery.deSolve}</dd>
+              </dl>
+
+              {m.parameters.length > 0 && (
+                <table class="gal-table">
+                  <caption>Parameters</caption>
+                  <thead><tr><th>Name</th><th>Value</th><th>Evaluated</th><th>Meaning</th></tr></thead>
+                  <tbody>
+                    {m.parameters.map((p) => (
+                      <tr><td><code>{p.name}</code></td><td><code>{p.value}</code></td><td><code>{evaluated(p.value, g.param[p.name])}</code></td><td>{p.description}</td></tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+
+              <table class="gal-table">
+                <caption>Initial conditions (t = {m.time.start})</caption>
+                <thead><tr><th>Compartment</th><th>Value</th><th>Evaluated</th><th>Meaning</th></tr></thead>
+                <tbody>
+                  {m.compartments.map((c) => (
+                    <tr><td><code>{c.name}</code></td><td><code>{c.init}</code></td><td><code>{evaluated(c.init, g.init[c.name])}</code></td><td>{c.description}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+
+              {m.variables.length > 0 && (
+                <table class="gal-table">
+                  <caption>Derived quantities (recomputed every step)</caption>
+                  <thead><tr><th>Name</th><th colspan="2">Expression</th><th>Meaning</th></tr></thead>
+                  <tbody>
+                    {m.variables.map((v) => (
+                      <tr><td><code>{v.name}</code></td><td colspan="2"><code>{v.expr}</code></td><td>{v.description}{v.output && <span class="muted"> (plotted)</span>}</td></tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+
+              <div class="actions">
+                <a class="button" href={`${base}examples/${m.id}.R`} download>Download .R</a>
+                <a class="button" href={`${base}examples/${m.id}.json`} download>Download .json</a>
+                <a class="button" href={`${base}#example=${m.id}`}>Open in editor</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p id="empty" class="muted" hidden>No models match. Try fewer words or another category.</p>
+    </main>
+
+    <script>
+      import { LIBRARY } from '../../lib/library.js';
+      import { indexModel, search } from '../../lib/search.js';
+
+      const grid = document.getElementById('grid');
+      const cards = new Map([...grid.querySelectorAll('[data-id]')].map((el) => [el.dataset.id, el]));
+      const docs = LIBRARY.filter((m) => cards.has(m.id)).map(indexModel);
+      const q = document.getElementById('q');
+      let cat = '';
+
+      function run() {
+        const hits = search(docs, q.value, { category: cat || null });
+        cards.forEach((el) => { el.hidden = true; });
+        hits.forEach(({ model }) => { const el = cards.get(model.id); el.hidden = false; grid.appendChild(el); });
+        document.getElementById('count').textContent = `${hits.length} of ${docs.length} models`;
+        document.getElementById('empty').hidden = hits.length > 0;
+        const params = new URLSearchParams();
+        if (q.value) params.set('q', q.value);
+        if (cat) params.set('cat', cat);
+        history.replaceState(null, '', location.pathname + (params.toString() ? '?' + params : '') + location.hash);
+      }
+
+      const init = new URLSearchParams(location.search);
+      q.value = init.get('q') || '';
+      cat = init.get('cat') || '';
+      document.querySelectorAll('#cats [data-cat]').forEach((b) => b.classList.toggle('on', b.dataset.cat === cat));
+
+      q.addEventListener('input', run);
+      document.getElementById('cats').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-cat]');
+        if (!b) return;
+        cat = b.dataset.cat;
+        document.querySelectorAll('#cats [data-cat]').forEach((x) => x.classList.toggle('on', x === b));
+        run();
+      });
+      if (q.value || cat) run();
+      else document.getElementById('count').textContent = `${docs.length} models`;
+      if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    </script>
+  </body>
+</html>

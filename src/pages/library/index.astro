@@ -28,6 +28,7 @@ const isUrl = (u) => /^https?:\/\//.test(u || '');
       <header>
         <h1>Model library</h1>
         <span class="muted">{LIBRARY.length} compartmental models with generated R / deSolve code</span>
+        <a class="button" href={`${base}gallery/`}>Plot gallery</a>
         <a class="button" href={base}>← Back to editor</a>
       </header>
       <p class="muted small">Parameter values are typical published or textbook values for illustration. Check them against the cited source and your own setting before use.</p>

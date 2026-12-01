@@ -226,3 +226,27 @@ a.button { text-decoration: none; display: inline-block; }
 .testimonial-card blockquote { margin: 0; font: 18px/1.4 var(--serif); }
 .testimonial-card figcaption { display: flex; flex-direction: column; gap: 2px; margin-top: auto; }
 .testimonial-name { font-weight: 600; font-size: 13px; }
+
+/* Plot gallery */
+.gal-list { display: flex; flex-direction: column; gap: 16px; }
+.gal-card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; scroll-margin-top: 70px; }
+.gal-card[hidden] { display: none; }
+.gal-card h3 { margin: 0; font-size: 17px; }
+.gal-card h3 a { color: inherit; text-decoration: none; }
+.gal-card h3 a:hover { text-decoration: underline; }
+.gal-card .ref { margin: 0; font-size: 12px; font-style: italic; color: var(--muted); }
+.gal-card .ref a { color: var(--accent); }
+.gal-desc { margin: 0; font-size: 13px; color: var(--muted); white-space: pre-line; }
+.gal-plots { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; }
+.gal-plots img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.gal-repro h4 { margin: 6px 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.gal-settings { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 0 0 12px; font-size: 13px; }
+.gal-settings dt { color: var(--muted); }
+.gal-settings dd { margin: 0; overflow-wrap: anywhere; }
+.gal-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 12px; display: block; overflow-x: auto; }
+.gal-table caption { text-align: left; font-weight: 600; font-size: 13px; padding: 0 0 4px; }
+.gal-table th { text-align: left; font-weight: 500; color: var(--muted); border-bottom: 1px solid var(--line); padding: 4px 8px; white-space: nowrap; }
+.gal-table td { border-bottom: 1px solid #eeebe4; padding: 4px 8px; vertical-align: top; }
+.gal-table td:last-child { width: 100%; }
+.gal-table code { font-size: 12px; white-space: nowrap; }
+.gal-card .actions { display: flex; flex-wrap: wrap; gap: 8px; }
