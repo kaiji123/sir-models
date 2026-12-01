@@ -250,3 +250,10 @@ a.button { text-decoration: none; display: inline-block; }
 .gal-table td:last-child { width: 100%; }
 .gal-table code { font-size: 12px; white-space: nowrap; }
 .gal-card .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.pager { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px; margin: 8px 0 16px; }
+.pager[hidden] { display: none; }
+.pager-btn { min-width: 36px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; }
+.pager-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.pager-btn[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: #fff; cursor: default; }
+.pager-btn:disabled:not([aria-current]) { opacity: .4; cursor: default; }
+.pager-gap { padding: 0 4px; color: var(--muted); }

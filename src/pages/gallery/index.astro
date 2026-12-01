@@ -48,6 +48,7 @@ const nPlots = entries.reduce((n, e) => n + e.g.plots.length, 0);
         {CATEGORIES.map((c) => <button class="chip-btn" data-cat={c}>{c} {counts[c]}</button>)}
       </div>
 
+      <nav class="pager" aria-label="Gallery pages" data-pager hidden></nav>
       <div class="gal-list" id="grid">
         {entries.map(({ m, g }) => (
           <article class="gal-card" id={m.id} data-id={m.id}>
@@ -130,6 +131,7 @@ const nPlots = entries.reduce((n, e) => n + e.g.plots.length, 0);
         ))}
       </div>
       <p id="empty" class="muted" hidden>No models match. Try fewer words or another category.</p>
+      <nav class="pager" aria-label="Gallery pages" data-pager hidden></nav>
     </main>
 
     <script>
@@ -140,36 +142,96 @@ const nPlots = entries.reduce((n, e) => n + e.g.plots.length, 0);
       const cards = new Map([...grid.querySelectorAll('[data-id]')].map((el) => [el.dataset.id, el]));
       const docs = LIBRARY.filter((m) => cards.has(m.id)).map(indexModel);
       const q = document.getElementById('q');
+      const pagers = [...document.querySelectorAll('[data-pager]')];
+      const PER_PAGE = 12;
       let cat = '';
+      let ids = [];   // ids of the models matching the current search, in display order
+      let page = 1;
 
-      function run() {
-        const hits = search(docs, q.value, { category: cat || null });
-        cards.forEach((el) => { el.hidden = true; });
-        hits.forEach(({ model }) => { const el = cards.get(model.id); el.hidden = false; grid.appendChild(el); });
-        document.getElementById('count').textContent = `${hits.length} of ${docs.length} models`;
-        document.getElementById('empty').hidden = hits.length > 0;
+      const pageCount = () => Math.max(1, Math.ceil(ids.length / PER_PAGE));
+
+      function syncUrl() {
         const params = new URLSearchParams();
         if (q.value) params.set('q', q.value);
         if (cat) params.set('cat', cat);
+        if (page > 1) params.set('page', String(page));
         history.replaceState(null, '', location.pathname + (params.toString() ? '?' + params : '') + location.hash);
+      }
+
+      // Page numbers to show: first, last, and a window around the current page, with gaps as null.
+      function pageList(n, cur) {
+        const keep = new Set([1, n, cur - 1, cur, cur + 1].filter((p) => p >= 1 && p <= n));
+        const out = [];
+        [...keep].sort((a, b) => a - b).forEach((p, i, a) => { if (i && p - a[i - 1] > 1) out.push(null); out.push(p); });
+        return out;
+      }
+
+      function renderPager() {
+        const n = pageCount();
+        const btn = (label, p, extra = '') =>
+          `<button type="button" class="pager-btn ${extra}" data-page="${p}" ${p < 1 || p > n || p === page ? 'disabled' : ''}${p === page && !extra ? ' aria-current="page"' : ''}>${label}</button>`;
+        const html = btn('← Prev', page - 1, 'pager-step')
+          + pageList(n, page).map((p) => (p === null ? '<span class="pager-gap">…</span>' : btn(p, p))).join('')
+          + btn('Next →', page + 1, 'pager-step');
+        pagers.forEach((el) => { el.innerHTML = html; el.hidden = n < 2; });
+      }
+
+      function show() {
+        const from = (page - 1) * PER_PAGE;
+        const visible = new Set(ids.slice(from, from + PER_PAGE));
+        cards.forEach((el, id) => { el.hidden = !visible.has(id); });
+        const shown = Math.min(from + PER_PAGE, ids.length);
+        document.getElementById('count').textContent = ids.length
+          ? `${from + 1}–${shown} of ${ids.length} models${ids.length < docs.length ? ` (${docs.length} total)` : ''}`
+          : `0 of ${docs.length} models`;
+        document.getElementById('empty').hidden = ids.length > 0;
+        renderPager();
+        syncUrl();
+      }
+
+      function goTo(p, scroll) {
+        page = Math.min(Math.max(1, p), pageCount());
+        show();
+        if (scroll) document.querySelector('.lib-search').scrollIntoView();
+      }
+
+      function run(keepPage) {
+        const hits = q.value || cat ? search(docs, q.value, { category: cat || null }).map((h) => h.model.id) : docs.map((d) => d.model.id);
+        ids = hits;
+        ids.forEach((id) => grid.appendChild(cards.get(id)));
+        goTo(keepPage ? page : 1, false);
+      }
+
+      // Open the page holding a #model link and scroll to it.
+      function openHash() {
+        const id = decodeURIComponent(location.hash.slice(1));
+        const i = ids.indexOf(id);
+        if (i < 0) return;
+        goTo(Math.floor(i / PER_PAGE) + 1, false);
+        cards.get(id).scrollIntoView();
       }
 
       const init = new URLSearchParams(location.search);
       q.value = init.get('q') || '';
       cat = init.get('cat') || '';
+      page = parseInt(init.get('page') || '1', 10) || 1;
       document.querySelectorAll('#cats [data-cat]').forEach((b) => b.classList.toggle('on', b.dataset.cat === cat));
 
-      q.addEventListener('input', run);
+      q.addEventListener('input', () => run(false));
       document.getElementById('cats').addEventListener('click', (e) => {
         const b = e.target.closest('[data-cat]');
         if (!b) return;
         cat = b.dataset.cat;
         document.querySelectorAll('#cats [data-cat]').forEach((x) => x.classList.toggle('on', x === b));
-        run();
+        run(false);
       });
-      if (q.value || cat) run();
-      else document.getElementById('count').textContent = `${docs.length} models`;
-      if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+      pagers.forEach((el) => el.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-page]');
+        if (b && !b.disabled) goTo(Number(b.dataset.page), true);
+      }));
+      window.addEventListener('hashchange', openHash);
+      run(true);
+      if (location.hash) openHash();
     </script>
   </body>
 </html>
