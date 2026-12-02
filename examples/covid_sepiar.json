@@ -6,6 +6,28 @@
   "description": "Latent (E), pre-symptomatic infectious (P), then symptomatic (Is) or asymptomatic (Ia) infection.",
   "reference": "Davies et al. (2020), Nature Medicine 26:1205-1211 (structure)",
   "referenceUrl": "",
+  "assumptions": [
+    {
+      "text": "People transmit before symptoms start (P), with relative infectiousness rP.",
+      "type": "model"
+    },
+    {
+      "text": "Asymptomatic infections are less infectious by a fixed factor rA and last as long as symptomatic ones.",
+      "type": "model"
+    },
+    {
+      "text": "beta is set from R0, so changing the natural-history parameters keeps R0 fixed.",
+      "type": "model"
+    },
+    {
+      "text": "Recovery gives lasting immunity; there are no deaths or hospital admissions.",
+      "type": "model"
+    },
+    {
+      "text": "Uses only the compartment structure of Davies et al. (2020): one age group, no age-specific susceptibility or contact matrices.",
+      "type": "simplification"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "300",

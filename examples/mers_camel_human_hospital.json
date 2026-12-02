@@ -6,6 +6,28 @@
   "description": "Middle East respiratory syndrome coronavirus, dromedary camels → humans.\nThe paper's central structural claim — repeated zoonotic index cases plus sub-critical human-to-human spread with hospital-based amplification — is captured by the two separate forces of infection and the two case accumulators, which let th\nParameter values: 0 of 12 checked against the source; the rest are recalled or illustrative.",
   "reference": "Chowell G, Blumberg S, Simonsen L, Miller MA, Viboud C (2014). Synthesizing data and models for the spread of MERS-CoV, 2013: key role of index cases and hospital transmission. Epidemics 9:40–51",
   "referenceUrl": "https://doi.org/10.1016/j.epidem.2014.09.011",
+  "assumptions": [
+    {
+      "text": "Humans are infected by camels (density-dependent spillover) and by other humans, mostly in hospital.",
+      "type": "model"
+    },
+    {
+      "text": "Human-to-human transmission alone is below the epidemic threshold; outbreaks need repeated index cases from camels.",
+      "type": "model"
+    },
+    {
+      "text": "Deaths happen only in hospital; camel immunity wanes.",
+      "type": "model"
+    },
+    {
+      "text": "Camel births balance camel deaths.",
+      "type": "model"
+    },
+    {
+      "text": "Chowell et al. (2014) modelled the camel reservoir as an outside source of index cases; the camel SIRS here is an addition.",
+      "type": "simplification"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "400",
@@ -43,8 +65,8 @@
       "init": "0",
       "inN": false,
       "color": "#4E8A3E",
-      "x": 120,
-      "y": 356
+      "x": 520,
+      "y": 140
     },
     {
       "id": "c4",
@@ -54,7 +76,7 @@
       "inN": true,
       "color": "#FFFFFF",
       "x": 120,
-      "y": 652
+      "y": 436
     },
     {
       "id": "c5",
@@ -64,7 +86,7 @@
       "inN": true,
       "color": "#E8C468",
       "x": 320,
-      "y": 652
+      "y": 436
     },
     {
       "id": "c6",
@@ -74,7 +96,7 @@
       "inN": true,
       "color": "#B71C1C",
       "x": 520,
-      "y": 652
+      "y": 436
     },
     {
       "id": "c7",
@@ -84,7 +106,7 @@
       "inN": true,
       "color": "#6A2C9C",
       "x": 720,
-      "y": 652
+      "y": 436
     },
     {
       "id": "c8",
@@ -94,7 +116,7 @@
       "inN": true,
       "color": "#4E8A3E",
       "x": 920,
-      "y": 572
+      "y": 356
     },
     {
       "id": "c9",
@@ -104,7 +126,7 @@
       "inN": false,
       "color": "#111111",
       "x": 920,
-      "y": 732
+      "y": 516
     }
   ],
   "parameters": [
@@ -262,6 +284,24 @@
     },
     {
       "id": "f3",
+      "from": "c2",
+      "to": "c3",
+      "kind": "per_capita",
+      "rate": "gamma_c",
+      "output": "",
+      "curve": 0
+    },
+    {
+      "id": "f4",
+      "from": "c3",
+      "to": "c1",
+      "kind": "per_capita",
+      "rate": "wane_c",
+      "output": "",
+      "curve": 60
+    },
+    {
+      "id": "f5",
       "from": "c1",
       "to": null,
       "kind": "per_capita",
@@ -272,7 +312,29 @@
       "oy": 270
     },
     {
-      "id": "f4",
+      "id": "f6",
+      "from": "c2",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu_c",
+      "output": "",
+      "curve": 0,
+      "ox": 320,
+      "oy": 270
+    },
+    {
+      "id": "f7",
+      "from": "c3",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu_c",
+      "output": "",
+      "curve": 0,
+      "ox": 520,
+      "oy": 270
+    },
+    {
+      "id": "f8",
       "from": "c4",
       "to": "c5",
       "kind": "per_capita",
@@ -281,7 +343,7 @@
       "curve": 0
     },
     {
-      "id": "f5",
+      "id": "f9",
       "from": "c5",
       "to": "c6",
       "kind": "per_capita",
@@ -290,7 +352,7 @@
       "curve": 0
     },
     {
-      "id": "f6",
+      "id": "f10",
       "from": "c6",
       "to": "c7",
       "kind": "per_capita",
@@ -299,7 +361,7 @@
       "curve": 0
     },
     {
-      "id": "f7",
+      "id": "f11",
       "from": "c6",
       "to": "c8",
       "kind": "per_capita",
@@ -308,7 +370,7 @@
       "curve": 0
     },
     {
-      "id": "f8",
+      "id": "f12",
       "from": "c7",
       "to": "c9",
       "kind": "per_capita",
@@ -317,7 +379,7 @@
       "curve": 0
     },
     {
-      "id": "f9",
+      "id": "f13",
       "from": "c7",
       "to": "c8",
       "kind": "per_capita",

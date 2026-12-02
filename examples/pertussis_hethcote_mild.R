@@ -5,20 +5,53 @@
 ## Reference: Hethcote HW. "An age-structured model for pertussis transmission." Math Biosci 1997;145:89–136. https://doi.org/10.1016/S0025-5564(97)00014-X
 ## Source: https://doi.org/10.1016/S0025-5564(97)00014-X
 ##
+## Assumptions:
+##   - Infection and vaccination give full immunity that wanes into a partially immune state
+##     (W).
+##   - Infections in waned people are always mild and half as infectious (rel_m); severe
+##     infections happen only in the never-infected, never-vaccinated.
+##   - A fixed share p_vac of newborns is vaccinated.
+##   - Births balance background deaths in every compartment, so the population size is
+##     constant.
+##   - [simplification] Hethcote (1997) is age-structured with many age groups; here
+##     everything is one group, with illustrative values.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Frequency-dependent: the rate of S → Ip (driven by Ip, Im); W → Im (driven by Ip, Im)
+##     is divided by a population total, so the number of contacts per person does not grow
+##     with population size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##
 ## Compartments: S, Ip, R, V, W, Im
 ## Flows (time unit: years):
-##   (outside) -> S  : (1 - p_vac) * mu * N
-##   (outside) -> V  : p_vac * mu * N
-##   S -> Ip         : foi * S
-##   Ip -> R         : g_rec * Ip
-##   R -> W          : w_nat * R
-##   V -> W          : w_vac * V
-##   W -> Im         : foi * W
-##   Im -> R         : g_rec * Im
-##   S -> (outside)  : mu * S
+##   (outside) -> S   : (1 - p_vac) * mu * N
+##   (outside) -> V   : p_vac * mu * N
+##   S -> Ip          : foi * S
+##   Ip -> R          : g_rec * Ip
+##   R -> W           : w_nat * R
+##   V -> W           : w_vac * V
+##   W -> Im          : foi * W
+##   Im -> R          : g_rec * Im
+##   S -> (outside)   : mu * S
+##   Ip -> (outside)  : mu * Ip
+##   R -> (outside)   : mu * R
+##   V -> (outside)   : mu * V
+##   W -> (outside)   : mu * W
+##   Im -> (outside)  : mu * Im
 
 library(deSolve)
 
@@ -59,11 +92,11 @@ pertussis_hethcote_mild_model <- function(t, state, parameters) {
 
     # Rates of change
     dS <- (1 - p_vac) * mu * N - foi * S - mu * S
-    dIp <- foi * S - g_rec * Ip
-    dR <- g_rec * Ip - w_nat * R + g_rec * Im
-    dV <- p_vac * mu * N - w_vac * V
-    dW <- w_nat * R + w_vac * V - foi * W
-    dIm <- foi * W - g_rec * Im
+    dIp <- foi * S - g_rec * Ip - mu * Ip
+    dR <- g_rec * Ip - w_nat * R + g_rec * Im - mu * R
+    dV <- p_vac * mu * N - w_vac * V - mu * V
+    dW <- w_nat * R + w_vac * V - foi * W - mu * W
+    dIm <- foi * W - g_rec * Im - mu * Im
 
     list(c(dS, dIp, dR, dV, dW, dIm))
   })

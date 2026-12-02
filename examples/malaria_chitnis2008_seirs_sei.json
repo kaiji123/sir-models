@@ -6,6 +6,24 @@
   "description": "Plasmodium falciparum malaria, generic high- or low-transmission settings in sub-Saharan Africa.\nParameter values: 0 of 17 checked against the source; the rest are recalled or illustrative.",
   "reference": "Chitnis N, Hyman JM, Cushing JM (2008). Determining important parameters in the spread of malaria through the sensitivity analysis of a mathematical model. Bull Math Biol 70(5):1272–1296. https://doi.org/10.1007/s11538-008-9299-0 — the equations (1a–g) and…",
   "referenceUrl": "https://doi.org/10.1007/s11538-008-9299-0",
+  "assumptions": [
+    {
+      "text": "The number of bites is limited both by how often mosquitoes want to bite and by how many bites a human can receive, moving smoothly from frequency dependence to mass action.",
+      "type": "model"
+    },
+    {
+      "text": "Recovered humans are partially immune and asymptomatic but slightly infectious to mosquitoes; immunity wanes.",
+      "type": "model"
+    },
+    {
+      "text": "Death rates of humans and mosquitoes rise linearly with their own population size.",
+      "type": "model"
+    },
+    {
+      "text": "All newborn humans and mosquitoes are susceptible; humans also arrive by immigration.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "7300",

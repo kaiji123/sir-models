@@ -6,6 +6,20 @@
   "description": "A proportion of cases is hospitalised; deaths occur in hospital.",
   "reference": "Vynnycky & White (2010), An Introduction to Infectious Disease Modelling, ch. 4 (structure)",
   "referenceUrl": "",
+  "assumptions": [
+    {
+      "text": "Hospitalised people (H) do not transmit, and deaths only happen in hospital.",
+      "type": "model"
+    },
+    {
+      "text": "The proportion hospitalised (h) and the proportion of admissions who die (m) are fixed.",
+      "type": "model"
+    },
+    {
+      "text": "Hospital capacity is unlimited: care does not get worse as admissions rise.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "300",

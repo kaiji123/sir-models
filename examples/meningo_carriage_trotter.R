@@ -4,6 +4,34 @@
 ## Reference: Trotter CL, Gay NJ, Edmunds WJ. "Dynamic models of meningococcal carriage, disease, and the impact of serogroup C conjugate vaccination." Am J Epidemiol 2005;162:89–100. https://doi.org/10.1093/aje/kwi160 (record: https://researchonline.lshtm.ac.uk/6806/)
 ## Source: https://doi.org/10.1093/aje/kwi160
 ##
+## Assumptions:
+##   - The conjugate vaccine protects against carriage (ve_c), not only disease, so it
+##     reduces transmission and gives herd protection.
+##   - Invasive disease is a fixed small fraction (ccr) of new carriage acquisitions and
+##     does not affect transmission.
+##   - Carriers are not vaccinated.
+##   - Births balance background deaths in every compartment, so the population size is
+##     constant.
+##   - [simplification] Trotter et al. (2005) is age-structured; here there is one group,
+##     and only R0 is taken from the paper.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Frequency-dependent: the rate of S → Ca (driven by Ca); V → Ca (driven by Ca) is
+##     divided by a population total, so the number of contacts per person does not grow
+##     with population size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##
@@ -20,6 +48,9 @@
 ##   Rim -> V            : vac_rate * Rim
 ##   (outside) -> Cases  : ccr * acq
 ##   S -> (outside)      : mu * S
+##   Ca -> (outside)     : mu * Ca
+##   Rim -> (outside)    : mu * Rim
+##   V -> (outside)      : mu * V
 
 library(deSolve)
 
@@ -62,9 +93,9 @@ meningo_carriage_trotter_model <- function(t, state, parameters) {
 
     # Rates of change
     dS <- (1 - p_vac) * mu * N - foi * S + w_nat * Rim + w_vac * V - vac_rate * S - mu * S
-    dCa <- foi * S + (1 - ve_c) * foi * V - clr * Ca
-    dRim <- clr * Ca - w_nat * Rim - vac_rate * Rim
-    dV <- p_vac * mu * N - (1 - ve_c) * foi * V - w_vac * V + vac_rate * S + vac_rate * Rim
+    dCa <- foi * S + (1 - ve_c) * foi * V - clr * Ca - mu * Ca
+    dRim <- clr * Ca - w_nat * Rim - vac_rate * Rim - mu * Rim
+    dV <- p_vac * mu * N - (1 - ve_c) * foi * V - w_vac * V + vac_rate * S + vac_rate * Rim - mu * V
     dCases <- ccr * acq
 
     list(c(dS, dCa, dRim, dV, dCases))

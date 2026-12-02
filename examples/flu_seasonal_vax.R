@@ -5,23 +5,53 @@
 ## Reference: [ILLUSTRATIVE] textbook SIRS-V structure (Keeling & Rohani 2008, Modeling Infectious Diseases in Humans and Animals, Princeton UP, ch. 5). The reproduction-number anchor is Biggerstaff M, Cauchemez S, Reed C, Gambhir M, Finelli L. "Estimates of the…
 ## Source: https://doi.org/10.1186/1471-2334-14-480
 ##
+## Assumptions:
+##   - Transmission varies with a cosine wave over the year, peaking at t_peak.
+##   - Only susceptibles are vaccinated, during a fixed annual campaign window; no doses are
+##     wasted on immune people.
+##   - The vaccine is all-or-nothing: a share ve of those vaccinated is fully protected
+##     until protection wanes.
+##   - Infection- and vaccine-derived immunity wane back to full susceptibility; a single
+##     strain circulates every year.
+##   - Births balance background deaths in every compartment, so the population size is
+##     constant.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - Rates change over time only where written as functions of t (beta_t, tyear);
+##     everything else is constant during the run.
+##   - Frequency-dependent: the rate of S → Ip (driven by Ip) is divided by a population
+##     total, so the number of contacts per person does not grow with population size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##
 ## Compartments: S, Ip, R, V
 ## Flows (time unit: days):
-##   (outside) -> S  : mu * N
-##   S -> Ip         : foi * S
-##   Ip -> R         : g_rec * Ip
-##   R -> S          : omega_R * R
-##   S -> V          : ve * vrate * S
-##   V -> S          : omega_V * V
-##   S -> (outside)  : mu * S
+##   (outside) -> S   : mu * N
+##   S -> Ip          : foi * S
+##   Ip -> R          : g_rec * Ip
+##   R -> S           : omega_R * R
+##   S -> V           : ve * vrate * S
+##   V -> S           : omega_V * V
+##   S -> (outside)   : mu * S
+##   Ip -> (outside)  : mu * Ip
+##   R -> (outside)   : mu * R
+##   V -> (outside)   : mu * V
 
 library(deSolve)
 
 # ---- Time ------------------------------------------------------------
-times <- seq(0, 3650, by = 5)  # days
+times <- seq(0, 3650, by = 1)  # days
 
 # ---- Parameters ------------------------------------------------------
 parameters <- c(
@@ -62,16 +92,16 @@ flu_seasonal_vax_model <- function(t, state, parameters) {
 
     # Rates of change
     dS <- mu * N - foi * S + omega_R * R - ve * vrate * S + omega_V * V - mu * S
-    dIp <- foi * S - g_rec * Ip
-    dR <- g_rec * Ip - omega_R * R
-    dV <- ve * vrate * S - omega_V * V
+    dIp <- foi * S - g_rec * Ip - mu * Ip
+    dR <- g_rec * Ip - omega_R * R - mu * R
+    dV <- ve * vrate * S - omega_V * V - mu * V
 
     list(c(dS, dIp, dR, dV))
   })
 }
 
 # ---- Solve -----------------------------------------------------------
-out <- ode(y = state, times = times, func = flu_seasonal_vax_model, parms = parameters, hmax = 5)
+out <- ode(y = state, times = times, func = flu_seasonal_vax_model, parms = parameters, hmax = 1)
 out <- as.data.frame(out)
 
 # ---- Plot ------------------------------------------------------------

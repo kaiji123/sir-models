@@ -6,6 +6,24 @@
   "description": "Mumps.\nthe booster flow acts on all of S, so it also reaches never-vaccinated people.\nParameter values: 0 of 8 checked against the source; the rest are recalled or illustrative.",
   "reference": "Lewnard JA, Grad YH. \"Vaccine waning and mumps re-emergence in the United States.\" Sci Transl Med 2018;10(433):eaao5945. https://doi.org/10.1126/scitranslmed.aao5945",
   "referenceUrl": "https://doi.org/10.1126/scitranslmed.aao5945",
+  "assumptions": [
+    {
+      "text": "Infection gives lifelong immunity; vaccine immunity wanes (mean about 27 years) back to full susceptibility.",
+      "type": "model"
+    },
+    {
+      "text": "Boosters reach all susceptibles, including people who were never vaccinated.",
+      "type": "model"
+    },
+    {
+      "text": "Births balance background deaths in every compartment, so the population size is constant.",
+      "type": "model"
+    },
+    {
+      "text": "Lewnard & Grad (2018) is age-structured; here there is one age group.",
+      "type": "simplification"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "100",
@@ -204,6 +222,50 @@
       "curve": 0,
       "ox": 120,
       "oy": 350
+    },
+    {
+      "id": "f9",
+      "from": "c2",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu",
+      "output": "",
+      "curve": 0,
+      "ox": 320,
+      "oy": 270
+    },
+    {
+      "id": "f10",
+      "from": "c3",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu",
+      "output": "",
+      "curve": 0,
+      "ox": 520,
+      "oy": 350
+    },
+    {
+      "id": "f11",
+      "from": "c4",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu",
+      "output": "",
+      "curve": 0,
+      "ox": 720,
+      "oy": 350
+    },
+    {
+      "id": "f12",
+      "from": "c5",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu",
+      "output": "",
+      "curve": 0,
+      "ox": 320,
+      "oy": 430
     }
   ]
 }

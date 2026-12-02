@@ -6,6 +6,28 @@
   "description": "Varicella / herpes zoster.\nParameter values: 0 of 12 checked against the source; the rest are recalled or illustrative.",
   "reference": "Brisson M, Edmunds WJ, Gay NJ, Law B, De Serres G. \"Modelling the impact of immunization on the epidemiology of varicella zoster virus.\" Epidemiol Infect 2000;125:651–669",
   "referenceUrl": "https://pubmed.ncbi.nlm.nih.gov/?term=Brisson+2000+varicella+zoster+Epidemiol+Infect",
+  "assumptions": [
+    {
+      "text": "After varicella, VZV stays latent for life; re-exposure to varicella boosts immunity and prevents zoster (exogenous boosting).",
+      "type": "model"
+    },
+    {
+      "text": "Zoster happens only after boosting has waned, at a constant reactivation rate, and is less infectious (rel_z) than varicella.",
+      "type": "model"
+    },
+    {
+      "text": "Zoster happens at most once (Rz is permanent), and vaccinated people never get varicella or zoster.",
+      "type": "model"
+    },
+    {
+      "text": "Births balance background deaths in every compartment, so the population size is constant.",
+      "type": "model"
+    },
+    {
+      "text": "No age structure, and latency of the vaccine strain is ignored; values are mostly illustrative.",
+      "type": "simplification"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "100",
@@ -295,6 +317,94 @@
       "curve": 0,
       "ox": 120,
       "oy": 270
+    },
+    {
+      "id": "f12",
+      "from": "c2",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu",
+      "output": "",
+      "curve": 0,
+      "ox": 320,
+      "oy": 270
+    },
+    {
+      "id": "f13",
+      "from": "c3",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu",
+      "output": "",
+      "curve": 0,
+      "ox": 520,
+      "oy": 270
+    },
+    {
+      "id": "f14",
+      "from": "c4",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu",
+      "output": "",
+      "curve": 0,
+      "ox": 720,
+      "oy": 270
+    },
+    {
+      "id": "f15",
+      "from": "c5",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu",
+      "output": "",
+      "curve": 0,
+      "ox": 920,
+      "oy": 270
+    },
+    {
+      "id": "f16",
+      "from": "c6",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu",
+      "output": "",
+      "curve": 0,
+      "ox": 1120,
+      "oy": 270
+    },
+    {
+      "id": "f17",
+      "from": "c7",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu",
+      "output": "",
+      "curve": 0,
+      "ox": 1320,
+      "oy": 270
+    },
+    {
+      "id": "f18",
+      "from": "c8",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu",
+      "output": "",
+      "curve": 0,
+      "ox": 1520,
+      "oy": 270
+    },
+    {
+      "id": "f19",
+      "from": "c9",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu",
+      "output": "",
+      "curve": 0,
+      "ox": 120,
+      "oy": 486
     }
   ]
 }

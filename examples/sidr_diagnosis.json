@@ -6,6 +6,24 @@
   "description": "generic acute bacterial or viral infection with case finding (e.g. diphtheria, scabies, early COVID testing).\nR0 is about 1.53 with these values, against 4 without diagnosis.\nParameter values: 0 of 5 checked against the source; the rest are recalled or illustrative.",
   "reference": "Illustrative structure in the spirit of the treatment and control chapters of Vynnycky E. & White R.G. (2010) An Introduction to Infectious Disease Modelling, Oxford University Press, ISBN 978-0-19-856576-5, and Martcheva M. (2015) An Introduction to…",
   "referenceUrl": "https://doi.org/10.1007/978-1-4899-7612-3",
+  "assumptions": [
+    {
+      "text": "Diagnosed people keep some contacts and transmit at a reduced fraction kappa_d, and recover faster because they are treated.",
+      "type": "model"
+    },
+    {
+      "text": "Diagnosis happens at a constant rate, however long someone has been ill.",
+      "type": "model"
+    },
+    {
+      "text": "No one becomes a carrier, and recovery gives lasting immunity.",
+      "type": "model"
+    },
+    {
+      "text": "This is an illustrative structure, not taken from one study.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "200",

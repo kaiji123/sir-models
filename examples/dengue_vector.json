@@ -6,6 +6,28 @@
   "description": "Human SEIR coupled to mosquito SEI with an extrinsic incubation period.",
   "reference": "Manore et al. (2014), J. Theor. Biol. 356:174-191 (structure)",
   "referenceUrl": "",
+  "assumptions": [
+    {
+      "text": "Mosquitoes bite at a constant rate a and choose humans at random.",
+      "type": "model"
+    },
+    {
+      "text": "Only one serotype circulates, and human recovery gives lifelong immunity.",
+      "type": "model"
+    },
+    {
+      "text": "Mosquito births balance deaths, so the mosquito population size is constant, with no seasonality.",
+      "type": "model"
+    },
+    {
+      "text": "Infected mosquitoes stay infectious for life once the extrinsic incubation period ends.",
+      "type": "model"
+    },
+    {
+      "text": "Keeps only the host SEIR and vector SEI structure of Manore et al. (2014); parameter values are illustrative.",
+      "type": "simplification"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "365",

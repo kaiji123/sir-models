@@ -4,29 +4,67 @@
 ## Reference: Pitzer VE, Viboud C, Simonsen L, Steiner C, Panozzo CA, Alonso WJ, Miller MA, Glass RI, Glasser JW, Parashar UD, Grenfell BT. Demographic variability, vaccination, and the spatiotemporal dynamics of rotavirus epidemics. Science 2009;325(5938):290–294
 ## Source: https://doi.org/10.1126/science.1172330
 ##
+## Assumptions:
+##   - Maternal antibodies fully protect newborns until they wane.
+##   - Each infection is followed by temporary full immunity; later infections are less
+##     likely (sus_1, sus_2), shorter and less infectious (rho_inf).
+##   - Transmission varies seasonally as a sine wave.
+##   - Births balance background deaths in every compartment, so the population size is
+##     constant.
+##   - [simplification] No age structure, and third and later infections are merged into one
+##     stage; the published model is age-structured with up to four.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - Rates change over time only where written as functions of t (bt); everything else is
+##     constant during the run.
+##   - Frequency-dependent: the rate of S0 → I1 (driven by I1, I2, I3); S1 → I2 (driven by
+##     I1, I2, I3); S2 → I3 (driven by I1, I2, I3); S3 → I3 (driven by I1, I2, I3) is
+##     divided by a population total, so the number of contacts per person does not grow
+##     with population size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##
 ## Compartments: M, S0, I1, R1, S1, I2, R2, S2, I3, R3, S3
 ## Flows (time unit: weeks):
-##   (outside) -> M  : mu_h * N
-##   M -> S0         : omega_m * M
-##   S0 -> I1        : lam * S0
-##   I1 -> R1        : gam_1 * I1
-##   R1 -> S1        : omega_r * R1
-##   S1 -> I2        : sus_1 * lam * S1
-##   I2 -> R2        : gam_2 * I2
-##   R2 -> S2        : omega_r * R2
-##   S2 -> I3        : sus_2 * lam * S2
-##   I3 -> R3        : gam_2 * I3
-##   R3 -> S3        : omega_r * R3
-##   S3 -> I3        : sus_2 * lam * S3
-##   M -> (outside)  : mu_h * M
+##   (outside) -> M   : mu_h * N
+##   M -> S0          : omega_m * M
+##   S0 -> I1         : lam * S0
+##   I1 -> R1         : gam_1 * I1
+##   R1 -> S1         : omega_r * R1
+##   S1 -> I2         : sus_1 * lam * S1
+##   I2 -> R2         : gam_2 * I2
+##   R2 -> S2         : omega_r * R2
+##   S2 -> I3         : sus_2 * lam * S2
+##   I3 -> R3         : gam_2 * I3
+##   R3 -> S3         : omega_r * R3
+##   S3 -> I3         : sus_2 * lam * S3
+##   M -> (outside)   : mu_h * M
+##   S0 -> (outside)  : mu_h * S0
+##   I1 -> (outside)  : mu_h * I1
+##   R1 -> (outside)  : mu_h * R1
+##   S1 -> (outside)  : mu_h * S1
+##   I2 -> (outside)  : mu_h * I2
+##   R2 -> (outside)  : mu_h * R2
+##   S2 -> (outside)  : mu_h * S2
+##   I3 -> (outside)  : mu_h * I3
+##   R3 -> (outside)  : mu_h * R3
+##   S3 -> (outside)  : mu_h * S3
 
 library(deSolve)
 
 # ---- Time ------------------------------------------------------------
-times <- seq(0, 30, by = 0.05)  # weeks
+times <- seq(0, 1560, by = 2)  # weeks
 
 # ---- Parameters ------------------------------------------------------
 parameters <- c(
@@ -77,16 +115,16 @@ rotavirus_pitzer2009_model <- function(t, state, parameters) {
 
     # Rates of change
     dM <- mu_h * N - omega_m * M - mu_h * M
-    dS0 <- omega_m * M - lam * S0
-    dI1 <- lam * S0 - gam_1 * I1
-    dR1 <- gam_1 * I1 - omega_r * R1
-    dS1 <- omega_r * R1 - sus_1 * lam * S1
-    dI2 <- sus_1 * lam * S1 - gam_2 * I2
-    dR2 <- gam_2 * I2 - omega_r * R2
-    dS2 <- omega_r * R2 - sus_2 * lam * S2
-    dI3 <- sus_2 * lam * S2 - gam_2 * I3 + sus_2 * lam * S3
-    dR3 <- gam_2 * I3 - omega_r * R3
-    dS3 <- omega_r * R3 - sus_2 * lam * S3
+    dS0 <- omega_m * M - lam * S0 - mu_h * S0
+    dI1 <- lam * S0 - gam_1 * I1 - mu_h * I1
+    dR1 <- gam_1 * I1 - omega_r * R1 - mu_h * R1
+    dS1 <- omega_r * R1 - sus_1 * lam * S1 - mu_h * S1
+    dI2 <- sus_1 * lam * S1 - gam_2 * I2 - mu_h * I2
+    dR2 <- gam_2 * I2 - omega_r * R2 - mu_h * R2
+    dS2 <- omega_r * R2 - sus_2 * lam * S2 - mu_h * S2
+    dI3 <- sus_2 * lam * S2 - gam_2 * I3 + sus_2 * lam * S3 - mu_h * I3
+    dR3 <- gam_2 * I3 - omega_r * R3 - mu_h * R3
+    dS3 <- omega_r * R3 - sus_2 * lam * S3 - mu_h * S3
 
     list(c(dM, dS0, dI1, dR1, dS1, dI2, dR2, dS2, dI3, dR3, dS3))
   })

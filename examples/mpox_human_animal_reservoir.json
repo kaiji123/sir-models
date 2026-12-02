@@ -6,6 +6,28 @@
   "description": "Mpox (monkeypox), rodent reservoir → humans.\nTwo usable regimes from one structure: (a) the classical African setting — spillover-driven, R0h < 1, outbreaks that fade without the reservoir term; (b) a 2022-style outbreak — set beta_rh = 0, raise beta_hh above threshold, and read S as\nParameter values: 0 of 15 checked against the source; the rest are recalled or illustrative.",
   "reference": "Bhunu CP, Mushayabasa S (2011). Modelling the transmission dynamics of pox-like infections. IAENG International Journal of Applied Mathematics 41(2):141–149. URL https://www.iaeng.org/IJAM/issues_v41/issue_2/IJAM_41_2_09.pdf . Historical human-to-human…",
   "referenceUrl": "https://doi.org/10.1093/oxfordjournals.aje.a114747",
+  "assumptions": [
+    {
+      "text": "Humans are infected both by rodents (density-dependent spillover) and by other humans.",
+      "type": "model"
+    },
+    {
+      "text": "Residual smallpox vaccination protects partially (eps_v) and wanes.",
+      "type": "model"
+    },
+    {
+      "text": "Recovery gives lasting immunity.",
+      "type": "model"
+    },
+    {
+      "text": "Human recruitment is constant (bh) and all humans die at the background rate; infectious rodents are removed at rate gamma_r as well as dying at mu_r.",
+      "type": "model"
+    },
+    {
+      "text": "All values are illustrative except vaccine effectiveness; the paper's parameter table was not retrieved.",
+      "type": "simplification"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "1825",
@@ -43,8 +65,8 @@
       "init": "100",
       "inN": false,
       "color": "#B71C1C",
-      "x": 120,
-      "y": 356
+      "x": 520,
+      "y": 140
     },
     {
       "id": "c4",
@@ -54,7 +76,7 @@
       "inN": true,
       "color": "#FFFFFF",
       "x": 120,
-      "y": 652
+      "y": 436
     },
     {
       "id": "c5",
@@ -64,7 +86,7 @@
       "inN": true,
       "color": "#2457C5",
       "x": 320,
-      "y": 652
+      "y": 436
     },
     {
       "id": "c6",
@@ -74,7 +96,7 @@
       "inN": true,
       "color": "#E8C468",
       "x": 520,
-      "y": 652
+      "y": 436
     },
     {
       "id": "c7",
@@ -84,7 +106,7 @@
       "inN": true,
       "color": "#B71C1C",
       "x": 720,
-      "y": 652
+      "y": 436
     },
     {
       "id": "c8",
@@ -94,7 +116,7 @@
       "inN": true,
       "color": "#4E8A3E",
       "x": 920,
-      "y": 572
+      "y": 356
     },
     {
       "id": "c9",
@@ -104,7 +126,7 @@
       "inN": false,
       "color": "#111111",
       "x": 920,
-      "y": 732
+      "y": 516
     }
   ],
   "parameters": [
@@ -259,6 +281,26 @@
     },
     {
       "id": "f3",
+      "from": "c2",
+      "to": "c3",
+      "kind": "per_capita",
+      "rate": "sigma_r",
+      "output": "",
+      "curve": 0
+    },
+    {
+      "id": "f4",
+      "from": "c3",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "gamma_r",
+      "output": "",
+      "curve": 0,
+      "ox": 520,
+      "oy": 270
+    },
+    {
+      "id": "f5",
       "from": "c1",
       "to": null,
       "kind": "per_capita",
@@ -269,7 +311,29 @@
       "oy": 270
     },
     {
-      "id": "f4",
+      "id": "f6",
+      "from": "c2",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu_r",
+      "output": "",
+      "curve": 0,
+      "ox": 320,
+      "oy": 270
+    },
+    {
+      "id": "f7",
+      "from": "c3",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu_r",
+      "output": "",
+      "curve": 0,
+      "ox": 570,
+      "oy": 270
+    },
+    {
+      "id": "f8",
       "from": null,
       "to": "c4",
       "kind": "absolute",
@@ -277,10 +341,10 @@
       "output": "",
       "curve": 0,
       "ox": 120,
-      "oy": 522
+      "oy": 306
     },
     {
-      "id": "f5",
+      "id": "f9",
       "from": "c4",
       "to": "c6",
       "kind": "per_capita",
@@ -289,7 +353,7 @@
       "curve": 50
     },
     {
-      "id": "f6",
+      "id": "f10",
       "from": "c4",
       "to": "c5",
       "kind": "per_capita",
@@ -298,7 +362,7 @@
       "curve": 0
     },
     {
-      "id": "f7",
+      "id": "f11",
       "from": "c5",
       "to": "c6",
       "kind": "per_capita",
@@ -307,7 +371,7 @@
       "curve": 0
     },
     {
-      "id": "f8",
+      "id": "f12",
       "from": "c5",
       "to": "c4",
       "kind": "per_capita",
@@ -316,7 +380,7 @@
       "curve": 60
     },
     {
-      "id": "f9",
+      "id": "f13",
       "from": "c6",
       "to": "c7",
       "kind": "per_capita",
@@ -325,7 +389,7 @@
       "curve": 0
     },
     {
-      "id": "f10",
+      "id": "f14",
       "from": "c7",
       "to": "c8",
       "kind": "per_capita",
@@ -334,7 +398,7 @@
       "curve": 0
     },
     {
-      "id": "f11",
+      "id": "f15",
       "from": "c7",
       "to": "c9",
       "kind": "per_capita",
@@ -343,7 +407,7 @@
       "curve": 0
     },
     {
-      "id": "f12",
+      "id": "f16",
       "from": "c4",
       "to": null,
       "kind": "per_capita",
@@ -351,7 +415,51 @@
       "output": "",
       "curve": 0,
       "ox": 120,
-      "oy": 782
+      "oy": 566
+    },
+    {
+      "id": "f17",
+      "from": "c5",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu_h",
+      "output": "",
+      "curve": 0,
+      "ox": 320,
+      "oy": 566
+    },
+    {
+      "id": "f18",
+      "from": "c6",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu_h",
+      "output": "",
+      "curve": 0,
+      "ox": 520,
+      "oy": 566
+    },
+    {
+      "id": "f19",
+      "from": "c7",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu_h",
+      "output": "",
+      "curve": 0,
+      "ox": 720,
+      "oy": 566
+    },
+    {
+      "id": "f20",
+      "from": "c8",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu_h",
+      "output": "",
+      "curve": 0,
+      "ox": 920,
+      "oy": 486
     }
   ]
 }

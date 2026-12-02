@@ -6,6 +6,28 @@
   "description": "Pandemic influenza.\nParameter values: 0 of 25 checked against the source; the rest are recalled or illustrative.",
   "reference": "Arino J, Brauer F, van den Driessche P, Watmough J, Wu J. \"A model for influenza with vaccination and antiviral treatment.\" J Theor Biol 2008;253:118–130. https://doi.org/10.1016/j.jtbi.2008.02.026 (PDF:…",
   "referenceUrl": "https://doi.org/10.1016/j.jtbi.2008.02.026",
+  "assumptions": [
+    {
+      "text": "Latently infected people do not transmit (eps_L = 0), and asymptomatic infections are half as infectious.",
+      "type": "model"
+    },
+    {
+      "text": "Symptomatic people withdraw from a fraction q_w of contacts and leave the mixing population.",
+      "type": "model"
+    },
+    {
+      "text": "Antiviral treatment or prophylaxis reduces susceptibility and infectiousness by fixed factors (sigma) and can stop at rate theta.",
+      "type": "model"
+    },
+    {
+      "text": "Influenza deaths happen only among symptomatic cases; recovery gives immunity for the rest of the epidemic.",
+      "type": "model"
+    },
+    {
+      "text": "Some Table 1 values were assigned from row order and table captions because the PDF text extraction misaligned the labels.",
+      "type": "simplification"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "200",

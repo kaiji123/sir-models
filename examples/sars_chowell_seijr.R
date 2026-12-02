@@ -4,6 +4,32 @@
 ## Reference: Chowell G, Fenimore PW, Castillo-Garsow MA, Castillo-Chavez C. "SARS outbreaks in Ontario, Hong Kong and Singapore: the role of diagnosis and isolation as a control mechanism." J Theor Biol 2003;224:1–8
 ## Source: https://doi.org/10.1016/S0022-5193(03)00228-5
 ##
+## Assumptions:
+##   - The population is split into high-risk and lower-risk susceptibles, with relative
+##     susceptibility p_low.
+##   - Exposed people are slightly infectious (q_e), and diagnosed, isolated people (J)
+##     still transmit at a reduced fraction l_iso.
+##   - Undiagnosed and isolated cases die at the same rate.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - No births or immigration into N (S1, S2, E, Ip, J, R): it can only fall, and no new
+##     susceptibles are added.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Frequency-dependent: the rate of S1 → E (driven by Ip, E, J); S2 → E (driven by Ip,
+##     E, J) is divided by a population total, so the number of contacts per person does not
+##     grow with population size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##

@@ -5,6 +5,35 @@
 ## Reference: Structure after Pulliam JRC, Epstein JH, Dushoff J, Rahman SA, Bunning M, Jamaluddin AA, Hyatt AD, Field HE, Dobson AP, Daszak P, Henipavirus Ecology Research Group (2012). Agricultural intensification, priming for persistence and the emergence of Nipah…
 ## Source: https://doi.org/10.1098/rsif.2011.0223
 ##
+## Assumptions:
+##   - Spillover from bats to pigs and from pigs to humans grows with the number of infected
+##     animals (density-dependent); transmission within each species is frequency-dependent.
+##   - Humans transmit in the community and, more strongly, in hospital.
+##   - Bat immunity wanes; pig and human recovery gives lasting immunity.
+##   - Bat and pig births balance their deaths; humans have no births or background deaths
+##     over the outbreak.
+##   - [simplification] The human layer is assembled from Bangladesh epidemiology rather
+##     than one ODE paper, and all values are illustrative.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - No births or immigration into N_total (Sh, Eh, Ih, Hh, Rh): it can only fall, and no
+##     new susceptibles are added.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Frequency-dependent: the rate of Sb → Ib (driven by Ib); Sp → Ep (driven by Ip, Ib);
+##     Sh → Eh (driven by Ip, Ih, Hh) is divided by a population total, so the number of
+##     contacts per person does not grow with population size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##
@@ -15,11 +44,16 @@
 ##   Ib -> Rb         : gamma_b * Ib
 ##   Rb -> Sb         : wane_b * Rb
 ##   Sb -> (outside)  : mu_b * Sb
+##   Ib -> (outside)  : mu_b * Ib
+##   Rb -> (outside)  : mu_b * Rb
 ##   (outside) -> Sp  : mu_p * Np
 ##   Sp -> Ep         : lambda_p * Sp
 ##   Ep -> Ip         : sigma_p * Ep
 ##   Ip -> Rp         : gamma_p * Ip
 ##   Sp -> (outside)  : mu_p * Sp
+##   Ep -> (outside)  : mu_p * Ep
+##   Ip -> (outside)  : mu_p * Ip
+##   Rp -> (outside)  : mu_p * Rp
 ##   Sh -> Eh         : lambda_h * Sh
 ##   Eh -> Ih         : sigma_h * Eh
 ##   Ih -> Hh         : eta_h * Ih
@@ -85,12 +119,12 @@ nipah_bat_pig_human_model <- function(t, state, parameters) {
 
     # Rates of change
     dSb <- mu_b * Nb - lambda_b * Sb + wane_b * Rb - mu_b * Sb
-    dIb <- lambda_b * Sb - gamma_b * Ib
-    dRb <- gamma_b * Ib - wane_b * Rb
+    dIb <- lambda_b * Sb - gamma_b * Ib - mu_b * Ib
+    dRb <- gamma_b * Ib - wane_b * Rb - mu_b * Rb
     dSp <- mu_p * Np - lambda_p * Sp - mu_p * Sp
-    dEp <- lambda_p * Sp - sigma_p * Ep
-    dIp <- sigma_p * Ep - gamma_p * Ip
-    dRp <- gamma_p * Ip
+    dEp <- lambda_p * Sp - sigma_p * Ep - mu_p * Ep
+    dIp <- sigma_p * Ep - gamma_p * Ip - mu_p * Ip
+    dRp <- gamma_p * Ip - mu_p * Rp
     dSh <- -lambda_h * Sh
     dEh <- lambda_h * Sh - sigma_h * Eh
     dIh <- sigma_h * Eh - eta_h * Ih - gamma_h * Ih

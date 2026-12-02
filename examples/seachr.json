@@ -6,6 +6,24 @@
   "description": "Asymptomatic (A) and clinical (C) infection, hospitalisation (H), death (D),\nwaning immunity and re-exposure of recovereds (ER). Parameter values are illustrative;\nthe force of infection is an assumption (the diagram does not define it).",
   "reference": "Custom diagram",
   "referenceUrl": "",
+  "assumptions": [
+    {
+      "text": "The force of infection beta * (rA * A + C) / N is assumed; the original diagram does not define it.",
+      "type": "model"
+    },
+    {
+      "text": "Hospitalised people (H) do not transmit.",
+      "type": "model"
+    },
+    {
+      "text": "Recovered people are re-exposed at a reduced rate (sigma * lam) and then become infected again, more often asymptomatically.",
+      "type": "model"
+    },
+    {
+      "text": "Immunity also wanes slowly (alpha) back to full susceptibility.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "365",

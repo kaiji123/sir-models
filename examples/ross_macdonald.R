@@ -2,6 +2,33 @@
 ## SIS humans and SI mosquitoes. Two separate populations, so totals are defined as variables.
 ## Reference: Smith et al. (2012), PLoS Pathogens 8:e1002588; Anderson & May (1991), Infectious Diseases of Humans, ch. 14
 ##
+## Assumptions:
+##   - Mosquitoes bite at a constant rate a and choose humans at random; humans are not
+##     otherwise infectious to each other.
+##   - Infected humans recover without immunity (SIS), while infected mosquitoes stay
+##     infectious for life.
+##   - There is no extrinsic incubation period: mosquitoes are infectious as soon as they
+##     are infected.
+##   - Mosquito births balance deaths, so the mosquito population size is constant.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - No births, deaths or migration in Sh, Ih, so their total stays constant.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Frequency-dependent: the rate of Sh → Ih (driven by Iv); Sv → Iv (driven by Ih) is
+##     divided by a population total, so the number of contacts per person does not grow
+##     with population size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##

@@ -4,6 +4,33 @@
 ## the force of infection is an assumption (the diagram does not define it).
 ## Reference: Custom diagram
 ##
+## Assumptions:
+##   - The force of infection beta * (rA * A + C) / N is assumed; the original diagram does
+##     not define it.
+##   - Hospitalised people (H) do not transmit.
+##   - Recovered people are re-exposed at a reduced rate (sigma * lam) and then become
+##     infected again, more often asymptomatically.
+##   - Immunity also wanes slowly (alpha) back to full susceptibility.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - No births or immigration into N (S, E, A, C, R, ER, H): it can only fall, and no new
+##     susceptibles are added.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Frequency-dependent: the rate of S → E (driven by A, C); R → ER (driven by A, C) is
+##     divided by a population total, so the number of contacts per person does not grow
+##     with population size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##

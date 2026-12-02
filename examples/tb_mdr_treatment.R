@@ -4,6 +4,37 @@
 ## Reference: Dye C, Williams BG. "Criteria for the control of drug-resistant tuberculosis." PNAS 2000;97:8180–8185
 ## Source: https://doi.org/10.1073/pnas.140102797
 ##
+## Assumptions:
+##   - One drug-sensitive and one MDR strain; MDR transmits less well by a fixed factor
+##     fit_r.
+##   - Latent infection or past disease gives partial protection (x_prot) against
+##     reinfection.
+##   - Resistance is acquired during treatment of drug-sensitive TB at a fixed rate; MDR
+##     treatment is less successful.
+##   - Everyone dies at the background rate mu, and people with active TB also at mu_tb;
+##     births replace all deaths, so the population size is constant.
+##   - [simplification] Cohen & Murray (2004) had three strains (sensitive, unfit MDR, fit
+##     MDR); this has one MDR strain.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Frequency-dependent: the rate of S → Is (driven by Is); S → Ls (driven by Is); S → Ir
+##     (driven by Ir); S → Lr (driven by Ir); Ls → Is (driven by Is); Ls → Ir (driven by
+##     Ir); Lr → Ir (driven by Ir); Lr → Is (driven by Is); Rt → Is (driven by Is); Rt → Ir
+##     (driven by Ir) is divided by a population total, so the number of contacts per person
+##     does not grow with population size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##
@@ -24,6 +55,11 @@
 ##   Is -> Ir         : det * a_res * Is
 ##   Ir -> Rt         : (cure_nat + det * succ_r) * Ir
 ##   Is -> (outside)  : (mu + mu_tb) * Is
+##   Ir -> (outside)  : (mu + mu_tb) * Ir
+##   S -> (outside)   : mu * S
+##   Ls -> (outside)  : mu * Ls
+##   Lr -> (outside)  : mu * Lr
+##   Rt -> (outside)  : mu * Rt
 
 library(deSolve)
 
@@ -70,12 +106,12 @@ tb_mdr_treatment_model <- function(t, state, parameters) {
     foi_r <- beta_s * fit_r * Ir / N
 
     # Rates of change
-    dS <- (mu * N + mu_tb * (Is + Ir)) - p_fast * foi_s * S - (1 - p_fast) * foi_s * S - p_fast * foi_r * S - (1 - p_fast) * foi_r * S
-    dLs <- (1 - p_fast) * foi_s * S - (v_react + p_fast * (1 - x_prot) * foi_s) * Ls - p_fast * (1 - x_prot) * foi_r * Ls
-    dLr <- (1 - p_fast) * foi_r * S - (v_react + p_fast * (1 - x_prot) * foi_r) * Lr - p_fast * (1 - x_prot) * foi_s * Lr
+    dS <- (mu * N + mu_tb * (Is + Ir)) - p_fast * foi_s * S - (1 - p_fast) * foi_s * S - p_fast * foi_r * S - (1 - p_fast) * foi_r * S - mu * S
+    dLs <- (1 - p_fast) * foi_s * S - (v_react + p_fast * (1 - x_prot) * foi_s) * Ls - p_fast * (1 - x_prot) * foi_r * Ls - mu * Ls
+    dLr <- (1 - p_fast) * foi_r * S - (v_react + p_fast * (1 - x_prot) * foi_r) * Lr - p_fast * (1 - x_prot) * foi_s * Lr - mu * Lr
     dIs <- p_fast * foi_s * S + (v_react + p_fast * (1 - x_prot) * foi_s) * Ls + p_fast * (1 - x_prot) * foi_s * Lr + (relapse + p_fast * (1 - x_prot) * foi_s) * Rt - (cure_nat + det * succ_s) * Is - det * a_res * Is - (mu + mu_tb) * Is
-    dIr <- p_fast * foi_r * S + p_fast * (1 - x_prot) * foi_r * Ls + (v_react + p_fast * (1 - x_prot) * foi_r) * Lr + p_fast * (1 - x_prot) * foi_r * Rt + det * a_res * Is - (cure_nat + det * succ_r) * Ir
-    dRt <- -(relapse + p_fast * (1 - x_prot) * foi_s) * Rt - p_fast * (1 - x_prot) * foi_r * Rt + (cure_nat + det * succ_s) * Is + (cure_nat + det * succ_r) * Ir
+    dIr <- p_fast * foi_r * S + p_fast * (1 - x_prot) * foi_r * Ls + (v_react + p_fast * (1 - x_prot) * foi_r) * Lr + p_fast * (1 - x_prot) * foi_r * Rt + det * a_res * Is - (cure_nat + det * succ_r) * Ir - (mu + mu_tb) * Ir
+    dRt <- -(relapse + p_fast * (1 - x_prot) * foi_s) * Rt - p_fast * (1 - x_prot) * foi_r * Rt + (cure_nat + det * succ_s) * Is + (cure_nat + det * succ_r) * Ir - mu * Rt
 
     list(c(dS, dLs, dLr, dIs, dIr, dRt))
   })

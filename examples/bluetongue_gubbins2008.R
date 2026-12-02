@@ -4,6 +4,37 @@
 ## Reference: Gubbins S, Carpenter S, Baylis M, Wood JLN, Mellor PS (2008). Assessing the risk of bluetongue to UK livestock: uncertainty and sensitivity analyses of a temperature-dependent model for the basic reproduction number. J R Soc Interface 5(20):363–371.…
 ## Source: https://doi.org/10.1098/rsif.2007.1110
 ##
+## Assumptions:
+##   - Biting rate, midge mortality and the speed of the extrinsic incubation period all
+##     depend on temperature, which follows a sine wave over the year.
+##   - Below 13.4 °C the virus does not develop in midges.
+##   - Midges feed on cattle and sheep in fixed proportions; only sheep die of bluetongue.
+##   - The number of midges is held constant, and host births and deaths are ignored within
+##     the season.
+##   - [simplification] The temperature functions were recalled from Gubbins et al. (2008)
+##     and not checked; other values are illustrative.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - No births or immigration into N (Scow, Icow, Rcow): it can only fall, and no new
+##     susceptibles are added.
+##   - No births or immigration into N (Ssh, Ish, Rsh): it can only fall, and no new
+##     susceptibles are added.
+##   - Rates change over time only where written as functions of t (Temp); everything else
+##     is constant during the run.
+##   - Frequency-dependent: the rate of Scow → Icow (driven by Iv); Ssh → Ish (driven by
+##     Iv); Sv → Ev1 (driven by Icow, Ish) is divided by a population total, so the number
+##     of contacts per person does not grow with population size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##

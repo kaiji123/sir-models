@@ -6,10 +6,32 @@
   "description": "Schistosomiasis (S. haematobium / S. mansoni).\nParameter values: 0 of 12 checked against the source; the rest are recalled or illustrative.",
   "reference": "Structure follows the Macdonald (1965) / Anderson & May (1985, 1991) mean-worm-burden + snail-infection framework, as implemented in, for example, Sokolow SH et al. PNAS 2015;112(31):9650–9655",
   "referenceUrl": "https://doi.org/10.1073/pnas.1502651112",
+  "assumptions": [
+    {
+      "text": "Humans are tracked only through their mean worm burden; the human population H is constant.",
+      "type": "model"
+    },
+    {
+      "text": "Worms are distributed among people as a negative binomial with fixed aggregation k_agg, and only mated pairs produce eggs.",
+      "type": "model"
+    },
+    {
+      "text": "People acquire worms in proportion to the number of shedding snails; snails are infected in proportion to miracidia output.",
+      "type": "model"
+    },
+    {
+      "text": "Snails grow logistically; shedding snails do not reproduce and die faster.",
+      "type": "model"
+    },
+    {
+      "text": "The mating breakpoint is reproduced only qualitatively, and snail and worm values are illustrative.",
+      "type": "simplification"
+    }
+  ],
   "time": {
     "start": "0",
-    "stop": "30",
-    "step": "0.05",
+    "stop": "10950",
+    "step": "20",
     "unit": "days"
   },
   "population": {

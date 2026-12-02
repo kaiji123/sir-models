@@ -6,6 +6,28 @@
   "description": "Streptococcus pneumoniae carriage.\nParameter values: 0 of 8 checked against the source; the rest are recalled or illustrative.",
   "reference": "Lipsitch M. \"Vaccination against colonizing bacteria with multiple serotypes.\" PNAS 1997;94:6571–6576. https://doi.org/10.1073/pnas.94.12.6571 (PMC: https://pmc.ncbi.nlm.nih.gov/articles/PMC21091)",
   "referenceUrl": "https://doi.org/10.1073/pnas.94.12.6571",
+  "assumptions": [
+    {
+      "text": "Colonisation gives no immunity: people clear carriage and are immediately susceptible again.",
+      "type": "model"
+    },
+    {
+      "text": "Carrying one serotype reduces acquisition of the other by a fixed factor (comp); dual carriage is possible.",
+      "type": "model"
+    },
+    {
+      "text": "The vaccine protects against acquisition of vaccine-type serotypes only (ve), and protection does not wane.",
+      "type": "model"
+    },
+    {
+      "text": "Births balance background deaths in every compartment, so the population size is constant.",
+      "type": "model"
+    },
+    {
+      "text": "Whether Lipsitch (1997) allows dual carriage was not checked; set comp = 0 for complete exclusion.",
+      "type": "simplification"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "3650",
@@ -340,6 +362,83 @@
       "curve": 0,
       "ox": 120,
       "oy": 270
+    },
+    {
+      "id": "f20",
+      "from": "c2",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu",
+      "output": "",
+      "curve": 0,
+      "ox": 320,
+      "oy": 270
+    },
+    {
+      "id": "f21",
+      "from": "c3",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu",
+      "output": "",
+      "curve": 0,
+      "ox": 720,
+      "oy": 270
+    },
+    {
+      "id": "f22",
+      "from": "c4",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu",
+      "output": "",
+      "curve": 0,
+      "ox": 520,
+      "oy": 270
+    },
+    {
+      "id": "f23",
+      "from": "c5",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu",
+      "output": "",
+      "curve": 0,
+      "ox": 120,
+      "oy": 486
+    },
+    {
+      "id": "f24",
+      "from": "c6",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu",
+      "output": "",
+      "curve": 0,
+      "ox": 320,
+      "oy": 486
+    },
+    {
+      "id": "f25",
+      "from": "c7",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu",
+      "output": "",
+      "curve": 0,
+      "ox": 720,
+      "oy": 486
+    },
+    {
+      "id": "f26",
+      "from": "c8",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu",
+      "output": "",
+      "curve": 0,
+      "ox": 520,
+      "oy": 486
     }
   ]
 }

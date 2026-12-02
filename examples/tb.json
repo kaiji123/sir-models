@@ -6,6 +6,24 @@
   "description": "New infections progress rapidly to disease with probability p, otherwise enter long-term latency (L)\nwith slow reactivation; treated/self-cured cases can relapse.",
   "reference": "Vynnycky & White (2010), An Introduction to Infectious Disease Modelling, ch. 3; Blower et al. (1995), Nature Medicine 1:815-821",
   "referenceUrl": "",
+  "assumptions": [
+    {
+      "text": "A fixed proportion p of new infections progresses quickly to disease; the rest enter lifelong latency with a constant reactivation rate v.",
+      "type": "model"
+    },
+    {
+      "text": "Latently infected people cannot be reinfected: there is no exogenous reinfection.",
+      "type": "model"
+    },
+    {
+      "text": "Only active TB (I) is infectious.",
+      "type": "model"
+    },
+    {
+      "text": "TB deaths are replaced by births (muTB * I is added to births), so the population size is constant.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "200",

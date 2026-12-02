@@ -5,6 +5,32 @@
 ## Reference: O'Neill X, White A, Ruiz-Fons F, Gortázar C (2020). Modelling the transmission and persistence of African swine fever in wild boar in contrasting European scenarios. Scientific Reports 10:5895
 ## Source: https://doi.org/10.1038/s41598-020-62736-y
 ##
+## Assumptions:
+##   - Boar that die of ASF become infectious carcasses, which keep infecting boar until
+##     they decay or are removed.
+##   - Pigs are infected both directly (frequency-dependent) and by carcasses
+##     (density-dependent).
+##   - Births follow logistic growth towards carrying capacity Kb; survivors are immune for
+##     life.
+##   - [simplification] Only the case fatality is well established; the rates are
+##     illustrative and seasonality is left out.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Frequency-dependent: the rate of S → E (driven by Ii, Cr) is divided by a population
+##     total, so the number of contacts per person does not grow with population size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##
@@ -16,6 +42,8 @@
 ##   Ii -> Cr         : gamma * cfr * Ii
 ##   Ii -> R          : gamma * (1 - cfr) * Ii
 ##   S -> (outside)   : (mub + hunt) * S
+##   E -> (outside)   : (mub + hunt) * E
+##   R -> (outside)   : (mub + hunt) * R
 ##   Ii -> (outside)  : (mub + hunt) * Ii
 ##   Cr -> (outside)  : (decay_c + remove_c) * Cr
 
@@ -61,9 +89,9 @@ asf_wild_boar_carcass_model <- function(t, state, parameters) {
 
     # Rates of change
     dS <- pmax(dens, 0) * N - lambda * S - (mub + hunt) * S
-    dE <- lambda * S - sigma * E
+    dE <- lambda * S - sigma * E - (mub + hunt) * E
     dIi <- sigma * E - gamma * cfr * Ii - gamma * (1 - cfr) * Ii - (mub + hunt) * Ii
-    dR <- gamma * (1 - cfr) * Ii
+    dR <- gamma * (1 - cfr) * Ii - (mub + hunt) * R
     dCr <- gamma * cfr * Ii - (decay_c + remove_c) * Cr
 
     list(c(dS, dE, dIi, dR, dCr))

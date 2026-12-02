@@ -3,6 +3,31 @@
 ## with slow reactivation; treated/self-cured cases can relapse.
 ## Reference: Vynnycky & White (2010), An Introduction to Infectious Disease Modelling, ch. 3; Blower et al. (1995), Nature Medicine 1:815-821
 ##
+## Assumptions:
+##   - A fixed proportion p of new infections progresses quickly to disease; the rest enter
+##     lifelong latency with a constant reactivation rate v.
+##   - Latently infected people cannot be reinfected: there is no exogenous reinfection.
+##   - Only active TB (I) is infectious.
+##   - TB deaths are replaced by births (muTB * I is added to births), so the population
+##     size is constant.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Frequency-dependent: the rate of S → I (driven by I); S → L (driven by I) is divided
+##     by a population total, so the number of contacts per person does not grow with
+##     population size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##

@@ -4,6 +4,32 @@
 ## Reference: Structure is a generic composite in the style of many PrEP models. The efficacy value comes from McCormack S, Dunn DT, et al. Pre-exposure prophylaxis to prevent the acquisition of HIV-1 infection (PROUD). Lancet 2016;387:53–60
 ## Source: https://doi.org/10.1016/S0140-6736(15)00056-2
 ##
+## Assumptions:
+##   - Acute infection is ten times as infectious (ra) as chronic infection; virally
+##     suppressed people on ART do not transmit (eps_art = 0).
+##   - PrEP reduces the risk of infection by 86% (PROUD trial); people start and stop PrEP
+##     at constant rates.
+##   - Diagnosed people do not change their sexual behaviour.
+##   - Everyone has the same partner change rate; HIV deaths are replaced by new
+##     susceptibles.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Frequency-dependent: the rate of S → Ia (driven by Ia, Ic, Dx, Av); Sp → Ia (driven
+##     by Ia, Ic, Dx, Av) is divided by a population total, so the number of contacts per
+##     person does not grow with population size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##

@@ -6,6 +6,16 @@
   "description": "Infection without lasting immunity (e.g. many bacterial STIs): recovered people become susceptible again.",
   "reference": "Keeling & Rohani (2008), Modeling Infectious Diseases in Humans and Animals, §2.4",
   "referenceUrl": "",
+  "assumptions": [
+    {
+      "text": "Recovery gives no immunity at all: recovered people are immediately as susceptible as before.",
+      "type": "model"
+    },
+    {
+      "text": "There is no latent period: people are infectious as soon as they are infected.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "200",

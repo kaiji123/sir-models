@@ -4,6 +4,32 @@
 ## Reference: The core-group concept and the mixing structure come from Hethcote HW, Yorke JA. Gonorrhea Transmission Dynamics and Control. Lecture Notes in Biomathematics 56, Springer, 1984
 ## Source: https://doi.org/10.1007/978-3-662-07544-9
 ##
+## Assumptions:
+##   - Two sexual-activity groups mix partly within their own group (eps_mix) and partly at
+##     random in proportion to partner numbers.
+##   - People with AIDS have no sexual partners, and people on ART are much less infectious
+##     (eps_art).
+##   - AIDS deaths are replaced by new susceptibles, a fixed share f_h of them
+##     high-activity.
+##   - One sex: the model does not separate men and women.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Frequency-dependent: the rate of S_h → I_h (driven by I_h, A_h, Y_h, I_l, A_l, Y_l);
+##     S_l → I_l (driven by I_l, A_l, Y_l, I_h, A_h, Y_h) is divided by a population total,
+##     so the number of contacts per person does not grow with population size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##

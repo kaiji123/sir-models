@@ -4,6 +4,33 @@
 ## Reference: Keeling MJ, Gilligan CA (2000). Metapopulation dynamics of bubonic plague. Nature 407:903–906. https://doi.org/10.1038/35038073 ; and Keeling MJ, Gilligan CA (2000) Bubonic plague: a metapopulation model of a zoonosis. Proc R Soc B 267:2219–2230,…
 ## Source: https://doi.org/10.1038/35038073
 ##
+## Assumptions:
+##   - Rats are SIR; a fixed share p_inh of offspring of resistant rats inherit resistance,
+##     and infected rats do not breed.
+##   - Fleas leave rats that die of plague and search for a new host; when rats are scarce
+##     they bite humans instead.
+##   - Humans do not feed back into the rat-flea system.
+##   - Nf is the mean number of fleas per rat, not a head count.
+##   - [simplification] The rat-flea equations and values were recalled, not read; the human
+##     SIR block is an illustrative add-on.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Frequency-dependent: the rate of Srat → Irat (driven by Ff); Shum → Ihum (driven by
+##     Ff) is divided by a population total, so the number of contacts per person does not
+##     grow with population size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##

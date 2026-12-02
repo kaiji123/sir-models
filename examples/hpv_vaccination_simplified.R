@@ -4,6 +4,34 @@
 ## Reference: Simplified from Elbasha EH, Dasbach EJ, Insinga RP. Model for assessing human papillomavirus vaccination strategies. Emerg Infect Dis 2007;13(1):28–41
 ## Source: https://doi.org/10.3201/eid1301.060438
 ##
+## Assumptions:
+##   - A single high-risk HPV type, with random heterosexual mixing.
+##   - A fixed share of cleared infections leads to natural immunity, which wanes; the rest
+##     return to susceptible straight away.
+##   - Vaccination is at entry into the sexually active population and is leaky (ve), with
+##     no waning when w_vac = 0.
+##   - Disease (CIN, cancer) is not modelled and does not affect transmission.
+##   - [simplification] Elbasha et al. (2007) also includes age, sexual activity groups, CIN
+##     and cancer stages, screening and warts; all are left out, and values are
+##     illustrative.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Frequency-dependent: the rate of Sf → If (driven by Im); Vf → If (driven by Im); Sm →
+##     Im (driven by If); Vm → Im (driven by If) is divided by a population total, so the
+##     number of contacts per person does not grow with population size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##

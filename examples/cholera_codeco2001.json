@@ -6,6 +6,24 @@
   "description": "Cholera (Vibrio cholerae).\nParameter values: 6 of 6 checked against the source; the rest are recalled or illustrative.",
   "reference": "Codeço CT. Endemic and epidemic dynamics of cholera: the role of the aquatic reservoir. BMC Infect Dis 2001;1:1",
   "referenceUrl": "https://doi.org/10.1186/1471-2334-1-1",
+  "assumptions": [
+    {
+      "text": "People are infected only from the water; there is no direct person-to-person transmission.",
+      "type": "model"
+    },
+    {
+      "text": "The probability of infection follows a saturating dose-response a * B / (K + B), where K is the dose that infects half of those exposed.",
+      "type": "model"
+    },
+    {
+      "text": "Every infected person sheds bacteria into the water at the same rate e; bacteria cannot multiply in the water (net loss rate -nb_mb).",
+      "type": "model"
+    },
+    {
+      "text": "Adds a recovered compartment R for bookkeeping; the original has only S and I with a constant human population.",
+      "type": "simplification"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "730",

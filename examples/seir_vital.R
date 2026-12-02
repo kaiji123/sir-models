@@ -2,6 +2,30 @@
 ## Endemic SEIR parameterised by R0 (measles-like): transmission rate derived from R0.
 ## Reference: Keeling & Rohani (2008), Modeling Infectious Diseases in Humans and Animals, §2.5 (Program 2.6)
 ##
+## Assumptions:
+##   - Births exactly balance deaths (same rate mu), and every newborn is susceptible.
+##   - Latently infected people (E) do not transmit.
+##   - beta is derived from R0 using the SEIR formula with background mortality, so R0 is
+##     the input, not beta.
+##   - Recovery gives complete, lifelong immunity, and the infection does not change
+##     mortality.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Frequency-dependent: the rate of S → E (driven by I) is divided by a population
+##     total, so the number of contacts per person does not grow with population size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##

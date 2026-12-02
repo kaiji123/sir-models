@@ -6,6 +6,16 @@
   "description": "cholera (Bari 1973 epidemic), generic.\nThe incidence g(I)S with g bounded represents protective behaviour or saturation at high prevalence.\nParameter values: 0 of 3 checked against the source; the rest are recalled or illustrative.",
   "reference": "Capasso V. & Serio G. (1978) \"A generalization of the Kermack–McKendrick deterministic epidemic model\", Math. Biosci. 42:43–61",
   "referenceUrl": "https://doi.org/10.1016/0025-5564(78)90006-8",
+  "assumptions": [
+    {
+      "text": "The force of infection saturates at high prevalence (beta * I / (1 + alpha_s * I)), standing in for protective behaviour or crowding.",
+      "type": "model"
+    },
+    {
+      "text": "Recovery gives lifelong immunity; there are no births or deaths.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "365",

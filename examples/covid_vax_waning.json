@@ -6,6 +6,28 @@
   "description": "COVID-19.\nvh_red would need a separate exposed class for vaccinated people (E_v) to act properly.\nParameter values: 0 of 13 checked against the source; the rest are recalled or illustrative.",
   "reference": "[ILLUSTRATIVE] generic structure of the kind used in many 2021 vaccination models. Values are chosen to be plausible, not taken from a single paper. Waning anchor: Andrews N et al. \"Covid-19 vaccine effectiveness against the Omicron (B.1.1.529) variant.\" N…",
   "referenceUrl": "https://doi.org/10.1056/NEJMoa2119451",
+  "assumptions": [
+    {
+      "text": "Vaccines reduce the risk of infection (leaky), with high protection (ve_V) that wanes to low protection (ve_W); boosters restore high protection.",
+      "type": "model"
+    },
+    {
+      "text": "Infections in vaccinated people are as infectious, as severe and as long as in unvaccinated people (vh_red is listed but unused).",
+      "type": "model"
+    },
+    {
+      "text": "Infection-derived immunity wanes into the same partially protected state as waned vaccination.",
+      "type": "model"
+    },
+    {
+      "text": "Deaths happen only in hospital.",
+      "type": "model"
+    },
+    {
+      "text": "An illustrative structure, not taken from one study.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "730",

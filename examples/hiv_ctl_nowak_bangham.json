@@ -6,6 +6,20 @@
   "description": "Within-host virus–immune-response dynamics (formulated for HIV/HTLV-1 and LCMV).\nFour compartments, and the only nonlinearity beyond standard mass action is the bilinear CTL proliferation term cz Ii Zc, which in the generator's grammar is an absolute inflow to Zc (the rate is not per-capita in a single source compartmen\nParameter values: 0 of 9 checked against the source; the rest are recalled or illustrative.",
   "reference": "Nowak MA, Bangham CRM (1996). Population dynamics of immune responses to persistent viruses. Science 272(5258):74–79",
   "referenceUrl": "https://doi.org/10.1126/science.272.5258.74",
+  "assumptions": [
+    {
+      "text": "Cytotoxic T cells kill infected cells and multiply in proportion to both infected cells and existing CTLs.",
+      "type": "model"
+    },
+    {
+      "text": "Target cells are produced at a constant rate, and infected cells produce virus at a constant rate.",
+      "type": "model"
+    },
+    {
+      "text": "An illustrative theory model: the values are not estimates.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "200",

@@ -6,10 +6,32 @@
   "description": "Norovirus gastroenteritis.\nParameter values: 0 of 8 checked against the source; the rest are recalled or illustrative.",
   "reference": "Simmons K, Gambhir M, Leon J, Lopman B. Duration of immunity to norovirus gastroenteritis. Emerg Infect Dis 2013;19(8):1260–1267",
   "referenceUrl": "https://doi.org/10.3201/eid1908.130472",
+  "assumptions": [
+    {
+      "text": "All first infections are symptomatic.",
+      "type": "model"
+    },
+    {
+      "text": "Immunity protects against disease but not infection: immune people are reinfected asymptomatically at the full rate.",
+      "type": "model"
+    },
+    {
+      "text": "Latent and asymptomatic people transmit at a reduced fraction eps_ea of the symptomatic rate.",
+      "type": "model"
+    },
+    {
+      "text": "Births balance background deaths in every compartment, so the population size is constant.",
+      "type": "model"
+    },
+    {
+      "text": "One age group; the paper used separate contact rates for children under 5 and others, so R0 here is approximate.",
+      "type": "simplification"
+    }
+  ],
   "time": {
     "start": "0",
-    "stop": "30",
-    "step": "0.05",
+    "stop": "10950",
+    "step": "20",
     "unit": "days"
   },
   "population": {
@@ -205,6 +227,61 @@
       "rate": "1/theta_d",
       "output": "",
       "curve": 60
+    },
+    {
+      "id": "f8",
+      "from": "c1",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu_h",
+      "output": "",
+      "curve": 0,
+      "ox": 120,
+      "oy": 270
+    },
+    {
+      "id": "f9",
+      "from": "c2",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu_h",
+      "output": "",
+      "curve": 0,
+      "ox": 320,
+      "oy": 270
+    },
+    {
+      "id": "f10",
+      "from": "c3",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu_h",
+      "output": "",
+      "curve": 0,
+      "ox": 520,
+      "oy": 270
+    },
+    {
+      "id": "f11",
+      "from": "c4",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu_h",
+      "output": "",
+      "curve": 0,
+      "ox": 720,
+      "oy": 270
+    },
+    {
+      "id": "f12",
+      "from": "c5",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu_h",
+      "output": "",
+      "curve": 0,
+      "ox": 920,
+      "oy": 270
     }
   ]
 }

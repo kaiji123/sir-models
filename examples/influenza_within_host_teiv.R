@@ -5,6 +5,32 @@
 ## Reference: Baccam P, Beauchemin C, Macken CA, Hayden FG, Perelson AS (2006). Kinetics of influenza A virus infection in humans. Journal of Virology 80(15):7590–7599
 ## Source: https://doi.org/10.1128/JVI.01623-05
 ##
+## Assumptions:
+##   - The infection ends only because target cells run out: there is no regeneration and no
+##     immune response.
+##   - Newly infected cells pass through an eclipse phase (I1) before producing virus.
+##   - [simplification] Sources disagree on the units and values of the parameters; check
+##     them against Baccam et al. (2006) before use.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - No births or immigration into Tc, I1, I2: their total can only fall, and no new
+##     susceptibles are added.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Not divided by a population total: the rate of Tc → I1 (driven by V) grows with the
+##     absolute numbers in the driving compartments (density-dependent mass action, or
+##     another form such as a saturating dose-response).
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##

@@ -1,9 +1,36 @@
 ## two-strain SIR with partial cross-immunity (reduced susceptibility)
 ## influenza strains, dengue serotypes (without ADE), RSV.
 ## There are 8 compartments and no simultaneous coinfection.
-## Parameter values: 0 of 8 checked against the source; the rest are recalled or illustrative.
+## Parameter values: 0 of 9 checked against the source; the rest are recalled or illustrative.
 ## Reference: Keeling M.J. & Rohani P. (2008), Chapter 4 ("Multi-pathogen / multi-host"), Section 4.1 and companion Program 4.1 (from memory; the companion site was unreachable). Original framework: Castillo-Chavez C., Hethcote H.W., Andreasen V., Levin S.A., Liu W.M.…
 ## Source: https://doi.org/10.1007/BF00275810
+##
+## Assumptions:
+##   - Nobody is infected with both strains at once.
+##   - Recovery from one strain reduces susceptibility to the other by a fixed factor
+##     (sigma), but not its infectiousness or duration.
+##   - After infection with both strains a person is immune to both for life.
+##   - Each strain is imported at a small constant rate (imp, about one infection a year),
+##     so it never dies out completely between epidemics.
+##   - Births balance deaths, and the infection causes no deaths.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Frequency-dependent: the rate of S → I1 (driven by I1, J1); S → I2 (driven by I2,
+##     J2); R1 → J2 (driven by I2, J2); R2 → J1 (driven by I1, J1) is divided by a
+##     population total, so the number of contacts per person does not grow with population
+##     size.
 ##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
@@ -31,7 +58,7 @@
 library(deSolve)
 
 # ---- Time ------------------------------------------------------------
-times <- seq(0, 50, by = 0.05)  # days
+times <- seq(0, 18250, by = 20)  # days
 
 # ---- Parameters ------------------------------------------------------
 parameters <- c(
@@ -42,6 +69,7 @@ parameters <- c(
   gamma2 = 1 / 7,       # recovery, strain 2 (1/day) [illustrative]
   sigma12 = 0.5,        # susceptibility to strain 2 after strain 1 (1 = no cross-immunity, 0 = full) [illustrative]
   sigma21 = 0.5,        # susceptibility to strain 1 after strain 2 [illustrative]
+  imp = 1 / 365,        # imported infections of each strain (about 1 a year); keeps the troughs between epidemics above zero so the 50-year run stays solvable (1/day) [illustrative]
   N0 = 100000           # value taken from the notes text [recalled]
 )
 
@@ -65,8 +93,8 @@ two_strain_cross_immunity_model <- function(t, state, parameters) {
     N <- S + I1 + I2 + R1 + R2 + J1 + J2 + R12
 
     # Derived quantities
-    lambda1 <- beta1 * (I1 + J1) / N
-    lambda2 <- beta2 * (I2 + J2) / N
+    lambda1 <- (beta1 * (I1 + J1) + imp) / N
+    lambda2 <- (beta2 * (I2 + J2) + imp) / N
 
     # Rates of change
     dS <- mu * N - lambda1 * S - lambda2 * S - mu * S

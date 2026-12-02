@@ -4,6 +4,36 @@
 ## Reference: Althaus CL, Heijne JCM, Roellin A, Low N. Transmission dynamics of Chlamydia trachomatis affect the impact of screening programmes. Epidemics 2010;2(3):123–131
 ## Source: https://doi.org/10.1016/j.epidem.2010.04.002
 ##
+## Assumptions:
+##   - Partnerships are heterosexual and random, with the same partner change rate for
+##     everyone.
+##   - Natural clearance of asymptomatic infection gives temporary immunity, but treatment
+##     (after symptoms or screening) does not ("arrested immunity").
+##   - Symptomatic infections are always treated; screening finds asymptomatic infections at
+##     a constant rate.
+##   - Latently infected people do not transmit.
+##   - [simplification] The asymmetry between treatment and natural clearance was not
+##     checked against the full paper.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - No births, deaths or migration in N (Sf, Ef, Iaf, Isf, Rf), so it stays constant.
+##   - No births, deaths or migration in N (Sm, Em, Iam, Ism, Rm), so it stays constant.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Frequency-dependent: the rate of Sf → Ef (driven by Iam, Ism); Sm → Em (driven by
+##     Iaf, Isf) is divided by a population total, so the number of contacts per person does
+##     not grow with population size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##

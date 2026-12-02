@@ -6,6 +6,20 @@
   "description": "Influenza A within-host dynamics in experimentally infected humans.\nFour compartments, no target-cell regeneration and no host death terms — over a 7–10 day infection, target-cell depletion alone terminates the infection, which is the model's central claim.\nParameter values: 0 of 6 checked against the source; the rest are recalled or illustrative.",
   "reference": "Baccam P, Beauchemin C, Macken CA, Hayden FG, Perelson AS (2006). Kinetics of influenza A virus infection in humans. Journal of Virology 80(15):7590–7599",
   "referenceUrl": "https://doi.org/10.1128/JVI.01623-05",
+  "assumptions": [
+    {
+      "text": "The infection ends only because target cells run out: there is no regeneration and no immune response.",
+      "type": "model"
+    },
+    {
+      "text": "Newly infected cells pass through an eclipse phase (I1) before producing virus.",
+      "type": "model"
+    },
+    {
+      "text": "Sources disagree on the units and values of the parameters; check them against Baccam et al. (2006) before use.",
+      "type": "simplification"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "10",

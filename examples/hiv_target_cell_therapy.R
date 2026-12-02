@@ -5,6 +5,33 @@
 ## Reference: Perelson AS, Neumann AU, Markowitz M, Leonard JM, Ho DD (1996). HIV-1 dynamics in vivo: virion clearance rate, infected cell life-span, and viral generation time. Science 271(5255):1582–1586
 ## Source: https://doi.org/10.1126/science.271.5255.1582
 ##
+## Assumptions:
+##   - Infection is limited by the supply of target cells, which are produced at a constant
+##     rate; there is no immune response.
+##   - Infected cells produce virus at a constant rate from the moment they are infected (no
+##     eclipse phase).
+##   - Therapy starts on day tau_rx with constant efficacy against infection (eps_rt) and
+##     virus production (eps_pi).
+##   - Compartments are cell and virus concentrations, not people, and use different units
+##     (per µL and per mL).
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - Rates change over time only where written as functions of t (on_rx); everything else
+##     is constant during the run.
+##   - Not divided by a population total: the rate of Tc → Ii (driven by V) grows with the
+##     absolute numbers in the driving compartments (density-dependent mass action, or
+##     another form such as a saturating dose-response).
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##

@@ -6,6 +6,24 @@
   "description": "Chikungunya, Réunion Island epidemic 2005–2006.\nParameter values: 0 of 8 checked against the source; the rest are recalled or illustrative.",
   "reference": "Yakob L, Clements ACA (2013). A mathematical model of chikungunya dynamics and control: the major epidemic on Réunion Island. PLoS ONE 8(3):e57448. https://doi.org/10.1371/journal.pone.0057448 . Parameter values were read from the paper this session; β1…",
   "referenceUrl": "https://doi.org/10.1371/journal.pone.0057448",
+  "assumptions": [
+    {
+      "text": "Symptomatic and asymptomatic people are equally infectious to mosquitoes.",
+      "type": "model"
+    },
+    {
+      "text": "Recovery gives lifelong immunity; there are no human births or deaths during the epidemic.",
+      "type": "model"
+    },
+    {
+      "text": "Mosquito births balance deaths, so the mosquito population size is constant, with no seasonality.",
+      "type": "model"
+    },
+    {
+      "text": "The equations are rebuilt from the text, because they appear only as images; whether asymptomatic people infect mosquitoes is not confirmed.",
+      "type": "simplification"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "365",

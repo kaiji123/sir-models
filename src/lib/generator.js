@@ -10,6 +10,7 @@
  *   version: 1,
  *   name: "SEIR",
  *   description: "", reference: "", referenceUrl: "",
+ *   assumptions:  [{ text, type: "model"|"simplification" }]   (optional)
  *   time: { start: "0", stop: "100", step: "1", unit: "days" },
  *   population: { name: "N" },
  *   solver: { hmax: "1" },            (optional: maximum solver step, for pulsed schedules)
@@ -19,6 +20,9 @@
  *   flows:        [{ id, from, to, kind: "per_capita"|"absolute", rate,
  *                    output, curve, ox, oy }]
  * }
+ * assumptions are free text written by the modeller: "model" for assumptions of the
+ * model itself, "simplification" for where this version departs from its source.
+ * impliedAssumptions(model) adds the ones that can be read off the equations.
  * flows[].from / flows[].to are compartment ids, or null for "outside the
  * system" (births, immigration, deaths, emigration).
  *   per_capita flow  = rate * <source compartment>   (what diagrams usually label)
@@ -423,6 +427,164 @@ function validate(model) {
 }
 
 // ---------------------------------------------------------------------------
+// Assumptions
+// ---------------------------------------------------------------------------
+
+var ASSUMPTION_TYPES = ['model', 'simplification'];
+
+/** The modeller's assumptions, cleaned: [{text, type}] with empty entries dropped. */
+function assumptionList(model) {
+  return (model.assumptions || []).map(function (a) {
+    var text = typeof a === 'string' ? a : (a && a.text);
+    var type = a && has(ASSUMPTION_TYPES, a.type) ? a.type : 'model';
+    return { text: String(text == null ? '' : text).trim(), type: type };
+  }).filter(function (a) { return a.text; });
+}
+
+/**
+ * Assumptions that follow from the equations themselves, whatever the modeller wrote.
+ * Returns [{key, text}] in a fixed order. Only states what the structure guarantees.
+ */
+function impliedAssumptions(model) {
+  var comps = model.compartments || [];
+  var vars = model.variables || [];
+  var flows = model.flows || [];
+  var byId = compartmentById(model);
+  var popName = (model.population && model.population.name) || 'N';
+  var compNames = comps.map(function (c) { return c.name; });
+  var out = [];
+  function add(key, text) { out.push({ key: key, text: text }); }
+
+  function idents(src) { var a = analyze(src); return a.ok ? a.idents : []; }
+  // Variables that are just a sum of compartments (a population total).
+  var totals = {};
+  vars.forEach(function (v) {
+    var a = analyze(v.expr);
+    if (!a.ok || a.funcs.length || a.idents.length < 2) return;
+    var simple = a.tokens.every(function (t) {
+      return (t.t === 'id' && has(compNames, t.v)) || (t.t === 'op' && t.v === '+') || t.t === 'lp' || t.t === 'rp';
+    });
+    if (simple) totals[v.name] = true;
+  });
+  var varByName = {};
+  vars.forEach(function (v) { varByName[v.name] = v; });
+  // Every identifier an expression depends on, following variables.
+  function closure(src) {
+    var seen = {};
+    var list = [];
+    (function walk(names) {
+      names.forEach(function (n) {
+        if (seen[n]) return;
+        seen[n] = true;
+        list.push(n);
+        // A population total scales the rate; its compartments do not drive it.
+        if (varByName[n] && !totals[n]) walk(idents(varByName[n].expr));
+      });
+    })(idents(src));
+    return list;
+  }
+  function flowLabel(f) {
+    return (f.from != null && byId[f.from] ? byId[f.from].name : '(outside)') + ' → '
+      + (f.to != null && byId[f.to] ? byId[f.to].name : '(outside)');
+  }
+
+  add('deterministic', 'Deterministic: the equations follow average behaviour in a large population. Chance events '
+    + '(an outbreak dying out by luck, extinction at small numbers) are not modelled, and compartments can hold '
+    + 'fractions of individuals.');
+  add('homogeneous', 'Within each compartment all individuals are identical and mix at random. '
+    + 'Differences between individuals (age, risk, place) exist only where the diagram splits them into separate compartments.');
+  if (flows.some(function (f) { return f.kind !== 'absolute' && f.from != null; })) {
+    add('memoryless', 'Per-capita flows are memoryless: the chance of leaving a compartment does not depend on how '
+      + 'long someone has been in it. With a constant rate r the time spent there is exponentially distributed with '
+      + 'mean 1/r; a chain of compartments gives a more realistic, peaked duration.');
+  }
+
+  // Population size, per group of compartments joined by flows (hosts, vectors, reservoirs...).
+  // A group with compartments counted in the total is judged on that total (a flow into an
+  // uncounted death compartment is a loss); any other group on its flows to and from outside.
+  var inN = {};
+  comps.forEach(function (c) { if (c.inN !== false) inN[c.id] = true; });
+  var group = {};
+  comps.forEach(function (c) { group[c.id] = c.id; });
+  function root(id) { while (group[id] !== id) id = group[id]; return id; }
+  flows.forEach(function (f) { if (f.from != null && f.to != null && byId[f.from] && byId[f.to]) group[root(f.from)] = root(f.to); });
+  var groups = [];
+  var seenGroup = {};
+  comps.forEach(function (c) {
+    var r = root(c.id);
+    if (!seenGroup[r]) { seenGroup[r] = []; groups.push(seenGroup[r]); }
+    seenGroup[r].push(c);
+  });
+  var single = groups.length === 1;
+  groups.forEach(function (g) {
+    var ids = {};
+    g.forEach(function (c) { ids[c.id] = true; });
+    var counted = g.filter(function (c) { return inN[c.id]; });
+    var member = counted.length ? function (id) { return !!inN[id]; } : function (id) { return !!ids[id]; };
+    var gains = flows.some(function (f) { return member(f.to) && !member(f.from); });
+    var losses = flows.some(function (f) { return member(f.from) && !member(f.to); });
+    if (gains || g.length < 2 && !losses) return;
+    var names = (counted.length ? counted : g).map(function (c) { return c.name; });
+    var whole = counted.length === comps.length;
+    var desc = whole ? 'the total ' + popName : counted.length ? popName + ' (' + names.join(', ') + ')' : names.join(', ');
+    if (!losses) {
+      add('closed', whole && single && !flows.some(function (f) { return f.from == null || f.to == null; })
+        ? 'Closed population: no births, deaths or migration, so ' + desc + ' stays constant. '
+          + 'Reasonable for a single epidemic that is short compared with a lifetime.'
+        : 'No births, deaths or migration in ' + desc + ', so ' + (counted.length ? 'it stays' : 'their total stays') + ' constant.');
+    } else {
+      add('no_births', 'No births or immigration into ' + desc + ': ' + (counted.length ? 'it' : 'their total')
+        + ' can only fall, and no new susceptibles are added.');
+    }
+  });
+
+  var timed = [];
+  vars.forEach(function (v) { if (has(idents(v.expr), 't')) timed.push(v.name); });
+  flows.forEach(function (f) { if (has(idents(f.rate), 't')) timed.push('the rate of ' + flowLabel(f)); });
+  if (!timed.length) {
+    add('constant_rates', 'All parameters are constant in time: no seasonality, interventions or behaviour change during the run.');
+  } else {
+    add('time_varying', 'Rates change over time only where written as functions of t (' + timed.join(', ')
+      + '); everything else is constant during the run.');
+  }
+
+  var freq = [];
+  var other = [];
+  flows.forEach(function (f) {
+    if (f.from == null || f.to == null || f.kind === 'absolute') return;
+    var src = byId[f.from] ? byId[f.from].name : null;
+    var deps = closure(f.rate);
+    var drivers = deps.filter(function (n) { return has(compNames, n) && n !== src; });
+    if (!drivers.length) return;
+    var scaled = has(deps, popName) || deps.some(function (n) { return totals[n]; });
+    (scaled ? freq : other).push(flowLabel(f) + ' (driven by ' + drivers.join(', ') + ')');
+  });
+  if (freq.length) {
+    add('frequency_dependent', 'Frequency-dependent: the rate of ' + freq.join('; ') + ' is divided by a population total, so the '
+      + 'number of contacts per person does not grow with population size.');
+  }
+  if (other.length) {
+    add('density_dependent', 'Not divided by a population total: the rate of ' + other.join('; ') + ' grows with the absolute numbers '
+      + 'in the driving compartments (density-dependent mass action, or another form such as a saturating dose-response).');
+  }
+  return out;
+}
+
+function wrapComment(prefix, cont, text, width) {
+  var words = String(text).split(/\s+/).filter(Boolean);
+  var lines = [];
+  var cur = prefix;
+  var fresh = true;
+  words.forEach(function (w) {
+    if (!fresh && (cur + ' ' + w).length > width) { lines.push(cur); cur = cont + w; return; }
+    cur += (fresh ? '' : ' ') + w;
+    fresh = false;
+  });
+  lines.push(cur);
+  return lines;
+}
+
+// ---------------------------------------------------------------------------
 // Code generation
 // ---------------------------------------------------------------------------
 
@@ -497,6 +659,20 @@ function generate(model) {
   }
   if (model.reference) L.push('## Reference: ' + oneLine(model.reference));
   if (model.referenceUrl) L.push('## Source: ' + oneLine(model.referenceUrl));
+  var assumptions = assumptionList(model);
+  if (assumptions.length) {
+    L.push('##');
+    L.push('## Assumptions:');
+    assumptions.forEach(function (a) {
+      var text = (a.type === 'simplification' ? '[simplification] ' : '') + oneLine(a.text);
+      wrapComment('##   - ', '##     ', text, 92).forEach(function (l) { L.push(l); });
+    });
+  }
+  L.push('##');
+  L.push('## Implied by the equations:');
+  impliedAssumptions(model).forEach(function (a) {
+    wrapComment('##   - ', '##     ', a.text, 92).forEach(function (l) { L.push(l); });
+  });
   L.push('##');
   L.push('## Generated from a compartmental model diagram (model format v' + FORMAT_VERSION + ').');
   L.push('## Regenerating from the same diagram always gives this exact file.');
@@ -666,6 +842,7 @@ function serialize(model) {
     description: model.description || '',
     reference: model.reference || '',
     referenceUrl: model.referenceUrl || '',
+    assumptions: assumptionList(model).length ? assumptionList(model) : undefined,
     time: pick(model.time || {}, ['start', 'stop', 'step', 'unit']),
     population: pick(model.population || { name: 'N' }, ['name']),
     solver: model.solver && model.solver.hmax ? pick(model.solver, ['hmax']) : undefined,
@@ -694,4 +871,7 @@ export {
   renameReferences,
   serialize,
   functionName,
+  ASSUMPTION_TYPES,
+  assumptionList,
+  impliedAssumptions,
 };

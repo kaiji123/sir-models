@@ -1,10 +1,12 @@
 ---
 import '../../styles/app.css';
 import { LIBRARY, CATEGORIES } from '../../lib/library.js';
-import { generate } from '../../lib/generator.js';
+import { generate, assumptionList, impliedAssumptions } from '../../lib/generator.js';
 
 // Code is generated at build time with the same generator the editor uses.
-const entries = LIBRARY.map((m) => ({ m, code: generate(m).code }));
+const entries = LIBRARY.map((m) => ({
+  m, code: generate(m).code, assumptions: assumptionList(m), implied: impliedAssumptions(m),
+}));
 const textColor = (hex) => {
   const n = parseInt(hex.slice(1), 16);
   const lum = (0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255;
@@ -44,7 +46,7 @@ const isUrl = (u) => /^https?:\/\//.test(u || '');
       <p class="muted small">Tip: <code>has:I</code> finds models with a compartment named I, <code>-word</code> excludes, <code>"exact phrase"</code> matches a phrase.</p>
 
       <div class="lib-grid" id="grid">
-        {entries.map(({ m, code }) => (
+        {entries.map(({ m, code, assumptions, implied }) => (
           <article class="lib-card" id={m.id} data-id={m.id}>
             <div class="lib-hit-top"><h3>{m.name}</h3><span class="muted small">{m.category}</span></div>
             <div class="chips">
@@ -60,6 +62,16 @@ const isUrl = (u) => /^https?:\/\//.test(u || '');
                   : m.reference}
               </p>
             )}
+            <details class="assumptions">
+              <summary>Assumptions ({assumptions.length + implied.length})</summary>
+              <ul>
+                {assumptions.map((a) => (
+                  <li class={a.type}>{a.type === 'simplification' && <span class="tag">Simplification</span>}{a.text}</li>
+                ))}
+              </ul>
+              <p class="muted small">Implied by the equations:</p>
+              <ul class="implied">{implied.map((a) => <li>{a.text}</li>)}</ul>
+            </details>
             <details>
               <summary>Show R code</summary>
               <pre class="code">{code}</pre>

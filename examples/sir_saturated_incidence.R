@@ -5,6 +5,30 @@
 ## Reference: Capasso V. & Serio G. (1978) "A generalization of the Kermack–McKendrick deterministic epidemic model", Math. Biosci. 42:43–61
 ## Source: https://doi.org/10.1016/0025-5564(78)90006-8
 ##
+## Assumptions:
+##   - The force of infection saturates at high prevalence (beta * I / (1 + alpha_s * I)),
+##     standing in for protective behaviour or crowding.
+##   - Recovery gives lifelong immunity; there are no births or deaths.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - Closed population: no births, deaths or migration, so the total N stays constant.
+##     Reasonable for a single epidemic that is short compared with a lifetime.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Not divided by a population total: the rate of S → I (driven by I) grows with the
+##     absolute numbers in the driving compartments (density-dependent mass action, or
+##     another form such as a saturating dose-response).
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##

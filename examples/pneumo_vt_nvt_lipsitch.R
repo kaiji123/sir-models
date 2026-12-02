@@ -4,30 +4,69 @@
 ## Reference: Lipsitch M. "Vaccination against colonizing bacteria with multiple serotypes." PNAS 1997;94:6571–6576. https://doi.org/10.1073/pnas.94.12.6571 (PMC: https://pmc.ncbi.nlm.nih.gov/articles/PMC21091)
 ## Source: https://doi.org/10.1073/pnas.94.12.6571
 ##
+## Assumptions:
+##   - Colonisation gives no immunity: people clear carriage and are immediately susceptible
+##     again.
+##   - Carrying one serotype reduces acquisition of the other by a fixed factor (comp); dual
+##     carriage is possible.
+##   - The vaccine protects against acquisition of vaccine-type serotypes only (ve), and
+##     protection does not wane.
+##   - Births balance background deaths in every compartment, so the population size is
+##     constant.
+##   - [simplification] Whether Lipsitch (1997) allows dual carriage was not checked; set
+##     comp = 0 for complete exclusion.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Frequency-dependent: the rate of X → Y1 (driven by Y1, Y12, Y1v, Y12v); X → Y2
+##     (driven by Y2, Y12, Y2v, Y12v); Y1 → Y12 (driven by Y2, Y12, Y2v, Y12v); Y2 → Y12
+##     (driven by Y1, Y12, Y1v, Y12v); Xv → Y1v (driven by Y1, Y12, Y1v, Y12v); Xv → Y2v
+##     (driven by Y2, Y12, Y2v, Y12v); Y1v → Y12v (driven by Y2, Y12, Y2v, Y12v); Y2v → Y12v
+##     (driven by Y1, Y12, Y1v, Y12v) is divided by a population total, so the number of
+##     contacts per person does not grow with population size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##
 ## Compartments: X, Y1, Y2, Y12, Xv, Y1v, Y2v, Y12v
 ## Flows (time unit: days):
-##   (outside) -> X   : (1 - p_vac) * mu * N
-##   (outside) -> Xv  : p_vac * mu * N
-##   X -> Y1          : foi1 * X
-##   X -> Y2          : foi2 * X
-##   Y1 -> Y12        : comp * foi2 * Y1
-##   Y2 -> Y12        : comp * foi1 * Y2
-##   Y1 -> X          : clr * Y1
-##   Y2 -> X          : clr * Y2
-##   Y12 -> Y2        : clr * Y12
-##   Y12 -> Y1        : clr * Y12
-##   Xv -> Y1v        : (1 - ve) * foi1 * Xv
-##   Xv -> Y2v        : foi2 * Xv
-##   Y1v -> Y12v      : comp * foi2 * Y1v
-##   Y2v -> Y12v      : comp * (1 - ve) * foi1 * Y2v
-##   Y1v -> Xv        : clr * Y1v
-##   Y2v -> Xv        : clr * Y2v
-##   Y12v -> Y2v      : clr * Y12v
-##   Y12v -> Y1v      : clr * Y12v
-##   X -> (outside)   : mu * X
+##   (outside) -> X     : (1 - p_vac) * mu * N
+##   (outside) -> Xv    : p_vac * mu * N
+##   X -> Y1            : foi1 * X
+##   X -> Y2            : foi2 * X
+##   Y1 -> Y12          : comp * foi2 * Y1
+##   Y2 -> Y12          : comp * foi1 * Y2
+##   Y1 -> X            : clr * Y1
+##   Y2 -> X            : clr * Y2
+##   Y12 -> Y2          : clr * Y12
+##   Y12 -> Y1          : clr * Y12
+##   Xv -> Y1v          : (1 - ve) * foi1 * Xv
+##   Xv -> Y2v          : foi2 * Xv
+##   Y1v -> Y12v        : comp * foi2 * Y1v
+##   Y2v -> Y12v        : comp * (1 - ve) * foi1 * Y2v
+##   Y1v -> Xv          : clr * Y1v
+##   Y2v -> Xv          : clr * Y2v
+##   Y12v -> Y2v        : clr * Y12v
+##   Y12v -> Y1v        : clr * Y12v
+##   X -> (outside)     : mu * X
+##   Y1 -> (outside)    : mu * Y1
+##   Y2 -> (outside)    : mu * Y2
+##   Y12 -> (outside)   : mu * Y12
+##   Xv -> (outside)    : mu * Xv
+##   Y1v -> (outside)   : mu * Y1v
+##   Y2v -> (outside)   : mu * Y2v
+##   Y12v -> (outside)  : mu * Y12v
 
 library(deSolve)
 
@@ -71,13 +110,13 @@ pneumo_vt_nvt_lipsitch_model <- function(t, state, parameters) {
 
     # Rates of change
     dX <- (1 - p_vac) * mu * N - foi1 * X - foi2 * X + clr * Y1 + clr * Y2 - mu * X
-    dY1 <- foi1 * X - comp * foi2 * Y1 - clr * Y1 + clr * Y12
-    dY2 <- foi2 * X - comp * foi1 * Y2 - clr * Y2 + clr * Y12
-    dY12 <- comp * foi2 * Y1 + comp * foi1 * Y2 - clr * Y12 - clr * Y12
-    dXv <- p_vac * mu * N - (1 - ve) * foi1 * Xv - foi2 * Xv + clr * Y1v + clr * Y2v
-    dY1v <- (1 - ve) * foi1 * Xv - comp * foi2 * Y1v - clr * Y1v + clr * Y12v
-    dY2v <- foi2 * Xv - comp * (1 - ve) * foi1 * Y2v - clr * Y2v + clr * Y12v
-    dY12v <- comp * foi2 * Y1v + comp * (1 - ve) * foi1 * Y2v - clr * Y12v - clr * Y12v
+    dY1 <- foi1 * X - comp * foi2 * Y1 - clr * Y1 + clr * Y12 - mu * Y1
+    dY2 <- foi2 * X - comp * foi1 * Y2 - clr * Y2 + clr * Y12 - mu * Y2
+    dY12 <- comp * foi2 * Y1 + comp * foi1 * Y2 - clr * Y12 - clr * Y12 - mu * Y12
+    dXv <- p_vac * mu * N - (1 - ve) * foi1 * Xv - foi2 * Xv + clr * Y1v + clr * Y2v - mu * Xv
+    dY1v <- (1 - ve) * foi1 * Xv - comp * foi2 * Y1v - clr * Y1v + clr * Y12v - mu * Y1v
+    dY2v <- foi2 * Xv - comp * (1 - ve) * foi1 * Y2v - clr * Y2v + clr * Y12v - mu * Y2v
+    dY12v <- comp * foi2 * Y1v + comp * (1 - ve) * foi1 * Y2v - clr * Y12v - clr * Y12v - mu * Y12v
 
     list(c(dX, dY1, dY2, dY12, dXv, dY1v, dY2v, dY12v))
   })

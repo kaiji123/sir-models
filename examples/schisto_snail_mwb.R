@@ -4,6 +4,34 @@
 ## Reference: Structure follows the Macdonald (1965) / Anderson & May (1985, 1991) mean-worm-burden + snail-infection framework, as implemented in, for example, Sokolow SH et al. PNAS 2015;112(31):9650–9655
 ## Source: https://doi.org/10.1073/pnas.1502651112
 ##
+## Assumptions:
+##   - Humans are tracked only through their mean worm burden; the human population H is
+##     constant.
+##   - Worms are distributed among people as a negative binomial with fixed aggregation
+##     k_agg, and only mated pairs produce eggs.
+##   - People acquire worms in proportion to the number of shedding snails; snails are
+##     infected in proportion to miracidia output.
+##   - Snails grow logistically; shedding snails do not reproduce and die faster.
+##   - [simplification] The mating breakpoint is reproduced only qualitatively, and snail
+##     and worm values are illustrative.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Not divided by a population total: the rate of Sn → En (driven by Wm) grows with the
+##     absolute numbers in the driving compartments (density-dependent mass action, or
+##     another form such as a saturating dose-response).
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##
@@ -21,7 +49,7 @@
 library(deSolve)
 
 # ---- Time ------------------------------------------------------------
-times <- seq(0, 30, by = 0.05)  # days
+times <- seq(0, 10950, by = 20)  # days
 
 # ---- Parameters ------------------------------------------------------
 parameters <- c(

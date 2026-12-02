@@ -6,6 +6,24 @@
   "description": "Children and adults with a who-acquires-infection-from-whom (WAIFW) matrix and ageing.",
   "reference": "Anderson & May (1991), Infectious Diseases of Humans, ch. 9; Keeling & Rohani (2008), Modeling Infectious Diseases in Humans and Animals, §3.1",
   "referenceUrl": "",
+  "assumptions": [
+    {
+      "text": "Mixing between children and adults is described by a fixed WAIFW matrix of four transmission rates.",
+      "type": "model"
+    },
+    {
+      "text": "Children age into adults at a constant rate, so time spent as a child is exponentially distributed rather than a fixed 15 years.",
+      "type": "model"
+    },
+    {
+      "text": "Adult mortality (mu_a) is set so that deaths balance births and the total population stays constant.",
+      "type": "model"
+    },
+    {
+      "text": "Recovery gives lifelong immunity in both age groups.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "50",

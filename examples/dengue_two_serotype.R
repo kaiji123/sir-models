@@ -4,6 +4,33 @@
 ## Reference: Esteva L, Vargas C (2003). Coexistence of different serotypes of dengue virus. J Math Biol 46:31–47
 ## Source: https://doi.org/10.1007/s00285-002-0168-4
 ##
+## Assumptions:
+##   - Infection with one serotype gives lifelong immunity to it; secondary infections with
+##     the other serotype are possible, and immunity after two infections is complete.
+##   - Secondary infections are as infectious as primary ones (x_sec = 1, no
+##     antibody-dependent enhancement) and last as long.
+##   - Mosquitoes have no extrinsic incubation period and stay infectious for life; mosquito
+##     recruitment is constant (A_v).
+##   - There is no temporary cross-protection between serotypes.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Frequency-dependent: the rate of Sh → I1 (driven by Iv1); Sh → I2 (driven by Iv2); R1
+##     → I12 (driven by Iv2); R2 → I21 (driven by Iv1); Sv → Iv1 (driven by I1, I21); Sv →
+##     Iv2 (driven by I2, I12) is divided by a population total, so the number of contacts
+##     per person does not grow with population size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##

@@ -6,17 +6,39 @@
   "description": "Scabies (Sarcoptes scabiei).\nParameter values: 0 of 9 checked against the source; the rest are recalled or illustrative.",
   "reference": "Lydeamore MJ, Campbell PT, Regan DG, Tong SYC, Andrews RM, Steer AC, Romani L, Kaldor JM, McVernon J, McCaw JM. A biological model of scabies infection dynamics and treatment informs mass drug administration strategies to increase the likelihood of…",
   "referenceUrl": "https://doi.org/10.1016/j.mbs.2018.08.007",
+  "assumptions": [
+    {
+      "text": "Infestation gives no immunity: cured people are immediately susceptible again.",
+      "type": "model"
+    },
+    {
+      "text": "Ivermectin kills mites but not eggs: after one dose people carry eggs (Ie) that hatch into a new infestation unless the second dose clears them.",
+      "type": "model"
+    },
+    {
+      "text": "Carried eggs (Ie) are not infectious.",
+      "type": "model"
+    },
+    {
+      "text": "Each dose reaches a random share of the population, independently of who got the first dose.",
+      "type": "model"
+    },
+    {
+      "text": "Lydeamore et al. (2019) is simplified to two infected states.",
+      "type": "simplification"
+    }
+  ],
   "time": {
     "start": "0",
-    "stop": "3",
-    "step": "0.005",
+    "stop": "1095",
+    "step": "1",
     "unit": "days"
   },
   "population": {
     "name": "N"
   },
   "solver": {
-    "hmax": "0.005"
+    "hmax": "1"
   },
   "compartments": [
     {

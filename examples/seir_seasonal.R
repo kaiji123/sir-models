@@ -2,6 +2,28 @@
 ## Sinusoidal seasonality in transmission produces multi-annual epidemic cycles (measles-like).
 ## Reference: Keeling & Rohani (2008), Modeling Infectious Diseases in Humans and Animals, §5.2
 ##
+## Assumptions:
+##   - Transmission varies with a sine wave of period one year (amplitude beta1); nothing
+##     else is seasonal.
+##   - Births exactly balance deaths, and every newborn is susceptible.
+##   - Recovery gives lifelong immunity.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - Rates change over time only where written as functions of t (beta); everything else
+##     is constant during the run.
+##   - Frequency-dependent: the rate of S → E (driven by I) is divided by a population
+##     total, so the number of contacts per person does not grow with population size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##

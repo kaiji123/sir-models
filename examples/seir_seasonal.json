@@ -6,6 +6,20 @@
   "description": "Sinusoidal seasonality in transmission produces multi-annual epidemic cycles (measles-like).",
   "reference": "Keeling & Rohani (2008), Modeling Infectious Diseases in Humans and Animals, §5.2",
   "referenceUrl": "",
+  "assumptions": [
+    {
+      "text": "Transmission varies with a sine wave of period one year (amplitude beta1); nothing else is seasonal.",
+      "type": "model"
+    },
+    {
+      "text": "Births exactly balance deaths, and every newborn is susceptible.",
+      "type": "model"
+    },
+    {
+      "text": "Recovery gives lifelong immunity.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "100",

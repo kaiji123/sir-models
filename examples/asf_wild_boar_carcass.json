@@ -6,6 +6,24 @@
   "description": "African swine fever virus, Eurasian wild boar (Sus scrofa).\nThe key structural feature is that dead infectious hosts move into a long-lived environmental compartment rather than out of the system: Ii > Cr is the flow that lets ASF persist at very low host density, because Cr decays on a timescale of\nParameter values: 0 of 11 checked against the source; the rest are recalled or illustrative.",
   "reference": "O'Neill X, White A, Ruiz-Fons F, Gortázar C (2020). Modelling the transmission and persistence of African swine fever in wild boar in contrasting European scenarios. Scientific Reports 10:5895",
   "referenceUrl": "https://doi.org/10.1038/s41598-020-62736-y",
+  "assumptions": [
+    {
+      "text": "Boar that die of ASF become infectious carcasses, which keep infecting boar until they decay or are removed.",
+      "type": "model"
+    },
+    {
+      "text": "Pigs are infected both directly (frequency-dependent) and by carcasses (density-dependent).",
+      "type": "model"
+    },
+    {
+      "text": "Births follow logistic growth towards carrying capacity Kb; survivors are immune for life.",
+      "type": "model"
+    },
+    {
+      "text": "Only the case fatality is well established; the rates are illustrative and seasonality is left out.",
+      "type": "simplification"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "1095",
@@ -219,6 +237,28 @@
     },
     {
       "id": "f7",
+      "from": "c2",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mub + hunt",
+      "output": "",
+      "curve": 0,
+      "ox": 320,
+      "oy": 350
+    },
+    {
+      "id": "f8",
+      "from": "c4",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mub + hunt",
+      "output": "",
+      "curve": 0,
+      "ox": 720,
+      "oy": 270
+    },
+    {
+      "id": "f9",
       "from": "c3",
       "to": null,
       "kind": "per_capita",
@@ -229,7 +269,7 @@
       "oy": 350
     },
     {
-      "id": "f8",
+      "id": "f10",
       "from": "c5",
       "to": null,
       "kind": "per_capita",

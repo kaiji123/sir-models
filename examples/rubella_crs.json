@@ -6,6 +6,24 @@
   "description": "Rubella / CRS.\nParameter values: 0 of 9 checked against the source; the rest are recalled or illustrative.",
   "reference": "Anderson RM, May RM. \"Vaccination against rubella and measles: quantitative investigations of different policies.\" J Hyg (Lond) 1983;90:259–325",
   "referenceUrl": "https://doi.org/10.1017/S002217240002893X",
+  "assumptions": [
+    {
+      "text": "Children and adults mix at random; a constant share of adult susceptibles is pregnant at any time.",
+      "type": "model"
+    },
+    {
+      "text": "A fixed share q_crs of infections in pregnant women leads to a baby with congenital rubella syndrome.",
+      "type": "model"
+    },
+    {
+      "text": "Vaccination is given only at birth, is perfect and lifelong; vaccinated people do not age between groups.",
+      "type": "model"
+    },
+    {
+      "text": "Ageing out of childhood is exponential (mean 15 years) rather than at a fixed age.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "80",
@@ -268,6 +286,28 @@
     },
     {
       "id": "f11",
+      "from": "c5",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu_ad",
+      "output": "",
+      "curve": 0,
+      "ox": 520,
+      "oy": 430
+    },
+    {
+      "id": "f12",
+      "from": "c6",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu_ad",
+      "output": "",
+      "curve": 0,
+      "ox": 720,
+      "oy": 350
+    },
+    {
+      "id": "f13",
       "from": "c7",
       "to": null,
       "kind": "per_capita",
@@ -278,7 +318,7 @@
       "oy": 646
     },
     {
-      "id": "f12",
+      "id": "f14",
       "from": null,
       "to": "c8",
       "kind": "absolute",

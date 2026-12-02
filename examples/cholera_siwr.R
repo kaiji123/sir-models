@@ -3,6 +3,32 @@
 ## (W is a normalised pathogen concentration, so it is excluded from N).
 ## Reference: Tien & Earn (2010), Bull. Math. Biol. 72:1506-1533
 ##
+## Assumptions:
+##   - People are infected both directly by other people (betaI) and from the water (betaW),
+##     and the two routes add up.
+##   - Infection from water grows linearly with pathogen concentration W, with no saturation
+##     at high doses.
+##   - Every infectious person sheds into the water at the same rate, and pathogens decay at
+##     a constant rate xi.
+##   - Recovery gives lasting immunity within the time simulated.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - No births, deaths or migration in N (S, I, R), so it stays constant.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Frequency-dependent: the rate of S → I (driven by I, W) is divided by a population
+##     total, so the number of contacts per person does not grow with population size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##

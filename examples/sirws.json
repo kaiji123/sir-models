@@ -6,6 +6,20 @@
   "description": "Immunity wanes through a W stage; re-exposure while in W boosts immunity back to R (pertussis-like).",
   "reference": "Lavine, King & Bjornstad (2011), PNAS 108:7259-7264",
   "referenceUrl": "",
+  "assumptions": [
+    {
+      "text": "Immunity wanes in two steps (R to W to S), so the duration of immunity is Erlang-distributed with mean 1/kappa.",
+      "type": "model"
+    },
+    {
+      "text": "Exposure while immunity is waning (W) never causes infection; it boosts immunity straight back to R.",
+      "type": "model"
+    },
+    {
+      "text": "Births exactly balance deaths, and every newborn is susceptible.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "100",

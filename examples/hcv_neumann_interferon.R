@@ -5,6 +5,29 @@
 ## Reference: Neumann AU, Lam NP, Dahari H, Gretch DR, Wiley TE, Layden TJ, Perelson AS (1998). Hepatitis C viral dynamics in vivo and the antiviral efficacy of interferon-α therapy. Science 282(5386):103–107
 ## Source: https://doi.org/10.1126/science.282.5386.103
 ##
+## Assumptions:
+##   - Interferon can block virus production (eta) and new infections (eps); the paper found
+##     that it mainly blocks production.
+##   - Therapy takes effect after a short delay tau_lag and then has constant efficacy.
+##   - Target cells are produced at a constant rate; there is no immune response.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - Rates change over time only where written as functions of t (on_rx); everything else
+##     is constant during the run.
+##   - Not divided by a population total: the rate of Tc → Ii (driven by V) grows with the
+##     absolute numbers in the driving compartments (density-dependent mass action, or
+##     another form such as a saturating dose-response).
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##

@@ -6,10 +6,32 @@
   "description": "Typhoid fever (S. Typhi), South Asia (Kolkata, Delhi, Vellore).\nParameter values: 3 of 11 checked against the source; the rest are recalled or illustrative.",
   "reference": "Pitzer VE, Bowles CC, Baker S, Kang G, Balaji V, Farrar JJ, Grenfell BT. Predicting the impact of vaccination on the transmission dynamics of typhoid in South Asia: a mathematical modeling study. PLoS Negl Trop Dis 2014;8(1):e2642",
   "referenceUrl": "https://doi.org/10.1371/journal.pntd.0002642",
+  "assumptions": [
+    {
+      "text": "Chronic carriers never clear infection; they leave only by dying.",
+      "type": "model"
+    },
+    {
+      "text": "Transmission is split between a short cycle (person to person) and a long cycle (through contaminated water, which is seasonal).",
+      "type": "model"
+    },
+    {
+      "text": "After immunity wanes, reinfections are subclinical and, like carriers, less infectious (r_car).",
+      "type": "model"
+    },
+    {
+      "text": "Drops the age structure of the published model.",
+      "type": "simplification"
+    },
+    {
+      "text": "The paper's equations (Text S1) were not readable, so the structure is reconstructed from the main text.",
+      "type": "simplification"
+    }
+  ],
   "time": {
     "start": "0",
-    "stop": "50",
-    "step": "0.05",
+    "stop": "2600",
+    "step": "5",
     "unit": "weeks"
   },
   "population": {

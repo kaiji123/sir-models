@@ -5,6 +5,29 @@
 ## Reference: Gumel A.B. et al. (2004) "Modelling strategies for controlling SARS outbreaks", Proc. R. Soc. B 271:2223–2232
 ## Source: https://doi.org/10.1098/rspb.2004.2800
 ##
+## Assumptions:
+##   - Exposed people (E) are mildly infectious, and isolation (H) reduces but does not stop
+##     transmission.
+##   - Quarantined exposed people (Q) cause no infections (eps_Q = 0).
+##   - Quarantine and isolation happen at constant rates, with unlimited capacity.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Frequency-dependent: the rate of S → E (driven by I, E, Q, H) is divided by a
+##     population total, so the number of contacts per person does not grow with population
+##     size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##

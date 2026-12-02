@@ -5,6 +5,35 @@
 ## Reference: Cox DR, Donnelly CA, Bourne FJ, Gettinby G, McInerney JP, Morrison WI, Woodroffe R (2005). Simple model for tuberculosis in cattle and badgers. PNAS 102(49):17588–17593
 ## Source: https://doi.org/10.1073/pnas.0509003102
 ##
+## Assumptions:
+##   - Cattle are infected by other cattle (frequency-dependent) and by badgers
+##     (density-dependent), and badgers by both.
+##   - Infected cattle are test-negative at first (Ec), so test-and-slaughter catches only
+##     test-positive animals.
+##   - Reactors and background deaths are replaced by restocking, so herd size stays roughly
+##     constant.
+##   - Culling badgers can raise transmission to cattle (perturbation effect), switched on
+##     whenever culling is active.
+##   - [simplification] The published parameter table was not retrieved; all rates are
+##     illustrative.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Frequency-dependent: the rate of Sc → Ec (driven by Ic, Ib); Sb → Eb (driven by Ib,
+##     Ic) is divided by a population total, so the number of contacts per person does not
+##     grow with population size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##
@@ -15,10 +44,14 @@
 ##   Ec -> Ic         : sigma_c * Ec
 ##   Ic -> CRc        : test * Ic
 ##   Sc -> (outside)  : mu_c * Sc
+##   Ec -> (outside)  : mu_c * Ec
+##   Ic -> (outside)  : mu_c * Ic
 ##   (outside) -> Sb  : (mu_b * Nb + alpha_b * Ib + cull_b * Nb)
 ##   Sb -> Eb         : lambda_b * Sb
 ##   Eb -> Ib         : sigma_b * Eb
 ##   Sb -> (outside)  : (mu_b + cull_b) * Sb
+##   Eb -> (outside)  : (mu_b + cull_b) * Eb
+##   Ib -> (outside)  : (mu_b + alpha_b + cull_b) * Ib
 
 library(deSolve)
 
@@ -66,11 +99,11 @@ btb_cattle_badger_model <- function(t, state, parameters) {
 
     # Rates of change
     dSc <- (mu_c * N + test * Ic) - lambda_c * Sc - mu_c * Sc
-    dEc <- lambda_c * Sc - sigma_c * Ec
-    dIc <- sigma_c * Ec - test * Ic
+    dEc <- lambda_c * Sc - sigma_c * Ec - mu_c * Ec
+    dIc <- sigma_c * Ec - test * Ic - mu_c * Ic
     dSb <- (mu_b * Nb + alpha_b * Ib + cull_b * Nb) - lambda_b * Sb - (mu_b + cull_b) * Sb
-    dEb <- lambda_b * Sb - sigma_b * Eb
-    dIb <- sigma_b * Eb
+    dEb <- lambda_b * Sb - sigma_b * Eb - (mu_b + cull_b) * Eb
+    dIb <- sigma_b * Eb - (mu_b + alpha_b + cull_b) * Ib
     dCRc <- test * Ic
 
     list(c(dSc, dEc, dIc, dSb, dEb, dIb, dCRc))

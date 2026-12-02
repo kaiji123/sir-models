@@ -4,6 +4,33 @@
 ## Reference: Yakob L, Clements ACA (2013). A mathematical model of chikungunya dynamics and control: the major epidemic on Réunion Island. PLoS ONE 8(3):e57448. https://doi.org/10.1371/journal.pone.0057448 . Parameter values were read from the paper this session; β1…
 ## Source: https://doi.org/10.1371/journal.pone.0057448
 ##
+## Assumptions:
+##   - Symptomatic and asymptomatic people are equally infectious to mosquitoes.
+##   - Recovery gives lifelong immunity; there are no human births or deaths during the
+##     epidemic.
+##   - Mosquito births balance deaths, so the mosquito population size is constant, with no
+##     seasonality.
+##   - [simplification] The equations are rebuilt from the text, because they appear only as
+##     images; whether asymptomatic people infect mosquitoes is not confirmed.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - No births, deaths or migration in N (Sh, Eh, Ish, Iah, Rh), so it stays constant.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Frequency-dependent: the rate of Sh → Eh (driven by Zv); Xv → Yv (driven by Ish, Iah)
+##     is divided by a population total, so the number of contacts per person does not grow
+##     with population size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##

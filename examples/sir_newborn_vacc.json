@@ -6,6 +6,20 @@
   "description": "A proportion p of newborns is vaccinated (enters V). Elimination requires p > 1 - 1/R0.",
   "reference": "Keeling & Rohani (2008), Modeling Infectious Diseases in Humans and Animals, §8.1; Anderson & May (1991), Infectious Diseases of Humans, ch. 5",
   "referenceUrl": "",
+  "assumptions": [
+    {
+      "text": "Vaccination happens at birth and is perfect and lifelong: vaccinated people (V) can never be infected.",
+      "type": "model"
+    },
+    {
+      "text": "Coverage p is constant over time.",
+      "type": "model"
+    },
+    {
+      "text": "Births exactly balance deaths, so the population size is constant.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "80",

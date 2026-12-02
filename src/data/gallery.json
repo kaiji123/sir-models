@@ -595,8 +595,8 @@
       },
       "times": {
         "from": 0,
-        "to": 3,
-        "n": 601
+        "to": 1094,
+        "n": 548
       }
     },
     "cwd_deer_environmental": {
@@ -841,7 +841,7 @@
       "plots": [
         "flu_seasonal_vax-1.png"
       ],
-      "hmax": "5",
+      "hmax": "1",
       "param": {
         "R0_base": 1.3,
         "g_rec": 0.25,
@@ -865,7 +865,7 @@
       "times": {
         "from": 0,
         "to": 3650,
-        "n": 731
+        "n": 3651
       }
     },
     "gonorrhoea_amr_whittles": {
@@ -1417,8 +1417,8 @@
       },
       "times": {
         "from": 0,
-        "to": 5,
-        "n": 1001
+        "to": 1824,
+        "n": 913
       }
     },
     "lyme_tick_mouse": {
@@ -1785,8 +1785,8 @@
       },
       "times": {
         "from": 0,
-        "to": 30,
-        "n": 601
+        "to": 10940,
+        "n": 548
       }
     },
     "pertussis_hethcote_mild": {
@@ -1914,8 +1914,8 @@
       },
       "times": {
         "from": 0,
-        "to": 20,
-        "n": 1001
+        "to": 7300,
+        "n": 731
       }
     },
     "rabies_density": {
@@ -2044,8 +2044,8 @@
       },
       "times": {
         "from": 0,
-        "to": 30,
-        "n": 601
+        "to": 1560,
+        "n": 781
       }
     },
     "rsv_weber2001_graded": {
@@ -2204,7 +2204,7 @@
       "plots": [
         "scabies_mda-1.png"
       ],
-      "hmax": "0.005",
+      "hmax": "1",
       "param": {
         "R0_sc": 1.5,
         "dur_sc": 365,
@@ -2223,8 +2223,8 @@
       },
       "times": {
         "from": 0,
-        "to": 3,
-        "n": 601
+        "to": 1095,
+        "n": 1096
       }
     },
     "schisto_snail_mwb": {
@@ -2254,8 +2254,8 @@
       },
       "times": {
         "from": 0,
-        "to": 30,
-        "n": 601
+        "to": 10940,
+        "n": 548
       }
     },
     "seachr": {
@@ -3235,7 +3235,7 @@
       "plots": [
         "trachoma_sis_mda-1.png"
       ],
-      "hmax": "0.01",
+      "hmax": "1",
       "param": {
         "dur_tr": 26,
         "R0_tr": 2,
@@ -3251,8 +3251,8 @@
       },
       "times": {
         "from": 0,
-        "to": 10,
-        "n": 1001
+        "to": 520,
+        "n": 521
       }
     },
     "trypanosomiasis_rogers1988": {
@@ -3312,6 +3312,7 @@
         "gamma2": 0.1428571429,
         "sigma12": 0.5,
         "sigma21": 0.5,
+        "imp": 0.002739726027,
         "N0": 100000
       },
       "init": {
@@ -3326,8 +3327,8 @@
       },
       "times": {
         "from": 0,
-        "to": 50,
-        "n": 1001
+        "to": 18240,
+        "n": 913
       }
     },
     "typhoid_pitzer2014": {
@@ -3359,8 +3360,8 @@
       },
       "times": {
         "from": 0,
-        "to": 50,
-        "n": 1001
+        "to": 2600,
+        "n": 521
       }
     },
     "varicella_zoster_brisson": {

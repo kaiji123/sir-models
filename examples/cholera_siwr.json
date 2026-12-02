@@ -6,6 +6,24 @@
   "description": "Direct transmission plus indirect transmission through a contaminated water compartment W\n(W is a normalised pathogen concentration, so it is excluded from N).",
   "reference": "Tien & Earn (2010), Bull. Math. Biol. 72:1506-1533",
   "referenceUrl": "",
+  "assumptions": [
+    {
+      "text": "People are infected both directly by other people (betaI) and from the water (betaW), and the two routes add up.",
+      "type": "model"
+    },
+    {
+      "text": "Infection from water grows linearly with pathogen concentration W, with no saturation at high doses.",
+      "type": "model"
+    },
+    {
+      "text": "Every infectious person sheds into the water at the same rate, and pathogens decay at a constant rate xi.",
+      "type": "model"
+    },
+    {
+      "text": "Recovery gives lasting immunity within the time simulated.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "200",

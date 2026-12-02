@@ -6,6 +6,20 @@
   "description": "A proportion of infections is asymptomatic (A) and less infectious.",
   "reference": "Arino et al. (2008), J. R. Soc. Interface 5(Suppl 2)",
   "referenceUrl": "",
+  "assumptions": [
+    {
+      "text": "A fixed proportion ps of infections become symptomatic; the rest stay asymptomatic throughout.",
+      "type": "model"
+    },
+    {
+      "text": "Asymptomatic infections are less infectious by a fixed factor rA but last as long as symptomatic ones.",
+      "type": "model"
+    },
+    {
+      "text": "Latently infected people (E) do not transmit.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "200",

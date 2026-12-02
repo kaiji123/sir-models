@@ -6,6 +6,28 @@
   "description": "Bluetongue virus (BTV-8), northern Europe / UK.\nParameter values: 0 of 10 checked against the source; the rest are recalled or illustrative.",
   "reference": "Gubbins S, Carpenter S, Baylis M, Wood JLN, Mellor PS (2008). Assessing the risk of bluetongue to UK livestock: uncertainty and sensitivity analyses of a temperature-dependent model for the basic reproduction number. J R Soc Interface 5(20):363–371.…",
   "referenceUrl": "https://doi.org/10.1098/rsif.2007.1110",
+  "assumptions": [
+    {
+      "text": "Biting rate, midge mortality and the speed of the extrinsic incubation period all depend on temperature, which follows a sine wave over the year.",
+      "type": "model"
+    },
+    {
+      "text": "Below 13.4 °C the virus does not develop in midges.",
+      "type": "model"
+    },
+    {
+      "text": "Midges feed on cattle and sheep in fixed proportions; only sheep die of bluetongue.",
+      "type": "model"
+    },
+    {
+      "text": "The number of midges is held constant, and host births and deaths are ignored within the season.",
+      "type": "model"
+    },
+    {
+      "text": "The temperature functions were recalled from Gubbins et al. (2008) and not checked; other values are illustrative.",
+      "type": "simplification"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "365",

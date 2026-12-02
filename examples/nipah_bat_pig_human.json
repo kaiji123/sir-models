@@ -6,6 +6,28 @@
   "description": "Nipah virus, Pteropus bats / pigs / humans.\n13 compartments — at the structural limit, so the pig Rp and bat Rb classes can be dropped for a leaner variant.\nParameter values: 0 of 16 checked against the source; the rest are recalled or illustrative.",
   "reference": "Structure after Pulliam JRC, Epstein JH, Dushoff J, Rahman SA, Bunning M, Jamaluddin AA, Hyatt AD, Field HE, Dobson AP, Daszak P, Henipavirus Ecology Research Group (2012). Agricultural intensification, priming for persistence and the emergence of Nipah…",
   "referenceUrl": "https://doi.org/10.1098/rsif.2011.0223",
+  "assumptions": [
+    {
+      "text": "Spillover from bats to pigs and from pigs to humans grows with the number of infected animals (density-dependent); transmission within each species is frequency-dependent.",
+      "type": "model"
+    },
+    {
+      "text": "Humans transmit in the community and, more strongly, in hospital.",
+      "type": "model"
+    },
+    {
+      "text": "Bat immunity wanes; pig and human recovery gives lasting immunity.",
+      "type": "model"
+    },
+    {
+      "text": "Bat and pig births balance their deaths; humans have no births or background deaths over the outbreak.",
+      "type": "model"
+    },
+    {
+      "text": "The human layer is assembled from Bangladesh epidemiology rather than one ODE paper, and all values are illustrative.",
+      "type": "simplification"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "730",
@@ -341,6 +363,28 @@
     },
     {
       "id": "f6",
+      "from": "c2",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu_b",
+      "output": "",
+      "curve": 0,
+      "ox": 320,
+      "oy": 270
+    },
+    {
+      "id": "f7",
+      "from": "c3",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu_b",
+      "output": "",
+      "curve": 0,
+      "ox": 520,
+      "oy": 270
+    },
+    {
+      "id": "f8",
       "from": null,
       "to": "c4",
       "kind": "absolute",
@@ -351,7 +395,7 @@
       "oy": 226
     },
     {
-      "id": "f7",
+      "id": "f9",
       "from": "c4",
       "to": "c5",
       "kind": "per_capita",
@@ -360,7 +404,7 @@
       "curve": 0
     },
     {
-      "id": "f8",
+      "id": "f10",
       "from": "c5",
       "to": "c6",
       "kind": "per_capita",
@@ -369,7 +413,7 @@
       "curve": 0
     },
     {
-      "id": "f9",
+      "id": "f11",
       "from": "c6",
       "to": "c7",
       "kind": "per_capita",
@@ -378,7 +422,7 @@
       "curve": 0
     },
     {
-      "id": "f10",
+      "id": "f12",
       "from": "c4",
       "to": null,
       "kind": "per_capita",
@@ -389,7 +433,40 @@
       "oy": 486
     },
     {
-      "id": "f11",
+      "id": "f13",
+      "from": "c5",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu_p",
+      "output": "",
+      "curve": 0,
+      "ox": 320,
+      "oy": 486
+    },
+    {
+      "id": "f14",
+      "from": "c6",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu_p",
+      "output": "",
+      "curve": 0,
+      "ox": 520,
+      "oy": 486
+    },
+    {
+      "id": "f15",
+      "from": "c7",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu_p",
+      "output": "",
+      "curve": 0,
+      "ox": 720,
+      "oy": 486
+    },
+    {
+      "id": "f16",
       "from": "c8",
       "to": "c9",
       "kind": "per_capita",
@@ -398,7 +475,7 @@
       "curve": 0
     },
     {
-      "id": "f12",
+      "id": "f17",
       "from": "c9",
       "to": "c10",
       "kind": "per_capita",
@@ -407,7 +484,7 @@
       "curve": 0
     },
     {
-      "id": "f13",
+      "id": "f18",
       "from": "c10",
       "to": "c11",
       "kind": "per_capita",
@@ -416,7 +493,7 @@
       "curve": 0
     },
     {
-      "id": "f14",
+      "id": "f19",
       "from": "c10",
       "to": "c12",
       "kind": "per_capita",
@@ -425,7 +502,7 @@
       "curve": 0
     },
     {
-      "id": "f15",
+      "id": "f20",
       "from": "c11",
       "to": "c13",
       "kind": "per_capita",
@@ -434,7 +511,7 @@
       "curve": 0
     },
     {
-      "id": "f16",
+      "id": "f21",
       "from": "c11",
       "to": "c12",
       "kind": "per_capita",

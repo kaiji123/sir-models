@@ -6,6 +6,28 @@
   "description": "HTLV-1.\nParameter values: 0 of 7 checked against the source; the rest are recalled or illustrative.",
   "reference": "I found no canonical population-level deterministic HTLV-1 transmission ODE paper in this session; published HTLV ODE models are mostly within-host. This is a composite model with illustrative values. The epidemiological facts behind it (about 2–5%…",
   "referenceUrl": "https://doi.org/10.3389/fmicb.2012.00388",
+  "assumptions": [
+    {
+      "text": "Infection is lifelong; a small fixed share of carriers develops disease (ATL/HAM) each year.",
+      "type": "model"
+    },
+    {
+      "text": "Transmission from men to women is more efficient than from women to men.",
+      "type": "model"
+    },
+    {
+      "text": "A fixed share of babies born to carrier mothers is infected, and newborns enter the sexually active population straight away.",
+      "type": "model"
+    },
+    {
+      "text": "People with disease are counted as half women, half men, and disease deaths are replaced by births.",
+      "type": "model"
+    },
+    {
+      "text": "A composite teaching model, not a reproduction of a published one.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "200",

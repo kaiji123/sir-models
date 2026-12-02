@@ -6,6 +6,24 @@
   "description": "Chagas disease (Trypanosoma cruzi), rural households, Santiago del Estero, Argentina.\nParameter values: 0 of 14 checked against the source; the rest are recalled or illustrative.",
   "reference": "Cohen JE, Gürtler RE (2001). Modeling household transmission of American trypanosomiasis. Science 293(5530):694–698",
   "referenceUrl": "https://doi.org/10.1126/science.1060638",
+  "assumptions": [
+    {
+      "text": "Bugs share their bites among humans, dogs and chickens in proportion to host numbers weighted by preference; chickens are fed on but cannot be infected.",
+      "type": "model"
+    },
+    {
+      "text": "Infection is lifelong in humans, dogs and bugs.",
+      "type": "model"
+    },
+    {
+      "text": "Only vector-borne transmission: no congenital, oral or transfusion routes.",
+      "type": "model"
+    },
+    {
+      "text": "A single household, with fractional numbers of hosts allowed; bug numbers grow logistically.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "7300",

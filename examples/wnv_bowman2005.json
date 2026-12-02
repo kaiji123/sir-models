@@ -6,6 +6,24 @@
   "description": "West Nile virus, North America (single season).\nParameter values: 0 of 18 checked against the source; the rest are recalled or illustrative.",
   "reference": "Bowman C, Gumel AB, van den Driessche P, Wu J, Zhu H (2005). A mathematical model for assessing control strategies against West Nile virus. Bull Math Biol 67:1107–1133. https://doi.org/10.1016/j.bulm.2005.01.002 ; full text in the YorkSpace repository. The…",
   "referenceUrl": "https://doi.org/10.1016/j.bulm.2005.01.002",
+  "assumptions": [
+    {
+      "text": "Birds are the amplifying hosts; humans are dead-end hosts and never infect mosquitoes.",
+      "type": "model"
+    },
+    {
+      "text": "Infected birds and mosquitoes stay infected until they die; there is no vertical transmission in mosquitoes.",
+      "type": "model"
+    },
+    {
+      "text": "Only hospitalised humans die of the infection; recovery gives lifelong immunity.",
+      "type": "model"
+    },
+    {
+      "text": "Mosquito, bird and human recruitment are constant, with no seasonality within the transmission season.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "200",

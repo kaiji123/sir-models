@@ -6,6 +6,24 @@
   "description": "HIV-1 within-host viral dynamics.\nThe canonical three-equation target-cell-limited system.\nParameter values: 0 of 9 checked against the source; the rest are recalled or illustrative.",
   "reference": "Perelson AS, Neumann AU, Markowitz M, Leonard JM, Ho DD (1996). HIV-1 dynamics in vivo: virion clearance rate, infected cell life-span, and viral generation time. Science 271(5255):1582–1586",
   "referenceUrl": "https://doi.org/10.1126/science.271.5255.1582",
+  "assumptions": [
+    {
+      "text": "Infection is limited by the supply of target cells, which are produced at a constant rate; there is no immune response.",
+      "type": "model"
+    },
+    {
+      "text": "Infected cells produce virus at a constant rate from the moment they are infected (no eclipse phase).",
+      "type": "model"
+    },
+    {
+      "text": "Therapy starts on day tau_rx with constant efficacy against infection (eps_rt) and virus production (eps_pi).",
+      "type": "model"
+    },
+    {
+      "text": "Compartments are cell and virus concentrations, not people, and use different units (per µL and per mL).",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "60",

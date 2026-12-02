@@ -4,6 +4,33 @@
 ## Reference: Pitzer VE, Bowles CC, Baker S, Kang G, Balaji V, Farrar JJ, Grenfell BT. Predicting the impact of vaccination on the transmission dynamics of typhoid in South Asia: a mathematical modeling study. PLoS Negl Trop Dis 2014;8(1):e2642
 ## Source: https://doi.org/10.1371/journal.pntd.0002642
 ##
+## Assumptions:
+##   - Chronic carriers never clear infection; they leave only by dying.
+##   - Transmission is split between a short cycle (person to person) and a long cycle
+##     (through contaminated water, which is seasonal).
+##   - After immunity wanes, reinfections are subclinical and, like carriers, less
+##     infectious (r_car).
+##   - [simplification] Drops the age structure of the published model.
+##   - [simplification] The paper's equations (Text S1) were not readable, so the structure
+##     is reconstructed from the main text.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - Rates change over time only where written as functions of t (lam); everything else is
+##     constant during the run.
+##   - Frequency-dependent: the rate of S1 → I1 (driven by I1, Car, I2, W); S2 → I2 (driven
+##     by I1, Car, I2, W) is divided by a population total, so the number of contacts per
+##     person does not grow with population size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##
@@ -28,7 +55,7 @@
 library(deSolve)
 
 # ---- Time ------------------------------------------------------------
-times <- seq(0, 50, by = 0.05)  # weeks
+times <- seq(0, 2600, by = 5)  # weeks
 
 # ---- Parameters ------------------------------------------------------
 parameters <- c(

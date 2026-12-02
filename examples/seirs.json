@@ -6,6 +6,16 @@
   "description": "SEIR with waning immunity, giving recurrent epidemics.",
   "reference": "Keeling & Rohani (2008), Modeling Infectious Diseases in Humans and Animals, §2.5",
   "referenceUrl": "",
+  "assumptions": [
+    {
+      "text": "Latently infected people (E) do not transmit.",
+      "type": "model"
+    },
+    {
+      "text": "Immunity wanes all at once back to full susceptibility; reinfections behave exactly like first infections.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "1500",

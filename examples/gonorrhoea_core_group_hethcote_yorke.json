@@ -6,6 +6,24 @@
   "description": "Gonorrhoea, heterosexual.\nParameter values: 0 of 7 checked against the source; the rest are recalled or illustrative.",
   "reference": "Hethcote HW, Yorke JA. Gonorrhea Transmission Dynamics and Control. Lecture Notes in Biomathematics vol. 56. Springer-Verlag, 1984",
   "referenceUrl": "https://doi.org/10.1007/978-3-662-07544-9",
+  "assumptions": [
+    {
+      "text": "Infection gives no immunity: treated or recovered people are immediately susceptible again.",
+      "type": "model"
+    },
+    {
+      "text": "Core and non-core groups differ only in partner change rate; mixing is partly within group (eps_mix), partly proportionate.",
+      "type": "model"
+    },
+    {
+      "text": "Partnerships are between men and women only, and are balanced between sexes.",
+      "type": "model"
+    },
+    {
+      "text": "Hethcote & Yorke also split infecteds into symptomatic (treated fast) and asymptomatic; this version has one infected class per group.",
+      "type": "simplification"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "20",

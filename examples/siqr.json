@@ -6,6 +6,20 @@
   "description": "Infectious individuals are detected and isolated (Q) at rate q and no longer transmit.",
   "reference": "Hethcote, Zhien & Shengbing (2002), Math. Biosci. 180:141-160",
   "referenceUrl": "",
+  "assumptions": [
+    {
+      "text": "Isolated people (Q) cause no infections at all: isolation is perfect.",
+      "type": "model"
+    },
+    {
+      "text": "Isolation does not shorten the infection: isolated people recover at the same rate gamma.",
+      "type": "model"
+    },
+    {
+      "text": "Detection happens at a constant rate q, whatever how long someone has been ill.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "200",

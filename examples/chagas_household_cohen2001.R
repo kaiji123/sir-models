@@ -4,6 +4,31 @@
 ## Reference: Cohen JE, Gürtler RE (2001). Modeling household transmission of American trypanosomiasis. Science 293(5530):694–698
 ## Source: https://doi.org/10.1126/science.1060638
 ##
+## Assumptions:
+##   - Bugs share their bites among humans, dogs and chickens in proportion to host numbers
+##     weighted by preference; chickens are fed on but cannot be infected.
+##   - Infection is lifelong in humans, dogs and bugs.
+##   - Only vector-borne transmission: no congenital, oral or transfusion routes.
+##   - A single household, with fractional numbers of hosts allowed; bug numbers grow
+##     logistically.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Frequency-dependent: the rate of Hs → Hi (driven by Vi); Gs → Gi (driven by Vi); Vs →
+##     Vi (driven by Hi, Gi) is divided by a population total, so the number of contacts per
+##     person does not grow with population size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##

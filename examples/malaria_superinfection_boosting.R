@@ -4,6 +4,32 @@
 ## Reference: Smith DL, Battle KE, Hay SI, et al. (2012) Ross, Macdonald, and a theory for the dynamics and control of mosquito-transmitted pathogens. PLoS Pathog 8(4):e1002588
 ## Source: https://doi.org/10.1371/journal.ppat.1002588
 ##
+## Assumptions:
+##   - People can carry several independent broods of parasites, each cleared after a fixed
+##     time, so clearance slows as exposure rises (superinfection).
+##   - Immunity is lost only if a person is not re-exposed within tau_imm days (boosting).
+##   - Immune humans are not infectious to mosquitoes.
+##   - Mosquito births balance deaths, so the mosquito population size is constant.
+##   - [simplification] An illustrative composite: Aron's (1988) model has more structure,
+##     and both formulas were written from memory.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Frequency-dependent: the rate of Sh → Ih (driven by Iv); Ih → Rh (driven by Iv); Rh →
+##     Sh (driven by Iv); Sv → Ev (driven by Ih) is divided by a population total, so the
+##     number of contacts per person does not grow with population size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##

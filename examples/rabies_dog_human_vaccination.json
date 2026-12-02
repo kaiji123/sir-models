@@ -6,6 +6,24 @@
   "description": "Rabies, domestic dogs → humans, urban African setting (N'Djaména, Chad).\nTransmission is density-dependent with an explicit area term — beta_d has units km²·dog⁻¹·week⁻¹, so the per-capita hazard is beta_d Id / area.\nParameter values: 0 of 15 checked against the source; the rest are recalled or illustrative.",
   "reference": "Zinsstag J, Dürr S, Penny MA, Mindekem R, Roth F, Menendez Gonzalez S, Naissengar S, Hattendorf J (2009). Transmission dynamics and economics of rabies control in dogs and humans in an African city. PNAS 106(35):14996–15001",
   "referenceUrl": "https://doi.org/10.1073/pnas.0904740106",
+  "assumptions": [
+    {
+      "text": "Dog-to-dog transmission is density-dependent: the hazard is beta_d * Id / area.",
+      "type": "model"
+    },
+    {
+      "text": "Only a fraction rd of exposed dogs develop rabies; the rest return to susceptible.",
+      "type": "model"
+    },
+    {
+      "text": "Humans are a dead end; post-exposure prophylaxis prevents disease in a fixed share of bite victims.",
+      "type": "model"
+    },
+    {
+      "text": "Every rabid dog and every human with clinical rabies dies; all other dogs die at the background rate md.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "520",
@@ -322,6 +340,28 @@
     },
     {
       "id": "f9",
+      "from": "c2",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "md + cull_d",
+      "output": "",
+      "curve": 0,
+      "ox": 320,
+      "oy": 270
+    },
+    {
+      "id": "f10",
+      "from": "c4",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "md + cull_d",
+      "output": "",
+      "curve": 0,
+      "ox": 320,
+      "oy": 430
+    },
+    {
+      "id": "f11",
       "from": "c5",
       "to": "c6",
       "kind": "per_capita",
@@ -330,7 +370,7 @@
       "curve": 0
     },
     {
-      "id": "f10",
+      "id": "f12",
       "from": "c6",
       "to": "c7",
       "kind": "per_capita",
@@ -339,7 +379,7 @@
       "curve": 0
     },
     {
-      "id": "f11",
+      "id": "f13",
       "from": "c6",
       "to": "c5",
       "kind": "per_capita",
@@ -348,7 +388,7 @@
       "curve": 60
     },
     {
-      "id": "f12",
+      "id": "f14",
       "from": "c7",
       "to": "c8",
       "kind": "per_capita",

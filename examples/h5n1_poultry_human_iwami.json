@@ -6,6 +6,24 @@
   "description": "Highly pathogenic avian influenza H5N1, poultry → humans.\nThe paper's point is that Ii is a dead-end (no human-to-human spread) while Im is not, so two outbreak regimes are possible depending on whether R0m exceeds 1.\nParameter values: 0 of 13 checked against the source; the rest are recalled or illustrative.",
   "reference": "Iwami S, Takeuchi Y, Liu X (2007). Avian–human influenza epidemic model. Mathematical Biosciences 207(1):1–25",
   "referenceUrl": "https://doi.org/10.1016/j.mbs.2006.08.001",
+  "assumptions": [
+    {
+      "text": "Birds use mass-action (density-dependent) incidence with constant recruitment.",
+      "type": "model"
+    },
+    {
+      "text": "Humans infected with the avian strain are a dead end; the strain mutates within them (rate nu) into a human-transmissible strain.",
+      "type": "model"
+    },
+    {
+      "text": "There are no latent periods.",
+      "type": "model"
+    },
+    {
+      "text": "All values are illustrative; the paper's parameter table was not retrieved.",
+      "type": "simplification"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "365",
@@ -349,6 +367,17 @@
       "curve": 0,
       "ox": 120,
       "oy": 566
+    },
+    {
+      "id": "f14",
+      "from": "c6",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu_h",
+      "output": "",
+      "curve": 0,
+      "ox": 720,
+      "oy": 486
     }
   ]
 }

@@ -4,6 +4,37 @@
 ## Reference: Hethcote HW, Yorke JA. Gonorrhea Transmission Dynamics and Control. Lecture Notes in Biomathematics vol. 56. Springer-Verlag, 1984
 ## Source: https://doi.org/10.1007/978-3-662-07544-9
 ##
+## Assumptions:
+##   - Infection gives no immunity: treated or recovered people are immediately susceptible
+##     again.
+##   - Core and non-core groups differ only in partner change rate; mixing is partly within
+##     group (eps_mix), partly proportionate.
+##   - Partnerships are between men and women only, and are balanced between sexes.
+##   - [simplification] Hethcote & Yorke also split infecteds into symptomatic (treated
+##     fast) and asymptomatic; this version has one infected class per group.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - No births, deaths or migration in N (Sm_c, Im_c), so it stays constant.
+##   - No births, deaths or migration in N (Sm_n, Im_n), so it stays constant.
+##   - No births, deaths or migration in N (Sf_c, If_c), so it stays constant.
+##   - No births, deaths or migration in N (Sf_n, If_n), so it stays constant.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Frequency-dependent: the rate of Sm_c → Im_c (driven by If_c, If_n); Sm_n → Im_n
+##     (driven by If_n, If_c); Sf_c → If_c (driven by Im_c, Im_n); Sf_n → If_n (driven by
+##     Im_n, Im_c) is divided by a population total, so the number of contacts per person
+##     does not grow with population size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##

@@ -4,6 +4,37 @@
 ## Reference: Arino J, Brauer F, van den Driessche P, Watmough J, Wu J. "A model for influenza with vaccination and antiviral treatment." J Theor Biol 2008;253:118–130. https://doi.org/10.1016/j.jtbi.2008.02.026 (PDF:…
 ## Source: https://doi.org/10.1016/j.jtbi.2008.02.026
 ##
+## Assumptions:
+##   - Latently infected people do not transmit (eps_L = 0), and asymptomatic infections are
+##     half as infectious.
+##   - Symptomatic people withdraw from a fraction q_w of contacts and leave the mixing
+##     population.
+##   - Antiviral treatment or prophylaxis reduces susceptibility and infectiousness by fixed
+##     factors (sigma) and can stop at rate theta.
+##   - Influenza deaths happen only among symptomatic cases; recovery gives immunity for the
+##     rest of the epidemic.
+##   - [simplification] Some Table 1 values were assigned from row order and table captions
+##     because the PDF text extraction misaligned the labels.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - No births or immigration into N (S, ST, L, LT, Ip, IpT, A, AT, R): it can only fall,
+##     and no new susceptibles are added.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Frequency-dependent: the rate of S → L (driven by L, LT, Ip, IpT, A, AT); ST → LT
+##     (driven by L, LT, Ip, IpT, A, AT) is divided by a population total, so the number of
+##     contacts per person does not grow with population size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##

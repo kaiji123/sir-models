@@ -6,6 +6,24 @@
   "description": "Yellow fever (urban cycle), e.g. Angola/DRC 2016-type outbreak.\nParameter values: 0 of 13 checked against the source; the rest are recalled or illustrative.",
   "reference": "a standard structure. Natural-history values are recalled, not re-checked this session:",
   "referenceUrl": "",
+  "assumptions": [
+    {
+      "text": "Only viraemic people (Ih) infect mosquitoes; people in the severe (toxic) phase are not infectious.",
+      "type": "model"
+    },
+    {
+      "text": "Reactive vaccination starts on day t_vac, reaches only susceptibles and gives immediate, lifelong protection.",
+      "type": "model"
+    },
+    {
+      "text": "No human births or deaths except from yellow fever; mosquito births balance deaths.",
+      "type": "model"
+    },
+    {
+      "text": "The sylvatic cycle (monkeys and forest mosquitoes) is left out.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "365",

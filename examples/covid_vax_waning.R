@@ -5,6 +5,35 @@
 ## Reference: [ILLUSTRATIVE] generic structure of the kind used in many 2021 vaccination models. Values are chosen to be plausible, not taken from a single paper. Waning anchor: Andrews N et al. "Covid-19 vaccine effectiveness against the Omicron (B.1.1.529) variant." N…
 ## Source: https://doi.org/10.1056/NEJMoa2119451
 ##
+## Assumptions:
+##   - Vaccines reduce the risk of infection (leaky), with high protection (ve_V) that wanes
+##     to low protection (ve_W); boosters restore high protection.
+##   - Infections in vaccinated people are as infectious, as severe and as long as in
+##     unvaccinated people (vh_red is listed but unused).
+##   - Infection-derived immunity wanes into the same partially protected state as waned
+##     vaccination.
+##   - Deaths happen only in hospital.
+##   - An illustrative structure, not taken from one study.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - No births or immigration into N (S, V, Wv, E, Ip, Hc, R): it can only fall, and no
+##     new susceptibles are added.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Frequency-dependent: the rate of S → E (driven by Ip); V → E (driven by Ip); Wv → E
+##     (driven by Ip) is divided by a population total, so the number of contacts per person
+##     does not grow with population size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##

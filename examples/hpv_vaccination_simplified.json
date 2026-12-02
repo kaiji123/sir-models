@@ -6,6 +6,28 @@
   "description": "HPV 16/18, vaccination.\nParameter values: 0 of 13 checked against the source; the rest are recalled or illustrative.",
   "reference": "Simplified from Elbasha EH, Dasbach EJ, Insinga RP. Model for assessing human papillomavirus vaccination strategies. Emerg Infect Dis 2007;13(1):28–41",
   "referenceUrl": "https://doi.org/10.3201/eid1301.060438",
+  "assumptions": [
+    {
+      "text": "A single high-risk HPV type, with random heterosexual mixing.",
+      "type": "model"
+    },
+    {
+      "text": "A fixed share of cleared infections leads to natural immunity, which wanes; the rest return to susceptible straight away.",
+      "type": "model"
+    },
+    {
+      "text": "Vaccination is at entry into the sexually active population and is leaky (ve), with no waning when w_vac = 0.",
+      "type": "model"
+    },
+    {
+      "text": "Disease (CIN, cancer) is not modelled and does not affect transmission.",
+      "type": "model"
+    },
+    {
+      "text": "Elbasha et al. (2007) also includes age, sexual activity groups, CIN and cancer stages, screening and warts; all are left out, and values are illustrative.",
+      "type": "simplification"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "100",

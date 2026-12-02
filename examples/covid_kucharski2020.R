@@ -4,6 +4,33 @@
 ## Reference: Kucharski AJ, Russell TW, Diamond C, Liu Y, Edmunds J, Funk S, Eggo RM; CMMID COVID-19 working group. "Early dynamics of transmission and control of COVID-19: a mathematical modelling study." Lancet Infect Dis 2020;20:553–558.…
 ## Source: https://doi.org/10.1016/S1473-3099(20)30144-4
 ##
+## Assumptions:
+##   - Incubation and infectious periods follow Erlang (shape 2) distributions.
+##   - Transmission drops from R_pre to R_post in one step on day t_switch (travel
+##     restrictions in Wuhan).
+##   - A fixed share p_rep of cases is reported, after a mean delay rep_delay from symptom
+##     onset; Qr and Cr are bookkeeping and do not transmit.
+##   - [simplification] The original was stochastic, with the transmission rate following
+##     geometric Brownian motion and an observation model for exported cases; here it is a
+##     single step change.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - No births, deaths or migration in N (S, E1, E2, I1, I2, Rm), so it stays constant.
+##   - Rates change over time only where written as functions of t (Rt); everything else is
+##     constant during the run.
+##   - Frequency-dependent: the rate of S → E1 (driven by I1, I2) is divided by a population
+##     total, so the number of contacts per person does not grow with population size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##

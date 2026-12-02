@@ -6,10 +6,32 @@
   "description": "Rotavirus gastroenteritis.\nParameter values: 0 of 15 checked against the source; the rest are recalled or illustrative.",
   "reference": "Pitzer VE, Viboud C, Simonsen L, Steiner C, Panozzo CA, Alonso WJ, Miller MA, Glass RI, Glasser JW, Parashar UD, Grenfell BT. Demographic variability, vaccination, and the spatiotemporal dynamics of rotavirus epidemics. Science 2009;325(5938):290–294",
   "referenceUrl": "https://doi.org/10.1126/science.1172330",
+  "assumptions": [
+    {
+      "text": "Maternal antibodies fully protect newborns until they wane.",
+      "type": "model"
+    },
+    {
+      "text": "Each infection is followed by temporary full immunity; later infections are less likely (sus_1, sus_2), shorter and less infectious (rho_inf).",
+      "type": "model"
+    },
+    {
+      "text": "Transmission varies seasonally as a sine wave.",
+      "type": "model"
+    },
+    {
+      "text": "Births balance background deaths in every compartment, so the population size is constant.",
+      "type": "model"
+    },
+    {
+      "text": "No age structure, and third and later infections are merged into one stage; the published model is age-structured with up to four.",
+      "type": "simplification"
+    }
+  ],
   "time": {
     "start": "0",
-    "stop": "30",
-    "step": "0.05",
+    "stop": "1560",
+    "step": "2",
     "unit": "weeks"
   },
   "population": {
@@ -369,6 +391,116 @@
       "output": "",
       "curve": 0,
       "ox": 120,
+      "oy": 270
+    },
+    {
+      "id": "f14",
+      "from": "c2",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu_h",
+      "output": "",
+      "curve": 0,
+      "ox": 320,
+      "oy": 270
+    },
+    {
+      "id": "f15",
+      "from": "c3",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu_h",
+      "output": "",
+      "curve": 0,
+      "ox": 520,
+      "oy": 270
+    },
+    {
+      "id": "f16",
+      "from": "c4",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu_h",
+      "output": "",
+      "curve": 0,
+      "ox": 720,
+      "oy": 270
+    },
+    {
+      "id": "f17",
+      "from": "c5",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu_h",
+      "output": "",
+      "curve": 0,
+      "ox": 920,
+      "oy": 270
+    },
+    {
+      "id": "f18",
+      "from": "c6",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu_h",
+      "output": "",
+      "curve": 0,
+      "ox": 1120,
+      "oy": 270
+    },
+    {
+      "id": "f19",
+      "from": "c7",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu_h",
+      "output": "",
+      "curve": 0,
+      "ox": 1320,
+      "oy": 270
+    },
+    {
+      "id": "f20",
+      "from": "c8",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu_h",
+      "output": "",
+      "curve": 0,
+      "ox": 1520,
+      "oy": 270
+    },
+    {
+      "id": "f21",
+      "from": "c9",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu_h",
+      "output": "",
+      "curve": 0,
+      "ox": 1720,
+      "oy": 270
+    },
+    {
+      "id": "f22",
+      "from": "c10",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu_h",
+      "output": "",
+      "curve": 0,
+      "ox": 1920,
+      "oy": 270
+    },
+    {
+      "id": "f23",
+      "from": "c11",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu_h",
+      "output": "",
+      "curve": 0,
+      "ox": 2120,
       "oy": 270
     }
   ]

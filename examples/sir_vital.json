@@ -6,6 +6,24 @@
   "description": "Endemic SIR with demography; damped oscillations to an endemic equilibrium (measles-like parameters).",
   "reference": "Keeling & Rohani (2008), Modeling Infectious Diseases in Humans and Animals, §2.1.2 (Program 2.2)",
   "referenceUrl": "",
+  "assumptions": [
+    {
+      "text": "Births exactly balance deaths (same rate mu), so the population size is constant.",
+      "type": "model"
+    },
+    {
+      "text": "Every newborn is susceptible: no maternal antibodies and no vaccination.",
+      "type": "model"
+    },
+    {
+      "text": "The infection does not change mortality; everyone dies at the background rate mu.",
+      "type": "model"
+    },
+    {
+      "text": "Recovery gives complete, lifelong immunity.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "60",

@@ -6,6 +6,20 @@
   "description": "pertussis, COVID-19, HPV-like.\nN is constant. Compare b_rate = 0 against b_rate > 0.\nParameter values: 0 of 11 checked against the source; the rest are recalled or illustrative.",
   "reference": "Illustrative structure. The rationale for waning and boosting follows Hethcote 2000 (SIAM Rev",
   "referenceUrl": "https://doi.org/10.1137/S0036144500371907",
+  "assumptions": [
+    {
+      "text": "Protection from primary vaccination, boosting and infection all wane into the same partially susceptible state W.",
+      "type": "model"
+    },
+    {
+      "text": "Boosters are given only to people in W, at a constant rate.",
+      "type": "model"
+    },
+    {
+      "text": "No single study supplies this structure: it is illustrative.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "50",

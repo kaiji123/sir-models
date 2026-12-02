@@ -3,13 +3,35 @@
   "id": "two_strain_cross_immunity",
   "category": "Classic extensions",
   "name": "two-strain SIR with partial cross-immunity (reduced susceptibility)",
-  "description": "influenza strains, dengue serotypes (without ADE), RSV.\nThere are 8 compartments and no simultaneous coinfection.\nParameter values: 0 of 8 checked against the source; the rest are recalled or illustrative.",
+  "description": "influenza strains, dengue serotypes (without ADE), RSV.\nThere are 8 compartments and no simultaneous coinfection.\nParameter values: 0 of 9 checked against the source; the rest are recalled or illustrative.",
   "reference": "Keeling M.J. & Rohani P. (2008), Chapter 4 (\"Multi-pathogen / multi-host\"), Section 4.1 and companion Program 4.1 (from memory; the companion site was unreachable). Original framework: Castillo-Chavez C., Hethcote H.W., Andreasen V., Levin S.A., Liu W.M.…",
   "referenceUrl": "https://doi.org/10.1007/BF00275810",
+  "assumptions": [
+    {
+      "text": "Nobody is infected with both strains at once.",
+      "type": "model"
+    },
+    {
+      "text": "Recovery from one strain reduces susceptibility to the other by a fixed factor (sigma), but not its infectiousness or duration.",
+      "type": "model"
+    },
+    {
+      "text": "After infection with both strains a person is immune to both for life.",
+      "type": "model"
+    },
+    {
+      "text": "Each strain is imported at a small constant rate (imp, about one infection a year), so it never dies out completely between epidemics.",
+      "type": "model"
+    },
+    {
+      "text": "Births balance deaths, and the infection causes no deaths.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
-    "stop": "50",
-    "step": "0.05",
+    "stop": "18250",
+    "step": "20",
     "unit": "days"
   },
   "population": {
@@ -141,6 +163,12 @@
       "description": "susceptibility to strain 1 after strain 2 [illustrative]"
     },
     {
+      "name": "imp",
+      "symbol": "",
+      "value": "1/365",
+      "description": "imported infections of each strain (about 1 a year); keeps the troughs between epidemics above zero so the 50-year run stays solvable (1/day) [illustrative]"
+    },
+    {
       "name": "N0",
       "symbol": "",
       "value": "100000",
@@ -151,14 +179,14 @@
     {
       "name": "lambda1",
       "symbol": "",
-      "expr": "beta1*(I1 + J1)/N",
+      "expr": "(beta1*(I1 + J1) + imp)/N",
       "description": "",
       "output": false
     },
     {
       "name": "lambda2",
       "symbol": "",
-      "expr": "beta2*(I2 + J2)/N",
+      "expr": "(beta2*(I2 + J2) + imp)/N",
       "description": "",
       "output": false
     }

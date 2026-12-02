@@ -6,6 +6,24 @@
   "description": "Transmission in the community (I), in hospital (H) and at funerals (F); structure after Legrand et al.\nParameter values are illustrative.",
   "reference": "Legrand et al. (2007), Epidemiology and Infection 135:610-621",
   "referenceUrl": "",
+  "assumptions": [
+    {
+      "text": "Transmission happens in three settings at separate rates: community (I), hospital (H) and funerals (Fu).",
+      "type": "model"
+    },
+    {
+      "text": "Latently infected people (E) do not transmit.",
+      "type": "model"
+    },
+    {
+      "text": "A fixed proportion theta of cases is hospitalised, and the case fatality delta is the same in and out of hospital.",
+      "type": "model"
+    },
+    {
+      "text": "Buried bodies and recovered people never transmit.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "300",

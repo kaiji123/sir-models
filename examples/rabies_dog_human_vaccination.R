@@ -5,6 +5,33 @@
 ## Reference: Zinsstag J, Dürr S, Penny MA, Mindekem R, Roth F, Menendez Gonzalez S, Naissengar S, Hattendorf J (2009). Transmission dynamics and economics of rabies control in dogs and humans in an African city. PNAS 106(35):14996–15001
 ## Source: https://doi.org/10.1073/pnas.0904740106
 ##
+## Assumptions:
+##   - Dog-to-dog transmission is density-dependent: the hazard is beta_d * Id / area.
+##   - Only a fraction rd of exposed dogs develop rabies; the rest return to susceptible.
+##   - Humans are a dead end; post-exposure prophylaxis prevents disease in a fixed share of
+##     bite victims.
+##   - Every rabid dog and every human with clinical rabies dies; all other dogs die at the
+##     background rate md.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - No births or immigration into N_total (Sh, Eh, Ih): it can only fall, and no new
+##     susceptibles are added.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Not divided by a population total: the rate of Sd → Ed (driven by Id); Sh → Eh
+##     (driven by Id) grows with the absolute numbers in the driving compartments
+##     (density-dependent mass action, or another form such as a saturating dose-response).
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##
@@ -18,6 +45,8 @@
 ##   Ed -> Sd         : sigma_d * (1 - rd) * Ed
 ##   Id -> Dd         : mu_d * Id
 ##   Sd -> (outside)  : (md + cull_d) * Sd
+##   Ed -> (outside)  : (md + cull_d) * Ed
+##   Vd -> (outside)  : (md + cull_d) * Vd
 ##   Sh -> Eh         : lambda_h * Sh
 ##   Eh -> Ih         : sigma_h * rh * (1 - pep) * Eh
 ##   Eh -> Sh         : sigma_h * (1 - rh * (1 - pep)) * Eh
@@ -76,9 +105,9 @@ rabies_dog_human_vaccination_model <- function(t, state, parameters) {
 
     # Rates of change
     dSd <- bd * Nd - lambda_d * Sd - nu_d * Sd + wane_d * Vd + sigma_d * (1 - rd) * Ed - (md + cull_d) * Sd
-    dEd <- lambda_d * Sd - sigma_d * rd * Ed - sigma_d * (1 - rd) * Ed
+    dEd <- lambda_d * Sd - sigma_d * rd * Ed - sigma_d * (1 - rd) * Ed - (md + cull_d) * Ed
     dId <- sigma_d * rd * Ed - mu_d * Id
-    dVd <- nu_d * Sd - wane_d * Vd
+    dVd <- nu_d * Sd - wane_d * Vd - (md + cull_d) * Vd
     dSh <- -lambda_h * Sh + sigma_h * (1 - rh * (1 - pep)) * Eh
     dEh <- lambda_h * Sh - sigma_h * rh * (1 - pep) * Eh - sigma_h * (1 - rh * (1 - pep)) * Eh
     dIh <- sigma_h * rh * (1 - pep) * Eh - mu_h * Ih

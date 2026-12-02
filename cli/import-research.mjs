@@ -51,6 +51,29 @@ function exprOrNumber(s) {
   return firstNumber(t);
 }
 
+const DAYS_PER = { hour: 1 / 24, day: 1, week: 7, month: 365 / 12, year: 365 };
+
+/**
+ * Run length from the "simulate …" part of a Time unit line, in the model's time unit.
+ * Each length is read with its own unit ("20 years (7300 days)", "52×50 weeks", "10,950 days"):
+ * one already in the model's unit is preferred, otherwise the first is converted.
+ */
+function runLength(text, unit) {
+  const re = /(\d[\d,]*(?:\.\d+)?)(?:\s*[×x*]\s*(\d[\d,]*(?:\.\d+)?))?\+?\s*(hour|day|week|month|year)s?\b/g;
+  const found = [...text.matchAll(re)].map((m) => {
+    const n = (s) => +s.replace(/,/g, '');
+    return { value: n(m[1]) * (m[2] ? n(m[2]) : 1), unit: m[3] };
+  });
+  if (!found.length) {
+    const bare = /(\d[\d,]*(?:\.\d+)?)/.exec(text); // "simulate 100 time units"
+    return bare ? +bare[1].replace(/,/g, '') : null;
+  }
+  const own = found.find((f) => f.unit + 's' === unit);
+  if (own) return own.value;
+  const f = found[0];
+  return +(f.value * DAYS_PER[f.unit] / DAYS_PER[unit.slice(0, -1)]).toPrecision(6);
+}
+
 /** Split the notes file into "### id — name" blocks. */
 function blocks(md) {
   const out = [];
@@ -120,8 +143,8 @@ function parseModel(b, file) {
   // --- time
   const timeHead = (s[get('time')]?.head || 'days').toLowerCase();
   const unit = (/(day|week|month|year|hour)s?/.exec(timeHead) || ['days', 'day'])[1] + 's';
-  const lenMatch = /(\d+(?:\.\d+)?)\s*(?:day|week|month|year|hour)/.exec(timeHead.split(';').slice(1).join(';')) || /(\d+(?:\.\d+)?)/.exec(timeHead.split(';').slice(1).join(';'));
-  const stop = lenMatch ? +lenMatch[1] : { days: 365, weeks: 104, years: 50, months: 60, hours: 240 }[unit] || 365;
+  const stop = runLength(timeHead.split(';').slice(1).join(';'), unit)
+    ?? { days: 365, weeks: 104, years: 50, months: 60, hours: 240 }[unit] ?? 365;
   const raw = stop / 1000;
   const mag = 10 ** Math.floor(Math.log10(raw));
   const step = [1, 2, 5, 10].map((k) => k * mag).find((v) => v >= raw * 0.999);
@@ -191,7 +214,14 @@ function parseModel(b, file) {
 
   // --- flows ("`A > B : rate`", optionally "(absolute)"; "each of `A`, `B` `> : rate`" expands)
   const flows = [];
-  for (const it of s[get('flow')]?.items || []) {
+  // A line may hold several flows ("`S > : mu` ; `E > : mu`", "Deaths: `X > : mu`, `Y > : mu`"):
+  // split it so that each flow keeps its own trailing note, such as "(absolute)".
+  const flowItems = (s[get('flow')]?.items || []).flatMap((it) => {
+    const starts = [...it.matchAll(/`[^`]*>[^`]*:[^`]*`/g)].map((x) => x.index);
+    if (starts.length < 2) return [it];
+    return starts.map((p, i) => (i === 0 ? it.slice(0, starts[1]) : it.slice(p, starts[i + 1])));
+  });
+  for (const it of flowItems) {
     const m = /`\s*([A-Za-z0-9_.]*)\s*>\s*([A-Za-z0-9_.]*)\s*:\s*([^`]+)`(.*)$/.exec(it);
     if (!m) continue;
     const absolute = (!m[1] && !!m[2]) || /\babsolute\b/i.test(m[3] + m[4]);
@@ -203,6 +233,19 @@ function parseModel(b, file) {
       continue;
     }
     flows.push({ from: m[1] || null, to: m[2] || null, rate, absolute });
+  }
+  // Prose death lines: "Deaths at `mu_h` from S, E, I, A and R" or "… from every/all … compartment(s)".
+  for (const it of s[get('flow')]?.items || []) {
+    const d = /^deaths? at `([^`]+)` from (.*)$/i.exec(it.trim());
+    if (!d) continue;
+    const rate = d[1].trim();
+    const counted = comps.filter((c) => c.inN);
+    const names = /\b(every|all)\b/i.test(d[2].split(':')[0])
+      ? (counted.length ? counted : comps).map((c) => c.name)
+      : d[2].split(':')[0].replace(/`/g, '').split(/\s*(?:,|\band\b)\s*/).map((x) => x.trim()).filter((x) => comps.some((c) => c.name === x));
+    names.forEach((from) => {
+      if (!flows.some((f) => f.from === from && f.to == null && f.rate === rate)) flows.push({ from, to: null, rate, absolute: false });
+    });
   }
 
   // --- names defined only in the prose ("x = 5" in notes) become parameters
@@ -293,11 +336,16 @@ function applyOverrides(spec) {
   return [`overrides applied: ${Object.keys(o.params || {}).join(', ')}`];
 }
 
-/** Time-dependent schedules (t comparisons, floor) get hmax = output step so no window is skipped. */
+/**
+ * Time-dependent schedules (t comparisons, floor) get hmax = output step so no window is skipped.
+ * Pulse windows in the notes are one time unit or longer, so the step is capped at 1.
+ */
 function solverOptions(spec) {
   const exprs = [...spec.vars.map((v) => v.expr), ...spec.flows.map((f) => f.rate)];
   const timed = exprs.some((e) => /\bfloor\(/.test(e) || /\bt\s*[<>]=?|[<>]=?\s*t\b/.test(e) || /\bifelse\s*\(\s*\(?\s*t\b/.test(e));
-  if (timed) spec.hmax = spec.time[2];
+  if (!timed) return;
+  if (+spec.time[2] > 1) spec.time[2] = '1';
+  spec.hmax = spec.time[2];
 }
 
 /** Layered layout: compartments in columns by longest path from sources, components stacked. */

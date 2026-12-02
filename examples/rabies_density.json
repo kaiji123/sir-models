@@ -6,6 +6,24 @@
   "description": "Wildlife rabies with density-dependent transmission (lam = beta * I, not divided by N)\nand logistic population regulation through density-dependent mortality.",
   "reference": "Anderson et al. (1981), Nature 289:765-771",
   "referenceUrl": "",
+  "assumptions": [
+    {
+      "text": "Transmission is density-dependent: the contact rate grows with fox density (lam = beta * I).",
+      "type": "model"
+    },
+    {
+      "text": "The population is regulated by a death rate that rises linearly with density towards carrying capacity K.",
+      "type": "model"
+    },
+    {
+      "text": "Every rabid animal dies of the disease; nobody recovers or becomes immune.",
+      "type": "model"
+    },
+    {
+      "text": "Incubating animals (E) do not transmit, but they still breed (births are b * N, including E and I).",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "30",

@@ -6,6 +6,28 @@
   "description": "HCV in people who inject drugs.\nParameter values: 9 of 11 checked against the source; the rest are recalled or illustrative.",
   "reference": "Martin NK, Vickerman P, Grebely J, Hellard M, Hutchinson SJ, Lima VD, Foster GR, Dillon JF, Goldberg DJ, Dore GJ, Hickman M. Hepatitis C virus treatment for prevention among people who inject drugs: modeling treatment scale-up in the age of direct-acting…",
   "referenceUrl": "https://doi.org/10.1002/hep.26431",
+  "assumptions": [
+    {
+      "text": "High-risk people who inject drugs are infected Pi_h times faster; everyone eventually moves from high to low risk, never back.",
+      "type": "model"
+    },
+    {
+      "text": "A fixed number of treatments per 1000 PWID per year is shared among chronic cases; acute cases are not treated, and failures cannot be retreated.",
+      "type": "model"
+    },
+    {
+      "text": "People on treatment who will be cured are not infectious; cure gives no immunity.",
+      "type": "model"
+    },
+    {
+      "text": "People who stop injecting or die are replaced, so the PWID population is constant.",
+      "type": "model"
+    },
+    {
+      "text": "Leaves out stratification by opioid substitution therapy, which would double the model.",
+      "type": "simplification"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "30",

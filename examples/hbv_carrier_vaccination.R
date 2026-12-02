@@ -4,6 +4,32 @@
 ## Reference: The conceptual basis is Medley GF, Lindop NA, Edmunds WJ, Nokes DJ. Hepatitis-B virus endemicity: heterogeneity, catastrophic dynamics and control. Nat Med 2001;7(5):619–624
 ## Source: https://doi.org/10.1038/87953
 ##
+## Assumptions:
+##   - The chance of becoming a carrier after acute infection (q_c) is fixed, not falling
+##     with age at infection.
+##   - Carriers are less infectious (eps_c) and die faster (mu_c); a fixed share of babies
+##     born to carrier mothers is infected.
+##   - Sexual transmission among adults is folded into the single transmission rate.
+##   - Vaccine-derived immunity wanes back to full susceptibility.
+##   - [simplification] With no age structure the model cannot reproduce the bistable
+##     ("catastrophic") endemicity described by Medley et al. (2001).
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Frequency-dependent: the rate of S → Ac (driven by Ac, Cr) is divided by a population
+##     total, so the number of contacts per person does not grow with population size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##

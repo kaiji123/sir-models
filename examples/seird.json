@@ -6,6 +6,16 @@
   "description": "SEIR with disease-induced deaths.",
   "reference": "Keeling & Rohani (2008), Modeling Infectious Diseases in Humans and Animals, §2.5",
   "referenceUrl": "",
+  "assumptions": [
+    {
+      "text": "Latently infected people (E) do not transmit, and the dead do not transmit.",
+      "type": "model"
+    },
+    {
+      "text": "A fixed proportion cfr of infections is fatal; fatal and non-fatal cases are infectious for the same average time.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "250",

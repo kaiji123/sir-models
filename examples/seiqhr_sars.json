@@ -6,6 +6,20 @@
   "description": "SARS 2003 (Toronto, Hong Kong, Singapore, Beijing).\nThe headline result is that optimal isolation of symptomatic cases is more effective than sub-optimal isolation combined with quarantine (search summary of the abstract).\nParameter values: 0 of 14 checked against the source; the rest are recalled or illustrative.",
   "reference": "Gumel A.B. et al. (2004) \"Modelling strategies for controlling SARS outbreaks\", Proc. R. Soc. B 271:2223–2232",
   "referenceUrl": "https://doi.org/10.1098/rspb.2004.2800",
+  "assumptions": [
+    {
+      "text": "Exposed people (E) are mildly infectious, and isolation (H) reduces but does not stop transmission.",
+      "type": "model"
+    },
+    {
+      "text": "Quarantined exposed people (Q) cause no infections (eps_Q = 0).",
+      "type": "model"
+    },
+    {
+      "text": "Quarantine and isolation happen at constant rates, with unlimited capacity.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "200",

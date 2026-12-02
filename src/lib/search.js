@@ -55,7 +55,8 @@ export function indexModel(m) {
       reference: fold(m.reference),
       details: fold(
         m.parameters.map((p) => p.name + ' ' + p.description).join(' ') + ' '
-        + m.variables.map((v) => v.name + ' ' + v.description).join(' '),
+        + m.variables.map((v) => v.name + ' ' + v.description).join(' ') + ' '
+        + (m.assumptions || []).map((a) => (typeof a === 'string' ? a : a.text)).join(' '),
       ),
     },
   };

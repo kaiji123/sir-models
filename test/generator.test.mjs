@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { generate, validate, serialize, analyze, renameReferences, autoSymbol } from '../src/lib/generator.js';
+import { generate, validate, serialize, analyze, renameReferences, autoSymbol, assumptionList, impliedAssumptions } from '../src/lib/generator.js';
 import { LIBRARY, BY_ID } from '../src/lib/library.js';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -145,5 +145,70 @@ test('the plot gallery covers every library model with its current values (run `
     m.parameters.forEach((p) => {
       if (!Number.isNaN(Number(p.value))) assert.equal(g.param[p.name], Number(p.value), `${m.id}: ${p.name} changed`);
     });
+  }
+});
+
+test('assumptions: every library model states some, and they are written into the R header', () => {
+  for (const m of LIBRARY) {
+    const list = assumptionList(m);
+    assert.ok(list.length > 0, `${m.id} has no assumptions`);
+    const header = generate(m).code.split('library(deSolve)')[0];
+    assert.match(header, /## Assumptions:\n/, m.id);
+    assert.match(header, /## Implied by the equations:\n/, m.id);
+  }
+  const code = generate(BY_ID.typhoid_pitzer2014).code;
+  assert.match(code, /##   - \[simplification\] Drops the age structure/);
+});
+
+test('assumptions: cleaned on save, empty ones dropped, and they do not affect the equations', () => {
+  const m = clone(BY_ID.sir);
+  m.assumptions = ['  plain string  ', { text: '', type: 'model' }, { text: 'Changed from the source', type: 'simplification' }, { text: 'x', type: 'bogus' }];
+  assert.deepEqual(JSON.parse(serialize(m)).assumptions, [
+    { text: 'plain string', type: 'model' },
+    { text: 'Changed from the source', type: 'simplification' },
+    { text: 'x', type: 'model' },
+  ]);
+  const body = (mm) => generate(mm).code.split('library(deSolve)')[1];
+  assert.equal(body(m), body(BY_ID.sir));
+  delete m.assumptions;
+  assert.equal(JSON.parse(serialize(m)).assumptions, undefined);
+  assert.doesNotMatch(generate(m).code, /## Assumptions:/);
+});
+
+test('implied assumptions follow the structure of the equations', () => {
+  const keys = (id) => impliedAssumptions(BY_ID[id]).map((a) => a.key);
+  assert.deepEqual(keys('sir'), ['deterministic', 'homogeneous', 'memoryless', 'closed', 'constant_rates', 'frequency_dependent']);
+  assert.ok(!keys('seir_vital').includes('closed'), 'births and deaths: not closed');
+  assert.ok(keys('ebola_chowell_2004').includes('no_births'), 'disease deaths only');
+  assert.ok(keys('seir_lockdown').includes('time_varying'));
+  assert.ok(keys('rabies_density').includes('density_dependent'));
+  assert.ok(!keys('rabies_density').includes('frequency_dependent'));
+  // A population total defined as a variable scales the rate; its compartments are not drivers.
+  const ebola = impliedAssumptions(BY_ID.ebola_chowell_2004).find((a) => a.key === 'frequency_dependent');
+  assert.match(ebola.text, /S → E \(driven by I\)/);
+  // Hosts with no births or deaths are closed even when their vectors are not.
+  const rm = impliedAssumptions(BY_ID.ross_macdonald).find((a) => a.key === 'closed');
+  assert.match(rm.text, /Sh, Ih/);
+  // Death flows to outside are not transmission, even when their rate uses other compartments.
+  assert.doesNotMatch(impliedAssumptions(BY_ID.sir_two_age).map((a) => a.text).join(' '), /→ \(outside\)/);
+});
+
+test('every compartment in a population with births also has deaths (catches flows dropped on import)', () => {
+  // Compartments that leave only by ageing (children in age-structured models) or through a death counter.
+  const EXEMPT = { sir_two_age: ['Sc', 'Ic', 'Rc'], rubella_crs: ['Sch', 'Ich', 'Rch'], rabies_dog_human_vaccination: ['Id'], covid_kucharski2020: ['Qr'] };
+  for (const m of LIBRARY) {
+    const group = {};
+    m.compartments.forEach((c) => { group[c.id] = c.id; });
+    const root = (x) => { while (group[x] !== x) x = group[x]; return x; };
+    m.flows.forEach((f) => { if (f.from && f.to) group[root(f.from)] = root(f.to); });
+    const born = new Set(m.flows.filter((f) => !f.from && f.to).map((f) => root(f.to)));
+    const dies = new Set(m.flows.filter((f) => f.from && !f.to).map((f) => f.from));
+    const leaves = new Set(m.flows.filter((f) => f.from).map((f) => f.from));
+    const missing = m.compartments.filter((c) => born.has(root(c.id)) && leaves.has(c.id) && !dies.has(c.id)
+      && !(EXEMPT[m.id] || []).includes(c.name));
+    // Absorbing compartments (no outflow at all) that are counted as living must also die.
+    const stuck = m.compartments.filter((c) => born.has(root(c.id)) && !leaves.has(c.id) && c.inN !== false
+      && !(EXEMPT[m.id] || []).includes(c.name));
+    assert.deepEqual([...missing, ...stuck].map((c) => c.name), [], `${m.id}: compartments with no deaths`);
   }
 });

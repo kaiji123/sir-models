@@ -6,17 +6,39 @@
   "description": "Seasonal influenza.\nvaccinating only S assumes vaccine is not wasted on R.\nParameter values: 0 of 12 checked against the source; the rest are recalled or illustrative.",
   "reference": "[ILLUSTRATIVE] textbook SIRS-V structure (Keeling & Rohani 2008, Modeling Infectious Diseases in Humans and Animals, Princeton UP, ch. 5). The reproduction-number anchor is Biggerstaff M, Cauchemez S, Reed C, Gambhir M, Finelli L. \"Estimates of the…",
   "referenceUrl": "https://doi.org/10.1186/1471-2334-14-480",
+  "assumptions": [
+    {
+      "text": "Transmission varies with a cosine wave over the year, peaking at t_peak.",
+      "type": "model"
+    },
+    {
+      "text": "Only susceptibles are vaccinated, during a fixed annual campaign window; no doses are wasted on immune people.",
+      "type": "model"
+    },
+    {
+      "text": "The vaccine is all-or-nothing: a share ve of those vaccinated is fully protected until protection wanes.",
+      "type": "model"
+    },
+    {
+      "text": "Infection- and vaccine-derived immunity wane back to full susceptibility; a single strain circulates every year.",
+      "type": "model"
+    },
+    {
+      "text": "Births balance background deaths in every compartment, so the population size is constant.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "3650",
-    "step": "5",
+    "step": "1",
     "unit": "days"
   },
   "population": {
     "name": "N"
   },
   "solver": {
-    "hmax": "5"
+    "hmax": "1"
   },
   "compartments": [
     {
@@ -238,6 +260,39 @@
       "curve": 0,
       "ox": 120,
       "oy": 350
+    },
+    {
+      "id": "f8",
+      "from": "c2",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu",
+      "output": "",
+      "curve": 0,
+      "ox": 320,
+      "oy": 270
+    },
+    {
+      "id": "f9",
+      "from": "c3",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu",
+      "output": "",
+      "curve": 0,
+      "ox": 520,
+      "oy": 350
+    },
+    {
+      "id": "f10",
+      "from": "c4",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu",
+      "output": "",
+      "curve": 0,
+      "ox": 320,
+      "oy": 430
     }
   ]
 }

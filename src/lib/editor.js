@@ -43,6 +43,8 @@ function normalize(m) {
   m.description ??= '';
   m.reference ??= '';
   m.referenceUrl ??= '';
+  m.assumptions = (m.assumptions || []).map((a) => (typeof a === 'string' ? { text: a, type: 'model' }
+    : { text: a?.text ?? '', type: a?.type === 'simplification' ? 'simplification' : 'model' }));
   m.time = Object.assign({ start: '0', stop: '100', step: '1', unit: 'days' }, m.time || {});
   m.population = Object.assign({ name: 'N' }, m.population || {});
   m.compartments = (m.compartments || []).map((c) => Object.assign({ description: '', init: '0', inN: true, color: '#FFFFFF', x: 0, y: 0 }, c));
@@ -747,10 +749,56 @@ function renderModelPanel() {
     ${fieldErr('model:compartments')}${fieldErr('model:init')}${fieldErr('model:variables')}`;
 }
 
+// Assumptions: the modeller's own (editable) and those implied by the equations (read-only).
+// The prompts are common assumptions that are easy to leave unstated; each adds an editable draft.
+const ASSUMPTION_PROMPTS = [
+  ['Immunity', 'Recovery gives lifelong immunity: recovered people are never reinfected.'],
+  ['Reporting', 'Every infection is detected and reported; there is no under-ascertainment.'],
+  ['Infectiousness', 'Infectiousness is the same throughout the infectious period.'],
+  ['Asymptomatic', 'Asymptomatic infections transmit as much as symptomatic ones.'],
+  ['Importation', 'No infections are imported from outside the population after the start.'],
+  ['Disease deaths', 'The infection does not change mortality.'],
+  ['Behaviour', 'People do not change their contacts in response to the epidemic.'],
+  ['Interventions', 'Interventions start at a fixed time and are followed perfectly.'],
+  ['Vaccine', 'The vaccine is all-or-nothing: it fully protects a fraction of those vaccinated and does nothing for the rest.'],
+  ['Parameters', 'Parameter values from other settings or studies apply to this population.'],
+];
+
+function renderAssumptions() {
+  const el = $('#panel-assumptions');
+  const implied = G.impliedAssumptions(model);
+  el.innerHTML = `<h3>Assumptions</h3>
+    <p class="help">What has to be true for this model's results to mean anything. They are written at the top of the R code.
+    Mark where this version <b>simplifies</b> its source, so readers know what was changed.</p>
+    ${model.assumptions.map((a, i) => `<div class="card assumption ${a.type}">
+      <div class="row">
+        <textarea data-key="assume:${i}:text" rows="2" placeholder="e.g. Recovered people are immune for life">${esc(a.text)}</textarea>
+      </div>
+      <div class="row">
+        <select class="full" data-key="assume:${i}:type" aria-label="Kind of assumption">
+          <option value="model"${a.type === 'model' ? ' selected' : ''}>Assumption of the model</option>
+          <option value="simplification"${a.type === 'simplification' ? ' selected' : ''}>Simplification of the source</option>
+        </select>
+        <span class="order"><button data-move-assume="${i}:-1" title="Move up">↑</button><button data-move-assume="${i}:1" title="Move down">↓</button></span>
+        <button class="del danger" data-del-assume="${i}" title="Delete">✕</button>
+      </div>
+    </div>`).join('') || '<p class="muted small">No assumptions written yet.</p>'}
+    <button class="primary" data-action="add-assume">+ Add assumption</button>
+    <details class="prompts">
+      <summary>Assumptions that often go unstated</summary>
+      <p class="help">Click one to add it as a draft, then edit it to say what your model actually assumes.</p>
+      <div class="prompt-keys">${ASSUMPTION_PROMPTS.map(([label, text], i) => `<button data-assume-prompt="${i}" title="${esc(text)}">${esc(label)}</button>`).join('')}</div>
+    </details>
+    <h4>Implied by the equations</h4>
+    <p class="help">Read off the diagram, so they update as you edit it and always hold for the generated code.</p>
+    <ul class="implied">${implied.map((a) => `<li>${esc(a.text)}</li>`).join('')}</ul>`;
+}
+
 function renderPanels() {
   renderInspector();
   renderParameters();
   renderVariables();
+  renderAssumptions();
   renderModelPanel();
   decorateErrors();
 }
@@ -808,6 +856,10 @@ function applyField(key, el) {
       if (prop === 'name' && text !== v.name) { G.renameReferences(model, v.name, text); v.name = text; }
       else if (prop === 'output') v.output = value;
       else v[prop] = text;
+    } else if (scope === 'assume') {
+      const a = model.assumptions[+id];
+      if (prop === 'type') a.type = value === 'simplification' ? 'simplification' : 'model';
+      else a.text = text;
     } else if (scope === 'model') {
       const k = parts[1];
       if (k === 'name') model.name = text;
@@ -845,9 +897,11 @@ document.querySelector('.side').addEventListener('click', (evt) => {
   if (t.dataset.selectFlow) { selection = { kind: 'flow', id: t.dataset.selectFlow }; refresh(); return; }
   if (t.dataset.delParam != null) { const i = +t.dataset.delParam; mutate(() => model.parameters.splice(i, 1)); return; }
   if (t.dataset.delVar != null) { const i = +t.dataset.delVar; mutate(() => model.variables.splice(i, 1)); return; }
-  if (t.dataset.moveParam || t.dataset.moveVar) {
-    const list = t.dataset.moveParam ? model.parameters : model.variables;
-    const [i, d] = (t.dataset.moveParam || t.dataset.moveVar).split(':').map(Number);
+  if (t.dataset.delAssume != null) { const i = +t.dataset.delAssume; mutate(() => model.assumptions.splice(i, 1)); return; }
+  if (t.dataset.assumePrompt != null) { addAssumption(ASSUMPTION_PROMPTS[+t.dataset.assumePrompt][1]); return; }
+  if (t.dataset.moveParam || t.dataset.moveVar || t.dataset.moveAssume) {
+    const list = t.dataset.moveParam ? model.parameters : t.dataset.moveVar ? model.variables : model.assumptions;
+    const [i, d] = (t.dataset.moveParam || t.dataset.moveVar || t.dataset.moveAssume).split(':').map(Number);
     if (i + d < 0 || i + d >= list.length) return;
     mutate(() => { const [x] = list.splice(i, 1); list.splice(i + d, 0, x); });
     return;
@@ -862,11 +916,20 @@ document.querySelector('.side').addEventListener('click', (evt) => {
     mutate(() => model.parameters.push({ name: uniqueName('p1'), symbol: '', value: '0', description: '' }));
     setTimeout(() => document.querySelector(`[data-key="param:${model.parameters.length - 1}:name"]`)?.select(), 20);
   }
+  if (action === 'add-assume') addAssumption('');
   if (action === 'add-var') {
     mutate(() => model.variables.push({ name: uniqueName('v1'), symbol: '', expr: '0', description: '', output: false }));
     setTimeout(() => document.querySelector(`[data-key="var:${model.variables.length - 1}:name"]`)?.select(), 20);
   }
 });
+
+function addAssumption(text) {
+  mutate(() => model.assumptions.push({ text, type: 'model' }));
+  setTimeout(() => {
+    const el = document.querySelector(`[data-key="assume:${model.assumptions.length - 1}:text"]`);
+    if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+  }, 20);
+}
 
 // ---------------------------------------------------------------------------
 // Status bar, code view, toolbar
@@ -937,6 +1000,10 @@ function renderCode() {
   }
   $('#btn-copy').disabled = !result.ok;
   $('#btn-download').disabled = !result.ok;
+  const n = model.assumptions.filter((a) => a.text.trim()).length;
+  const ab = $('#assume-badge');
+  ab.className = n ? 'badge ok' : 'badge';
+  ab.textContent = n ? String(n) : '';
 }
 
 function renderToolbar() {

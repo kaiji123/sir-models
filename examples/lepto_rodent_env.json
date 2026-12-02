@@ -6,10 +6,28 @@
   "description": "Leptospirosis.\nParameter values: 0 of 13 checked against the source; the rest are recalled or illustrative.",
   "reference": "Structure after Holt J, Davis S, Leirs H. A model of leptospirosis infection in an African rodent to determine risk to humans: seasonal fluctuations and the impact of rodent control. Acta Trop 2006;99(2–3):218–225",
   "referenceUrl": "https://doi.org/10.1016/j.actatropica.2006.08.003",
+  "assumptions": [
+    {
+      "text": "Humans are dead-end hosts: they are infected from the environment and never transmit.",
+      "type": "model"
+    },
+    {
+      "text": "Infected rodents shed for life; rodents are infected both directly and from the environment.",
+      "type": "model"
+    },
+    {
+      "text": "Rodent births are logistic (the term can go negative above K_r).",
+      "type": "model"
+    },
+    {
+      "text": "Human immunity wanes; human births balance background deaths, and leptospirosis deaths come on top.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
-    "stop": "5",
-    "step": "0.005",
+    "stop": "1825",
+    "step": "2",
     "unit": "days"
   },
   "population": {
@@ -286,6 +304,39 @@
       "rate": "omega_h",
       "output": "",
       "curve": 60
+    },
+    {
+      "id": "f12",
+      "from": "c1",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu_h",
+      "output": "",
+      "curve": 0,
+      "ox": 120,
+      "oy": 270
+    },
+    {
+      "id": "f13",
+      "from": "c2",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu_h",
+      "output": "",
+      "curve": 0,
+      "ox": 370,
+      "oy": 270
+    },
+    {
+      "id": "f14",
+      "from": "c3",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu_h",
+      "output": "",
+      "curve": 0,
+      "ox": 520,
+      "oy": 270
     }
   ]
 }

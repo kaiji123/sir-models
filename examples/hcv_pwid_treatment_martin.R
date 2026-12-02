@@ -4,6 +4,34 @@
 ## Reference: Martin NK, Vickerman P, Grebely J, Hellard M, Hutchinson SJ, Lima VD, Foster GR, Dillon JF, Goldberg DJ, Dore GJ, Hickman M. Hepatitis C virus treatment for prevention among people who inject drugs: modeling treatment scale-up in the age of direct-acting…
 ## Source: https://doi.org/10.1002/hep.26431
 ##
+## Assumptions:
+##   - High-risk people who inject drugs are infected Pi_h times faster; everyone eventually
+##     moves from high to low risk, never back.
+##   - A fixed number of treatments per 1000 PWID per year is shared among chronic cases;
+##     acute cases are not treated, and failures cannot be retreated.
+##   - People on treatment who will be cured are not infectious; cure gives no immunity.
+##   - People who stop injecting or die are replaced, so the PWID population is constant.
+##   - [simplification] Leaves out stratification by opioid substitution therapy, which
+##     would double the model.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Frequency-dependent: the rate of X0 → A0 (driven by A0, A1, Ch0, Ch1, Fail0, Fail1,
+##     Tx0, Tx1); X1 → A1 (driven by A0, A1, Ch0, Ch1, Fail0, Fail1, Tx0, Tx1) is divided by
+##     a population total, so the number of contacts per person does not grow with
+##     population size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##

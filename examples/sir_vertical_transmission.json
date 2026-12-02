@@ -6,6 +6,24 @@
   "description": "hepatitis B, rubella (congenital), HTLV, Chagas.\nVertical transmission adds q_v·b_birth to the infected's \"reproductive output\", so R0 = (beta + q_vb_birth)/(gamma + mu).\nParameter values: 0 of 5 checked against the source; the rest are recalled or illustrative.",
   "reference": "Busenberg S. & Cooke K. (1993) Vertically Transmitted Diseases: Models and Dynamics, Biomathematics 23, Springer",
   "referenceUrl": "https://doi.org/10.1007/978-3-642-75301-5",
+  "assumptions": [
+    {
+      "text": "A fixed proportion q_v of babies born to infectious mothers is infected at birth; all other newborns are susceptible.",
+      "type": "model"
+    },
+    {
+      "text": "Infection does not change fertility or mortality.",
+      "type": "model"
+    },
+    {
+      "text": "Newborns of recovered mothers have no maternal immunity.",
+      "type": "model"
+    },
+    {
+      "text": "Recovery gives lifelong immunity.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "200",

@@ -6,6 +6,24 @@
   "description": "Vaccinated individuals are infected at a reduced rate (1 - eff) * lam.",
   "reference": "Vynnycky & White (2010), An Introduction to Infectious Disease Modelling, ch. 7",
   "referenceUrl": "",
+  "assumptions": [
+    {
+      "text": "The vaccine is leaky: every vaccinated person has the same reduced risk (1 - eff) at each exposure, rather than some fully protected and the rest not at all.",
+      "type": "model"
+    },
+    {
+      "text": "Vaccine protection does not wane.",
+      "type": "model"
+    },
+    {
+      "text": "Infections in vaccinated people are as infectious and last as long as infections in unvaccinated people.",
+      "type": "model"
+    },
+    {
+      "text": "Vaccination happened before the start of the run; nobody is vaccinated during it.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "300",

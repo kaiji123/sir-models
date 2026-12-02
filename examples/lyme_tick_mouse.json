@@ -6,6 +6,28 @@
   "description": "Lyme disease (Borrelia burgdorferi s.l.), temperate woodland in NE USA or Europe.\nParameter values: 0 of 15 checked against the source; the rest are recalled or illustrative.",
   "reference": "Rosà R, Pugliese A, Norman R, Hudson PJ (2003). Thresholds for disease persistence in models for tick-borne infections including non-viraemic transmission, extended feeding and tick aggregation. J Theor Biol 224:359–376",
   "referenceUrl": "https://doi.org/10.1016/S0022-5193(03)00173-5",
+  "assumptions": [
+    {
+      "text": "Larvae hatch uninfected (no transovarial transmission) and become infected only by feeding on infected mice.",
+      "type": "model"
+    },
+    {
+      "text": "Mice are the only competent reservoir and stay infected for life; deer feed adult ticks but never transmit Borrelia.",
+      "type": "model"
+    },
+    {
+      "text": "There is no co-feeding transmission and no seasonality.",
+      "type": "model"
+    },
+    {
+      "text": "Questing, feeding and moulting are lumped into one stage per tick life stage.",
+      "type": "model"
+    },
+    {
+      "text": "An illustrative composite after Rosà et al. (2003); values were tuned to give a stable tick population, not calibrated.",
+      "type": "simplification"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "7300",

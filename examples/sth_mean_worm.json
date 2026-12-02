@@ -6,6 +6,24 @@
   "description": "Ascaris / Trichuris / hookworm.\nParameter values: 0 of 8 checked against the source; the rest are recalled or illustrative.",
   "reference": "Anderson RM, May RM. Infectious Diseases of Humans: Dynamics and Control. Oxford University Press, 1991, chapters 16–17 (mean-worm-burden ODE with free-living reservoir, density-dependent fecundity and negative-binomial aggregation) [M]. Implemented for…",
   "referenceUrl": "https://doi.org/10.1186/1756-3305-7-266",
+  "assumptions": [
+    {
+      "text": "Worms are distributed among people as a negative binomial with fixed aggregation k_agg.",
+      "type": "model"
+    },
+    {
+      "text": "Egg output per worm falls with burden (density-dependent fecundity); mating is ignored.",
+      "type": "model"
+    },
+    {
+      "text": "Uptake of infective stages by people does not deplete the environmental reservoir.",
+      "type": "model"
+    },
+    {
+      "text": "The host population is constant, and treatment (tau_m) is a constant per-worm removal rate.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "30",

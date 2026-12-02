@@ -6,6 +6,32 @@
   "description": "Gonorrhoea, antimicrobial resistance.\nParameter values: 8 of 9 checked against the source; the rest are recalled or illustrative.",
   "reference": "Whittles LK, White PJ, Didelot X. Estimating the fitness cost and benefit of cefixime resistance in Neisseria gonorrhoeae to inform prescription policy: a modelling study. PLoS Med 2017;14(10):e1002416",
   "referenceUrl": "https://doi.org/10.1371/journal.pmed.1002416",
+  "assumptions": [
+    {
+      "text": "Both strains are equally transmissible; resistance costs only through a different natural clearance rate (alpha_r).",
+      "type": "model"
+    },
+    {
+      "text": "A fixed share pi_cef of symptomatic cases is treated with cefixime, which fails for a share phi_f of resistant infections.",
+      "type": "model"
+    },
+    {
+      "text": "Infection gives no immunity, and everyone has the same sexual behaviour.",
+      "type": "model"
+    },
+    {
+      "text": "All infected states (incubating, symptomatic, asymptomatic and treated) are equally infectious.",
+      "type": "model"
+    },
+    {
+      "text": "The original model is stochastic; this is its deterministic analogue.",
+      "type": "simplification"
+    },
+    {
+      "text": "Which compartments are infectious could not be confirmed from the main text; all are assumed to be.",
+      "type": "simplification"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "10",

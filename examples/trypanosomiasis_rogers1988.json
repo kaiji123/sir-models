@@ -6,6 +6,28 @@
   "description": "Rhodesian sleeping sickness / animal trypanosomiasis (T. brucei rhodesiense, Glossina spp.), East Africa.\nParameter values: 0 of 17 checked against the source; the rest are recalled or illustrative.",
   "reference": "Rogers DJ (1988). A general model for the African trypanosomiases. Parasitology 97(1):193–212. https://doi.org/10.1017/S0031182000066853 . It is a multi-host, single-vector Ross–Macdonald generalisation with host-specific feeding fractions and…",
   "referenceUrl": "https://doi.org/10.1017/S0031182000066853",
+  "assumptions": [
+    {
+      "text": "Tsetse take a fixed share of blood meals from humans (f_hum) and the rest from cattle, which act as a reservoir.",
+      "type": "model"
+    },
+    {
+      "text": "The extrinsic incubation period has two stages, so survival through it is only approximated.",
+      "type": "model"
+    },
+    {
+      "text": "Recovered humans and cattle are immune only temporarily.",
+      "type": "model"
+    },
+    {
+      "text": "Tsetse births balance deaths, so the tsetse population size is constant.",
+      "type": "model"
+    },
+    {
+      "text": "All values are illustrative, chosen within ranges commonly quoted from Rogers (1988).",
+      "type": "simplification"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "7300",

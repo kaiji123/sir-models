@@ -6,6 +6,24 @@
   "description": "SIS humans and SI mosquitoes. Two separate populations, so totals are defined as variables.",
   "reference": "Smith et al. (2012), PLoS Pathogens 8:e1002588; Anderson & May (1991), Infectious Diseases of Humans, ch. 14",
   "referenceUrl": "",
+  "assumptions": [
+    {
+      "text": "Mosquitoes bite at a constant rate a and choose humans at random; humans are not otherwise infectious to each other.",
+      "type": "model"
+    },
+    {
+      "text": "Infected humans recover without immunity (SIS), while infected mosquitoes stay infectious for life.",
+      "type": "model"
+    },
+    {
+      "text": "There is no extrinsic incubation period: mosquitoes are infectious as soon as they are infected.",
+      "type": "model"
+    },
+    {
+      "text": "Mosquito births balance deaths, so the mosquito population size is constant.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "730",

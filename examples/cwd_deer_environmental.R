@@ -5,6 +5,32 @@
 ## Reference: Miller MW, Hobbs NT, Tavener SJ (2006). Dynamics of prion disease transmission in mule deer. Ecological Applications 16(6):2208–2214
 ## Source: https://doi.org/10.1890/1051-0761(2006)016[2208:DOPDTI]2.0.CO;2
 ##
+## Assumptions:
+##   - Infected deer are infectious from infection until death; there is no recovery and no
+##     latent period.
+##   - Deer are infected directly and from prions in the environment, both
+##     density-dependent.
+##   - Prions accumulate from shedding and from carcasses of deer that die of CWD, and decay
+##     slowly.
+##   - Births follow logistic growth towards carrying capacity Kd.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Not divided by a population total: the rate of S → Ii (driven by Ii, Ev) grows with
+##     the absolute numbers in the driving compartments (density-dependent mass action, or
+##     another form such as a saturating dose-response).
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##

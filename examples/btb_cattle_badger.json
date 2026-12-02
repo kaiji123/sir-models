@@ -6,6 +6,28 @@
   "description": "Mycobacterium bovis, cattle ↔ European badger (Meles meles).\nThe two-host coupling is the whole point: the paper examines how much of cattle infection is attributable to badgers versus within-herd spread, and how badger culling changes that.\nParameter values: 0 of 12 checked against the source; the rest are recalled or illustrative.",
   "reference": "Cox DR, Donnelly CA, Bourne FJ, Gettinby G, McInerney JP, Morrison WI, Woodroffe R (2005). Simple model for tuberculosis in cattle and badgers. PNAS 102(49):17588–17593",
   "referenceUrl": "https://doi.org/10.1073/pnas.0509003102",
+  "assumptions": [
+    {
+      "text": "Cattle are infected by other cattle (frequency-dependent) and by badgers (density-dependent), and badgers by both.",
+      "type": "model"
+    },
+    {
+      "text": "Infected cattle are test-negative at first (Ec), so test-and-slaughter catches only test-positive animals.",
+      "type": "model"
+    },
+    {
+      "text": "Reactors and background deaths are replaced by restocking, so herd size stays roughly constant.",
+      "type": "model"
+    },
+    {
+      "text": "Culling badgers can raise transmission to cattle (perturbation effect), switched on whenever culling is active.",
+      "type": "model"
+    },
+    {
+      "text": "The published parameter table was not retrieved; all rates are illustrative.",
+      "type": "simplification"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "40",
@@ -243,6 +265,28 @@
     },
     {
       "id": "f6",
+      "from": "c2",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu_c",
+      "output": "",
+      "curve": 0,
+      "ox": 320,
+      "oy": 270
+    },
+    {
+      "id": "f7",
+      "from": "c3",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu_c",
+      "output": "",
+      "curve": 0,
+      "ox": 520,
+      "oy": 270
+    },
+    {
+      "id": "f8",
       "from": null,
       "to": "c4",
       "kind": "absolute",
@@ -253,7 +297,7 @@
       "oy": 226
     },
     {
-      "id": "f7",
+      "id": "f9",
       "from": "c4",
       "to": "c5",
       "kind": "per_capita",
@@ -262,7 +306,7 @@
       "curve": 0
     },
     {
-      "id": "f8",
+      "id": "f10",
       "from": "c5",
       "to": "c6",
       "kind": "per_capita",
@@ -271,7 +315,7 @@
       "curve": 0
     },
     {
-      "id": "f9",
+      "id": "f11",
       "from": "c4",
       "to": null,
       "kind": "per_capita",
@@ -279,6 +323,28 @@
       "output": "",
       "curve": 0,
       "ox": 120,
+      "oy": 486
+    },
+    {
+      "id": "f12",
+      "from": "c5",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu_b + cull_b",
+      "output": "",
+      "curve": 0,
+      "ox": 320,
+      "oy": 486
+    },
+    {
+      "id": "f13",
+      "from": "c6",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu_b + alpha_b + cull_b",
+      "output": "",
+      "curve": 0,
+      "ox": 520,
       "oy": 486
     }
   ]

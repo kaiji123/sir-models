@@ -6,6 +6,24 @@
   "description": "Endemic SEIR parameterised by R0 (measles-like): transmission rate derived from R0.",
   "reference": "Keeling & Rohani (2008), Modeling Infectious Diseases in Humans and Animals, §2.5 (Program 2.6)",
   "referenceUrl": "",
+  "assumptions": [
+    {
+      "text": "Births exactly balance deaths (same rate mu), and every newborn is susceptible.",
+      "type": "model"
+    },
+    {
+      "text": "Latently infected people (E) do not transmit.",
+      "type": "model"
+    },
+    {
+      "text": "beta is derived from R0 using the SEIR formula with background mortality, so R0 is the input, not beta.",
+      "type": "model"
+    },
+    {
+      "text": "Recovery gives complete, lifelong immunity, and the infection does not change mortality.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "50",

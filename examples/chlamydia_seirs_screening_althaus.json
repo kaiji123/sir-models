@@ -6,6 +6,28 @@
   "description": "Chlamydia trachomatis.\nParameter values: 1 of 12 checked against the source; the rest are recalled or illustrative.",
   "reference": "Althaus CL, Heijne JCM, Roellin A, Low N. Transmission dynamics of Chlamydia trachomatis affect the impact of screening programmes. Epidemics 2010;2(3):123–131",
   "referenceUrl": "https://doi.org/10.1016/j.epidem.2010.04.002",
+  "assumptions": [
+    {
+      "text": "Partnerships are heterosexual and random, with the same partner change rate for everyone.",
+      "type": "model"
+    },
+    {
+      "text": "Natural clearance of asymptomatic infection gives temporary immunity, but treatment (after symptoms or screening) does not (\"arrested immunity\").",
+      "type": "model"
+    },
+    {
+      "text": "Symptomatic infections are always treated; screening finds asymptomatic infections at a constant rate.",
+      "type": "model"
+    },
+    {
+      "text": "Latently infected people do not transmit.",
+      "type": "model"
+    },
+    {
+      "text": "The asymmetry between treatment and natural clearance was not checked against the full paper.",
+      "type": "simplification"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "3650",

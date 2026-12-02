@@ -5,6 +5,33 @@
 ## Reference: The concept and qualitative result come from Funk S., Gilad E., Watkins C., Jansen V.A.A. (2009) "The spread of awareness and its impact on epidemic outbreaks", PNAS 106(16):6872–6877
 ## Source: https://doi.org/10.1073/pnas.0810762106
 ##
+## Assumptions:
+##   - Susceptibles become aware through contact with infectious people only (rate phi_a * I
+##     / N), and forget at a constant rate.
+##   - Awareness reduces susceptibility by a fixed factor sigma_a and has no effect on
+##     infectious people.
+##   - [simplification] Funk et al. (2009) used a network model with graded awareness
+##     levels; this is a simplified well-mixed synthesis with a single awareness level.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - Closed population: no births, deaths or migration, so the total N stays constant.
+##     Reasonable for a single epidemic that is short compared with a lifetime.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Frequency-dependent: the rate of S → Sa (driven by I); S → I (driven by I); Sa → I
+##     (driven by I) is divided by a population total, so the number of contacts per person
+##     does not grow with population size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##

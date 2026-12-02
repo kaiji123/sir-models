@@ -6,6 +6,20 @@
   "description": "Newborns are protected by maternal antibodies (M) before becoming susceptible.",
   "reference": "Hethcote (2000), SIAM Review 42:599-653",
   "referenceUrl": "",
+  "assumptions": [
+    {
+      "text": "Every newborn has maternal antibodies that fully protect them while in M.",
+      "type": "model"
+    },
+    {
+      "text": "Births exactly balance deaths, so the population size is constant.",
+      "type": "model"
+    },
+    {
+      "text": "Recovery gives complete, lifelong immunity.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "60",

@@ -6,6 +6,16 @@
   "description": "Two latent and two infectious stages give gamma-distributed (Erlang k = 2) latent and infectious\nperiods with the same means as the SEIR model (\"linear chain trick\").",
   "reference": "Keeling & Rohani (2008), Modeling Infectious Diseases in Humans and Animals, §3.3",
   "referenceUrl": "",
+  "assumptions": [
+    {
+      "text": "The latent and infectious periods follow Erlang (gamma, shape 2) distributions with the same means as the SEIR model.",
+      "type": "model"
+    },
+    {
+      "text": "Both infectious stages are equally infectious.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "200",

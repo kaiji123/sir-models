@@ -4,6 +4,37 @@
 ## Reference: Rosà R, Pugliese A, Norman R, Hudson PJ (2003). Thresholds for disease persistence in models for tick-borne infections including non-viraemic transmission, extended feeding and tick aggregation. J Theor Biol 224:359–376
 ## Source: https://doi.org/10.1016/S0022-5193(03)00173-5
 ##
+## Assumptions:
+##   - Larvae hatch uninfected (no transovarial transmission) and become infected only by
+##     feeding on infected mice.
+##   - Mice are the only competent reservoir and stay infected for life; deer feed adult
+##     ticks but never transmit Borrelia.
+##   - There is no co-feeding transmission and no seasonality.
+##   - Questing, feeding and moulting are lumped into one stage per tick life stage.
+##   - [simplification] An illustrative composite after Rosà et al. (2003); values were
+##     tuned to give a stable tick population, not calibrated.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Frequency-dependent: the rate of L → Ns (driven by Mi); Ns → As (driven by Mi) is
+##     divided by a population total, so the number of contacts per person does not grow
+##     with population size.
+##   - Not divided by a population total: the rate of L → Ni (driven by Mi); Ns → Ai (driven
+##     by Mi); Ms → Mi (driven by Ni) grows with the absolute numbers in the driving
+##     compartments (density-dependent mass action, or another form such as a saturating
+##     dose-response).
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##

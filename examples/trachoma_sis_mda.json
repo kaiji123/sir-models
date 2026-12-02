@@ -6,17 +6,35 @@
   "description": "Ocular Chlamydia trachomatis.\nParameter values: 0 of 7 checked against the source; the rest are recalled or illustrative.",
   "reference": "Lietman T, Porco T, Dawson C, Blower S. Global elimination of trachoma: how frequently should we administer mass chemotherapy? Nat Med 1999;5(5):572–576",
   "referenceUrl": "https://doi.org/10.1038/8451",
+  "assumptions": [
+    {
+      "text": "Infection gives no immunity: cured and recovered people are immediately susceptible again.",
+      "type": "model"
+    },
+    {
+      "text": "Each mass treatment round is a short pulse that clears a share cover_m * eff_m of infections, independently of earlier rounds (nobody is systematically missed).",
+      "type": "model"
+    },
+    {
+      "text": "No infections are imported from outside the community.",
+      "type": "model"
+    },
+    {
+      "text": "The original was a stochastic model; deterministic SIS can never reach exactly zero, so measure elimination as prevalence below 1/N.",
+      "type": "simplification"
+    }
+  ],
   "time": {
     "start": "0",
-    "stop": "10",
-    "step": "0.01",
+    "stop": "520",
+    "step": "1",
     "unit": "weeks"
   },
   "population": {
     "name": "N"
   },
   "solver": {
-    "hmax": "0.01"
+    "hmax": "1"
   },
   "compartments": [
     {

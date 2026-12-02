@@ -6,6 +6,16 @@
   "description": "SIR with waning immunity: recovered individuals return to the susceptible class.",
   "reference": "Keeling & Rohani (2008), Modeling Infectious Diseases in Humans and Animals, §2.4",
   "referenceUrl": "",
+  "assumptions": [
+    {
+      "text": "Immunity wanes all at once: people move straight from fully immune to fully susceptible.",
+      "type": "model"
+    },
+    {
+      "text": "Reinfections are as likely and as infectious as first infections.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "1000",

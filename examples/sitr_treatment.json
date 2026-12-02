@@ -6,6 +6,20 @@
   "description": "pandemic/seasonal influenza, antiviral treatment.\nClosed population, so N is constant.\nParameter values: 0 of 6 checked against the source; the rest are recalled or illustrative.",
   "reference": "Brauer F. (2008) \"Compartmental models in epidemiology\", in Brauer, van den Driessche & Wu (eds), Mathematical Epidemiology, Lecture Notes in Mathematics 1945, Springer, pp. 19–79",
   "referenceUrl": "https://doi.org/10.1007/978-3-540-78911-6_2",
+  "assumptions": [
+    {
+      "text": "Treated people (Tr) are less infectious by a factor delta and recover faster.",
+      "type": "model"
+    },
+    {
+      "text": "Treatment starts at a constant rate tau among untreated infectious people, with no limit on drug supply.",
+      "type": "model"
+    },
+    {
+      "text": "Latently infected people (E) do not transmit.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "200",

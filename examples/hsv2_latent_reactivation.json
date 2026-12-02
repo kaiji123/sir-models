@@ -6,6 +6,24 @@
   "description": "HSV-2.\nParameter values: 0 of 9 checked against the source; the rest are recalled or illustrative.",
   "reference": "Structure follows Blower SM, Porco TC, Darby G. Predicting and preventing the emergence of antiviral drug resistance in HSV-2. Nat Med 1998;4(6):673–678",
   "referenceUrl": "https://doi.org/10.1038/nm0698-673",
+  "assumptions": [
+    {
+      "text": "Infection is lifelong: after the primary episode people alternate between latency and recurrent episodes.",
+      "type": "model"
+    },
+    {
+      "text": "Latent infection still transmits at a low level (asymptomatic shedding).",
+      "type": "model"
+    },
+    {
+      "text": "Reactivation happens at a constant rate, not declining with time since infection.",
+      "type": "model"
+    },
+    {
+      "text": "Blower et al. (1998) also tracked drug-resistant strains and treated states; this has one strain.",
+      "type": "simplification"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "50",

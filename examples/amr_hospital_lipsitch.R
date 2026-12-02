@@ -5,6 +5,34 @@
 ## Reference: Lipsitch M., Bergstrom C.T., Levin B.R. (2000) "The epidemiology of antibiotic resistance in hospitals: paradoxes and prescriptions", PNAS 97(4):1938–1943
 ## Source: https://doi.org/10.1073/pnas.97.4.1938
 ##
+## Assumptions:
+##   - Each patient is colonised by at most one strain; colonisation does not cause disease
+##     or change length of stay.
+##   - A fixed share of admissions already carries each strain (m_s, m_r), whatever happens
+##     inside the hospital.
+##   - Drug 1 clears only the sensitive strain; drug 2 clears both. Both strains transmit
+##     equally well.
+##   - Admissions exactly equal discharges, so the number of patients is constant.
+##   - [simplification] The structure was reconstructed from memory of Lipsitch et al.
+##     (2000) and not checked against the paper.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Frequency-dependent: the rate of X → Sc (driven by Sc); X → Rc (driven by Rc) is
+##     divided by a population total, so the number of contacts per person does not grow
+##     with population size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##

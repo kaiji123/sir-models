@@ -4,6 +4,32 @@
 ## Reference: Garnett GP, Aral SO, Hoyle DV, Cates W Jr, Anderson RM. The natural history of syphilis: implications for the transmission dynamics and control of infection. Sex Transm Dis 1997;24(4):185–200
 ## Source: https://doi.org/10.1097/00007435-199704000-00002
 ##
+## Assumptions:
+##   - Only primary and secondary syphilis are infectious; early latent infection can
+##     relapse to the secondary stage.
+##   - Treatment at any stage gives temporary immunity (mean 5 years) before people become
+##     susceptible again.
+##   - Everyone has the same partner change rate.
+##   - Tertiary syphilis is left out because it does not transmit.
+##   - [simplification] Stage durations come from Feldman & Mishra (2019), because the full
+##     text of Garnett et al. (1997) was not available.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Frequency-dependent: the rate of S → E (driven by P1, P2) is divided by a population
+##     total, so the number of contacts per person does not grow with population size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##

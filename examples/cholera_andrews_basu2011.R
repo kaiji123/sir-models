@@ -4,6 +4,39 @@
 ## Reference: Andrews JR, Basu S. Transmission dynamics and control of cholera in Haiti: an epidemic model. Lancet 2011;377(9773):1248–1255
 ## Source: https://doi.org/10.1016/S0140-6736(11)60273-0
 ##
+## Assumptions:
+##   - People are infected from contaminated water (saturating in vibrio concentration) and
+##     directly from other people.
+##   - A fixed 20% of infections are symptomatic; asymptomatic people transmit and shed at a
+##     tenth of the symptomatic rate.
+##   - From day t_int, consumption of contaminated water falls exponentially.
+##   - Immunity from infection and from vaccination both wane, on average after about 3
+##     years.
+##   - Cholera deaths happen only among symptomatic cases.
+##   - [simplification] A single population; the published model was fitted separately to 10
+##     departments of Haiti.
+##   - [simplification] The published compartment list, priors and posteriors were not
+##     checked, so treat this as a Haiti-style model.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - No births or immigration into N (S, I, A, R, V): it can only fall, and no new
+##     susceptibles are added.
+##   - Rates change over time only where written as functions of t (water_mult); everything
+##     else is constant during the run.
+##   - Frequency-dependent: the rate of S → I (driven by W, I, A); S → A (driven by W, I, A)
+##     is divided by a population total, so the number of contacts per person does not grow
+##     with population size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##

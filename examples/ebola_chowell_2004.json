@@ -6,6 +6,20 @@
   "description": "Ebola virus disease, human.\nThe single structural feature that distinguishes this model is the step-then-exponential-decay transmission rate, implemented with ifelse on t.\nParameter values: 0 of 6 checked against the source; the rest are recalled or illustrative.",
   "reference": "Chowell G, Hengartner NW, Castillo-Chavez C, Fenimore PW, Hyman JM (2004). The basic reproductive number of Ebola and the effects of public health measures: the cases of Congo and Uganda. J Theor Biol 229(1):119–126",
   "referenceUrl": "https://doi.org/10.1016/j.jtbi.2004.03.006",
+  "assumptions": [
+    {
+      "text": "Transmission is constant until interventions start on day tau, then falls exponentially at rate q.",
+      "type": "model"
+    },
+    {
+      "text": "Latently infected people (E) do not transmit, and the dead do not transmit: no funeral or hospital transmission.",
+      "type": "model"
+    },
+    {
+      "text": "A fixed proportion cfr of cases dies; fatal and non-fatal cases are infectious for the same average time.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "250",

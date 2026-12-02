@@ -6,6 +6,20 @@
   "description": "Acute (I1), chronic (I2) and AIDS (A) stages with stage-specific infectiousness; AIDS deaths leave the population.",
   "reference": "Anderson & May (1991), Infectious Diseases of Humans, ch. 11",
   "referenceUrl": "",
+  "assumptions": [
+    {
+      "text": "Each stage (acute, chronic, AIDS) has its own fixed infectiousness, and partner change rate cp is the same for everyone.",
+      "type": "model"
+    },
+    {
+      "text": "Nobody receives treatment; all AIDS cases die of AIDS.",
+      "type": "model"
+    },
+    {
+      "text": "New adults enter at a constant per-capita rate (mu * N) and are all susceptible.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "50",

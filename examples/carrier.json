@@ -6,6 +6,20 @@
   "description": "A proportion q of acute infections become long-term carriers (hepatitis B / typhoid-like).",
   "reference": "Anderson & May (1991), Infectious Diseases of Humans, ch. 6; Keeling & Rohani (2008), Modeling Infectious Diseases in Humans and Animals, §3.2",
   "referenceUrl": "",
+  "assumptions": [
+    {
+      "text": "A fixed proportion q of acute infections become chronic carriers, whatever the age at infection.",
+      "type": "model"
+    },
+    {
+      "text": "Carriers are much less infectious (eps) than acute cases but stay infectious for years.",
+      "type": "model"
+    },
+    {
+      "text": "Recovery, from either acute infection or carriage, gives lifelong immunity.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "150",

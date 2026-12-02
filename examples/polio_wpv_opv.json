@@ -6,10 +6,40 @@
   "description": "Poliomyelitis (WPV, Sabin OPV, cVDPV).\nParameter values: 0 of 11 checked against the source; the rest are recalled or illustrative.",
   "reference": "Structure inspired by Fine PEM, Carneiro IAM. Transmissibility and persistence of oral polio vaccine viruses: implications for the global poliomyelitis eradication initiative. Am J Epidemiol 1999;150(10):1001–1021",
   "referenceUrl": "https://doi.org/10.1093/oxfordjournals.aje.a009924",
+  "assumptions": [
+    {
+      "text": "Immunity is fully cross-protective: infection with wild, vaccine (Sabin) or vaccine-derived virus protects against all three.",
+      "type": "model"
+    },
+    {
+      "text": "OPV is given at birth, and a fixed share take_v of vaccinated newborns is infected with vaccine virus.",
+      "type": "model"
+    },
+    {
+      "text": "Vaccine virus reverts to vaccine-derived poliovirus with a fixed probability per transmission.",
+      "type": "model"
+    },
+    {
+      "text": "Intestinal immunity wanes back to full susceptibility.",
+      "type": "model"
+    },
+    {
+      "text": "Births balance background deaths in every compartment, so the population size is constant.",
+      "type": "model"
+    },
+    {
+      "text": "Reversion is a single per-transmission probability, a large simplification of stepwise genetic reversion.",
+      "type": "simplification"
+    },
+    {
+      "text": "The equations and values were not checked against Fine & Carneiro (1999) or later work; treat all values as illustrative.",
+      "type": "simplification"
+    }
+  ],
   "time": {
     "start": "0",
-    "stop": "20",
-    "step": "0.02",
+    "stop": "7300",
+    "step": "10",
     "unit": "days"
   },
   "population": {
@@ -260,6 +290,50 @@
       "output": "",
       "curve": 0,
       "ox": 120,
+      "oy": 430
+    },
+    {
+      "id": "f11",
+      "from": "c2",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu_h",
+      "output": "",
+      "curve": 0,
+      "ox": 320,
+      "oy": 270
+    },
+    {
+      "id": "f12",
+      "from": "c3",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu_h",
+      "output": "",
+      "curve": 0,
+      "ox": 320,
+      "oy": 430
+    },
+    {
+      "id": "f13",
+      "from": "c4",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu_h",
+      "output": "",
+      "curve": 0,
+      "ox": 320,
+      "oy": 590
+    },
+    {
+      "id": "f14",
+      "from": "c5",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu_h",
+      "output": "",
+      "curve": 0,
+      "ox": 520,
       "oy": 430
     }
   ]

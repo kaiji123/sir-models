@@ -4,6 +4,31 @@
 ## Reference: Structure follows Blower SM, Porco TC, Darby G. Predicting and preventing the emergence of antiviral drug resistance in HSV-2. Nat Med 1998;4(6):673–678
 ## Source: https://doi.org/10.1038/nm0698-673
 ##
+## Assumptions:
+##   - Infection is lifelong: after the primary episode people alternate between latency and
+##     recurrent episodes.
+##   - Latent infection still transmits at a low level (asymptomatic shedding).
+##   - Reactivation happens at a constant rate, not declining with time since infection.
+##   - [simplification] Blower et al. (1998) also tracked drug-resistant strains and treated
+##     states; this has one strain.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Frequency-dependent: the rate of S → Ip (driven by Ip, Rc, Lt) is divided by a
+##     population total, so the number of contacts per person does not grow with population
+##     size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##

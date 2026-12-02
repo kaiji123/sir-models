@@ -6,6 +6,20 @@
   "description": "TB, pertussis, RSV, malaria-like partial immunity.\nGomes et al. report that above the reinfection threshold reinfection dominates, prevalence is high and vaccination fails to protect (abstract via repository).\nParameter values: 0 of 5 checked against the source; the rest are recalled or illustrative.",
   "reference": "Gomes M.G.M., White L.J., Medley G.F. (2004) \"Infection, reinfection, and vaccination under suboptimal immune protection: epidemiological perspectives\", J. Theor. Biol. 228(4):539–549",
   "referenceUrl": "https://doi.org/10.1016/j.jtbi.2004.02.015",
+  "assumptions": [
+    {
+      "text": "Immunity is partial but does not wane: recovered people are always reinfected at the reduced rate sigma_r * lambda.",
+      "type": "model"
+    },
+    {
+      "text": "Vaccination at birth gives exactly the same partial protection as recovery.",
+      "type": "model"
+    },
+    {
+      "text": "Reinfections are as infectious and as long as first infections.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "200",

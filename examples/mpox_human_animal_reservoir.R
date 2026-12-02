@@ -5,6 +5,33 @@
 ## Reference: Bhunu CP, Mushayabasa S (2011). Modelling the transmission dynamics of pox-like infections. IAENG International Journal of Applied Mathematics 41(2):141–149. URL https://www.iaeng.org/IJAM/issues_v41/issue_2/IJAM_41_2_09.pdf . Historical human-to-human…
 ## Source: https://doi.org/10.1093/oxfordjournals.aje.a114747
 ##
+## Assumptions:
+##   - Humans are infected both by rodents (density-dependent spillover) and by other
+##     humans.
+##   - Residual smallpox vaccination protects partially (eps_v) and wanes.
+##   - Recovery gives lasting immunity.
+##   - Human recruitment is constant (bh) and all humans die at the background rate;
+##     infectious rodents are removed at rate gamma_r as well as dying at mu_r.
+##   - [simplification] All values are illustrative except vaccine effectiveness; the
+##     paper's parameter table was not retrieved.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Frequency-dependent: the rate of Sr → Er (driven by Ir); S → E (driven by Ir, Ii); V
+##     → E (driven by Ir, Ii) is divided by a population total, so the number of contacts
+##     per person does not grow with population size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##
@@ -12,7 +39,11 @@
 ## Flows (time unit: days):
 ##   (outside) -> Sr  : br * Nr
 ##   Sr -> Er         : lambda_r * Sr
+##   Er -> Ir         : sigma_r * Er
+##   Ir -> (outside)  : gamma_r * Ir
 ##   Sr -> (outside)  : mu_r * Sr
+##   Er -> (outside)  : mu_r * Er
+##   Ir -> (outside)  : mu_r * Ir
 ##   (outside) -> S   : bh
 ##   S -> E           : lambda_h * S
 ##   S -> V           : nu * S
@@ -22,6 +53,10 @@
 ##   Ii -> R          : gamma_h * (1 - cfr) * Ii
 ##   Ii -> D          : gamma_h * cfr * Ii
 ##   S -> (outside)   : mu_h * S
+##   V -> (outside)   : mu_h * V
+##   E -> (outside)   : mu_h * E
+##   Ii -> (outside)  : mu_h * Ii
+##   R -> (outside)   : mu_h * R
 
 library(deSolve)
 
@@ -75,13 +110,13 @@ mpox_human_animal_reservoir_model <- function(t, state, parameters) {
 
     # Rates of change
     dSr <- br * Nr - lambda_r * Sr - mu_r * Sr
-    dEr <- lambda_r * Sr
-    dIr <- 0
+    dEr <- lambda_r * Sr - sigma_r * Er - mu_r * Er
+    dIr <- sigma_r * Er - gamma_r * Ir - mu_r * Ir
     dS <- bh - lambda_h * S - nu * S + wane_v * V - mu_h * S
-    dV <- nu * S - lambda_h * (1 - eps_v) * V - wane_v * V
-    dE <- lambda_h * S + lambda_h * (1 - eps_v) * V - sigma_h * E
-    dIi <- sigma_h * E - gamma_h * (1 - cfr) * Ii - gamma_h * cfr * Ii
-    dR <- gamma_h * (1 - cfr) * Ii
+    dV <- nu * S - lambda_h * (1 - eps_v) * V - wane_v * V - mu_h * V
+    dE <- lambda_h * S + lambda_h * (1 - eps_v) * V - sigma_h * E - mu_h * E
+    dIi <- sigma_h * E - gamma_h * (1 - cfr) * Ii - gamma_h * cfr * Ii - mu_h * Ii
+    dR <- gamma_h * (1 - cfr) * Ii - mu_h * R
     dD <- gamma_h * cfr * Ii
 
     list(c(dSr, dEr, dIr, dS, dV, dE, dIi, dR, dD))

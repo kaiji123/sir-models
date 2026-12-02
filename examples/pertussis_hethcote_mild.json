@@ -6,6 +6,28 @@
   "description": "Pertussis.\nHethcote's 1997 paper is age-structured with many age groups.\nParameter values: 0 of 8 checked against the source; the rest are recalled or illustrative.",
   "reference": "Hethcote HW. \"An age-structured model for pertussis transmission.\" Math Biosci 1997;145:89–136. https://doi.org/10.1016/S0025-5564(97)00014-X",
   "referenceUrl": "https://doi.org/10.1016/S0025-5564(97)00014-X",
+  "assumptions": [
+    {
+      "text": "Infection and vaccination give full immunity that wanes into a partially immune state (W).",
+      "type": "model"
+    },
+    {
+      "text": "Infections in waned people are always mild and half as infectious (rel_m); severe infections happen only in the never-infected, never-vaccinated.",
+      "type": "model"
+    },
+    {
+      "text": "A fixed share p_vac of newborns is vaccinated.",
+      "type": "model"
+    },
+    {
+      "text": "Births balance background deaths in every compartment, so the population size is constant.",
+      "type": "model"
+    },
+    {
+      "text": "Hethcote (1997) is age-structured with many age groups; here everything is one group, with illustrative values.",
+      "type": "simplification"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "100",
@@ -223,6 +245,61 @@
       "curve": 0,
       "ox": 120,
       "oy": 270
+    },
+    {
+      "id": "f10",
+      "from": "c2",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu",
+      "output": "",
+      "curve": 0,
+      "ox": 320,
+      "oy": 350
+    },
+    {
+      "id": "f11",
+      "from": "c3",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu",
+      "output": "",
+      "curve": 0,
+      "ox": 520,
+      "oy": 350
+    },
+    {
+      "id": "f12",
+      "from": "c4",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu",
+      "output": "",
+      "curve": 0,
+      "ox": 120,
+      "oy": 430
+    },
+    {
+      "id": "f13",
+      "from": "c5",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu",
+      "output": "",
+      "curve": 0,
+      "ox": 720,
+      "oy": 350
+    },
+    {
+      "id": "f14",
+      "from": "c6",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu",
+      "output": "",
+      "curve": 0,
+      "ox": 920,
+      "oy": 350
     }
   ]
 }

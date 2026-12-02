@@ -5,6 +5,37 @@
 ## Reference: Kaplan EH, Craft DL, Wein LM (2002). Emergency response to a smallpox attack: the case for mass vaccination. PNAS 99(16):10935–10940
 ## Source: https://doi.org/10.1073/pnas.162282799
 ##
+## Assumptions:
+##   - Only infectious people in the community transmit; isolated people (Q) do not.
+##   - Vaccination starts on day tau_v and is limited to cap doses a day; doses go to
+##     susceptible and latent people.
+##   - Vaccine protection is immediate; it protects most susceptibles (eps_pre) and half of
+##     the already infected (eps_post), however long ago they were infected.
+##   - [simplification] Kaplan et al. (2002) is a much richer queueing model with tracing
+##     queues, staffing and separate disease stages; this keeps only the capacity limit and
+##     the ring-versus-mass contrast.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - No births or immigration into N_total (S, E, Ii, Q, V, R): it can only fall, and no
+##     new susceptibles are added.
+##   - Rates change over time only where written as functions of t (active); everything else
+##     is constant during the run.
+##   - Frequency-dependent: the rate of S → E (driven by Ii) is divided by a population
+##     total, so the number of contacts per person does not grow with population size.
+##   - Not divided by a population total: the rate of S → V (driven by E, Ii); E → V (driven
+##     by S, Ii) grows with the absolute numbers in the driving compartments
+##     (density-dependent mass action, or another form such as a saturating dose-response).
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##

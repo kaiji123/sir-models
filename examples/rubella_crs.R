@@ -4,6 +4,32 @@
 ## Reference: Anderson RM, May RM. "Vaccination against rubella and measles: quantitative investigations of different policies." J Hyg (Lond) 1983;90:259–325
 ## Source: https://doi.org/10.1017/S002217240002893X
 ##
+## Assumptions:
+##   - Children and adults mix at random; a constant share of adult susceptibles is pregnant
+##     at any time.
+##   - A fixed share q_crs of infections in pregnant women leads to a baby with congenital
+##     rubella syndrome.
+##   - Vaccination is given only at birth, is perfect and lifelong; vaccinated people do not
+##     age between groups.
+##   - Ageing out of childhood is exponential (mean 15 years) rather than at a fixed age.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Frequency-dependent: the rate of Sch → Ich (driven by Ich, Iad); Sad → Iad (driven by
+##     Ich, Iad) is divided by a population total, so the number of contacts per person does
+##     not grow with population size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##
@@ -19,6 +45,8 @@
 ##   Ich -> Iad        : age_out * Ich
 ##   Rch -> Rad        : age_out * Rch
 ##   Sad -> (outside)  : mu_ad * Sad
+##   Iad -> (outside)  : mu_ad * Iad
+##   Rad -> (outside)  : mu_ad * Rad
 ##   V -> (outside)    : 1 / 70 * V
 ##   (outside) -> CRS  : crs_rate
 
@@ -68,8 +96,8 @@ rubella_crs_model <- function(t, state, parameters) {
     dIch <- foi * Sch - g_rec * Ich - age_out * Ich
     dRch <- g_rec * Ich - age_out * Rch
     dSad <- -foi * Sad + age_out * Sch - mu_ad * Sad
-    dIad <- foi * Sad - g_rec * Iad + age_out * Ich
-    dRad <- g_rec * Iad + age_out * Rch
+    dIad <- foi * Sad - g_rec * Iad + age_out * Ich - mu_ad * Iad
+    dRad <- g_rec * Iad + age_out * Rch - mu_ad * Rad
     dV <- p_vac * births - 1 / 70 * V
     dCRS <- crs_rate
 

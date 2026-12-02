@@ -5,6 +5,31 @@
 ## Reference: Wang W. & Ruan S. (2004) "Bifurcations in an epidemic model with constant removal rate of the infectives", J. Math. Anal. Appl. 291:775–793
 ## Source: https://doi.org/10.1016/j.jmaa.2003.11.043
 ##
+## Assumptions:
+##   - Treatment capacity is limited: the per-capita treatment rate falls as r_max / (1 +
+##     alpha_t * I) as cases rise.
+##   - Incidence is mass action (beta * I * S), as in the source papers.
+##   - Recruitment into S is constant (Lambda), not proportional to population size.
+##   - [simplification] Uses the saturated treatment form of Zhonghua & Yaohong (2009)
+##     rather than the constant, piecewise treatment rate of Wang & Ruan (2004).
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Not divided by a population total: the rate of S → I (driven by I) grows with the
+##     absolute numbers in the driving compartments (density-dependent mass action, or
+##     another form such as a saturating dose-response).
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##

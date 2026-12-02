@@ -5,6 +5,35 @@
 ## Reference: Chowell G, Blumberg S, Simonsen L, Miller MA, Viboud C (2014). Synthesizing data and models for the spread of MERS-CoV, 2013: key role of index cases and hospital transmission. Epidemics 9:40–51
 ## Source: https://doi.org/10.1016/j.epidem.2014.09.011
 ##
+## Assumptions:
+##   - Humans are infected by camels (density-dependent spillover) and by other humans,
+##     mostly in hospital.
+##   - Human-to-human transmission alone is below the epidemic threshold; outbreaks need
+##     repeated index cases from camels.
+##   - Deaths happen only in hospital; camel immunity wanes.
+##   - Camel births balance camel deaths.
+##   - [simplification] Chowell et al. (2014) modelled the camel reservoir as an outside
+##     source of index cases; the camel SIRS here is an addition.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - No births or immigration into N_total (S, E, Ii, Hh, R): it can only fall, and no new
+##     susceptibles are added.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Frequency-dependent: the rate of Sc → Ic (driven by Ic); S → E (driven by Ic, Ii, Hh)
+##     is divided by a population total, so the number of contacts per person does not grow
+##     with population size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##
@@ -12,7 +41,11 @@
 ## Flows (time unit: days):
 ##   (outside) -> Sc  : mu_c * Nc
 ##   Sc -> Ic         : lambda_c * Sc
+##   Ic -> Rc         : gamma_c * Ic
+##   Rc -> Sc         : wane_c * Rc
 ##   Sc -> (outside)  : mu_c * Sc
+##   Ic -> (outside)  : mu_c * Ic
+##   Rc -> (outside)  : mu_c * Rc
 ##   S -> E           : (lambda_z + lambda_s) * S
 ##   E -> Ii          : sigma * E
 ##   Ii -> Hh         : eta * Ii
@@ -71,9 +104,9 @@ mers_camel_human_hospital_model <- function(t, state, parameters) {
     CS_rate <- (lambda_s) * S                                                             # rate of new cumulative secondary (human-acquired) cases (integrate with cumsum for the cumulative count)
 
     # Rates of change
-    dSc <- mu_c * Nc - lambda_c * Sc - mu_c * Sc
-    dIc <- lambda_c * Sc
-    dRc <- 0
+    dSc <- mu_c * Nc - lambda_c * Sc + wane_c * Rc - mu_c * Sc
+    dIc <- lambda_c * Sc - gamma_c * Ic - mu_c * Ic
+    dRc <- gamma_c * Ic - wane_c * Rc - mu_c * Rc
     dS <- -(lambda_z + lambda_s) * S
     dE <- (lambda_z + lambda_s) * S - sigma * E
     dIi <- sigma * E - eta * Ii - gamma_i * Ii

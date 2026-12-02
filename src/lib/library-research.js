@@ -1605,7 +1605,7 @@ export default [
   "id": "two_strain_cross_immunity",
   "category": "Classic extensions",
   "name": "two-strain SIR with partial cross-immunity (reduced susceptibility)",
-  "description": "influenza strains, dengue serotypes (without ADE), RSV.\nThere are 8 compartments and no simultaneous coinfection.\nParameter values: 0 of 8 checked against the source; the rest are recalled or illustrative.",
+  "description": "influenza strains, dengue serotypes (without ADE), RSV.\nThere are 8 compartments and no simultaneous coinfection.\nParameter values: 0 of 9 checked against the source; the rest are recalled or illustrative.",
   "reference": "Keeling M.J. & Rohani P. (2008), Chapter 4 (\"Multi-pathogen / multi-host\"), Section 4.1 and companion Program 4.1 (from memory; the companion site was unreachable). Original framework: Castillo-Chavez C., Hethcote H.W., Andreasen V., Levin S.A., Liu W.M.…",
   "url": "https://doi.org/10.1007/BF00275810",
   "keywords": [
@@ -1616,8 +1616,8 @@ export default [
   ],
   "time": [
    0,
-   50,
-   "0.05",
+   18250,
+   "20",
    "days"
   ],
   "comps": [
@@ -1723,6 +1723,11 @@ export default [
     "description": "susceptibility to strain 1 after strain 2 [illustrative]"
    },
    {
+    "name": "imp",
+    "value": "1/365",
+    "description": "imported infections of each strain (about 1 a year); keeps the troughs between epidemics above zero so the 50-year run stays solvable (1/day) [illustrative]"
+   },
+   {
     "name": "N0",
     "value": "100000",
     "description": "value taken from the notes text [recalled]"
@@ -1731,12 +1736,12 @@ export default [
   "vars": [
    {
     "name": "lambda1",
-    "expr": "beta1*(I1 + J1)/N",
+    "expr": "(beta1*(I1 + J1) + imp)/N",
     "description": ""
    },
    {
     "name": "lambda2",
-    "expr": "beta2*(I2 + J2)/N",
+    "expr": "(beta2*(I2 + J2) + imp)/N",
     "description": ""
    }
   ],
@@ -2751,8 +2756,8 @@ export default [
   ],
   "time": [
    0,
-   50,
-   "0.05",
+   2600,
+   "5",
    "weeks"
   ],
   "comps": [
@@ -3006,8 +3011,8 @@ export default [
   ],
   "time": [
    0,
-   20,
-   "0.02",
+   7300,
+   "10",
    "days"
   ],
   "comps": [
@@ -3192,6 +3197,30 @@ export default [
     "to": null,
     "rate": "mu_h",
     "absolute": false
+   },
+   {
+    "from": "IW",
+    "to": null,
+    "rate": "mu_h",
+    "absolute": false
+   },
+   {
+    "from": "IV",
+    "to": null,
+    "rate": "mu_h",
+    "absolute": false
+   },
+   {
+    "from": "IVD",
+    "to": null,
+    "rate": "mu_h",
+    "absolute": false
+   },
+   {
+    "from": "R",
+    "to": null,
+    "rate": "mu_h",
+    "absolute": false
    }
   ]
  },
@@ -3207,8 +3236,8 @@ export default [
   ],
   "time": [
    0,
-   30,
-   "0.05",
+   1560,
+   "2",
    "weeks"
   ],
   "comps": [
@@ -3479,6 +3508,66 @@ export default [
     "to": null,
     "rate": "mu_h",
     "absolute": false
+   },
+   {
+    "from": "S0",
+    "to": null,
+    "rate": "mu_h",
+    "absolute": false
+   },
+   {
+    "from": "I1",
+    "to": null,
+    "rate": "mu_h",
+    "absolute": false
+   },
+   {
+    "from": "R1",
+    "to": null,
+    "rate": "mu_h",
+    "absolute": false
+   },
+   {
+    "from": "S1",
+    "to": null,
+    "rate": "mu_h",
+    "absolute": false
+   },
+   {
+    "from": "I2",
+    "to": null,
+    "rate": "mu_h",
+    "absolute": false
+   },
+   {
+    "from": "R2",
+    "to": null,
+    "rate": "mu_h",
+    "absolute": false
+   },
+   {
+    "from": "S2",
+    "to": null,
+    "rate": "mu_h",
+    "absolute": false
+   },
+   {
+    "from": "I3",
+    "to": null,
+    "rate": "mu_h",
+    "absolute": false
+   },
+   {
+    "from": "R3",
+    "to": null,
+    "rate": "mu_h",
+    "absolute": false
+   },
+   {
+    "from": "S3",
+    "to": null,
+    "rate": "mu_h",
+    "absolute": false
    }
   ]
  },
@@ -3494,8 +3583,8 @@ export default [
   ],
   "time": [
    0,
-   30,
-   "0.05",
+   10950,
+   "20",
    "days"
   ],
   "comps": [
@@ -3643,6 +3732,36 @@ export default [
     "rate": "1/theta_d",
     "absolute": false,
     "curve": 60
+   },
+   {
+    "from": "S",
+    "to": null,
+    "rate": "mu_h",
+    "absolute": false
+   },
+   {
+    "from": "E",
+    "to": null,
+    "rate": "mu_h",
+    "absolute": false
+   },
+   {
+    "from": "I",
+    "to": null,
+    "rate": "mu_h",
+    "absolute": false
+   },
+   {
+    "from": "A",
+    "to": null,
+    "rate": "mu_h",
+    "absolute": false
+   },
+   {
+    "from": "R",
+    "to": null,
+    "rate": "mu_h",
+    "absolute": false
    }
   ]
  },
@@ -3660,8 +3779,8 @@ export default [
   ],
   "time": [
    0,
-   30,
-   "0.05",
+   10950,
+   "20",
    "days"
   ],
   "comps": [
@@ -3962,8 +4081,8 @@ export default [
   ],
   "time": [
    0,
-   10,
-   "0.01",
+   520,
+   "1",
    "weeks"
   ],
   "comps": [
@@ -4053,7 +4172,7 @@ export default [
     "curve": 60
    }
   ],
-  "hmax": "0.01"
+  "hmax": "1"
  },
  {
   "id": "crypto_oocyst",
@@ -4068,8 +4187,8 @@ export default [
   ],
   "time": [
    0,
-   3,
-   "0.005",
+   1095,
+   "2",
    "days"
   ],
   "comps": [
@@ -4207,6 +4326,24 @@ export default [
     "to": null,
     "rate": "mu_o",
     "absolute": false
+   },
+   {
+    "from": "S",
+    "to": null,
+    "rate": "mu_h",
+    "absolute": false
+   },
+   {
+    "from": "I",
+    "to": null,
+    "rate": "mu_h",
+    "absolute": false
+   },
+   {
+    "from": "R",
+    "to": null,
+    "rate": "mu_h",
+    "absolute": false
    }
   ]
  },
@@ -4222,8 +4359,8 @@ export default [
   ],
   "time": [
    0,
-   5,
-   "0.005",
+   1825,
+   "2",
    "days"
   ],
   "comps": [
@@ -4422,6 +4559,24 @@ export default [
     "rate": "omega_h",
     "absolute": false,
     "curve": 60
+   },
+   {
+    "from": "Sh",
+    "to": null,
+    "rate": "mu_h",
+    "absolute": false
+   },
+   {
+    "from": "Ih",
+    "to": null,
+    "rate": "mu_h",
+    "absolute": false
+   },
+   {
+    "from": "Rh",
+    "to": null,
+    "rate": "mu_h",
+    "absolute": false
    }
   ]
  },
@@ -4438,8 +4593,8 @@ export default [
   ],
   "time": [
    0,
-   3,
-   "0.005",
+   1095,
+   "1",
    "days"
   ],
   "comps": [
@@ -4567,7 +4722,7 @@ export default [
     "curve": 60
    }
   ],
-  "hmax": "0.005"
+  "hmax": "1"
  },
  {
   "id": "flu_arino2008_antiviral",
@@ -4938,7 +5093,7 @@ export default [
   "time": [
    0,
    3650,
-   "5",
+   "1",
    "days"
   ],
   "comps": [
@@ -5108,9 +5263,27 @@ export default [
     "to": null,
     "rate": "mu",
     "absolute": false
+   },
+   {
+    "from": "Ip",
+    "to": null,
+    "rate": "mu",
+    "absolute": false
+   },
+   {
+    "from": "R",
+    "to": null,
+    "rate": "mu",
+    "absolute": false
+   },
+   {
+    "from": "V",
+    "to": null,
+    "rate": "mu",
+    "absolute": false
    }
   ],
-  "hmax": "5"
+  "hmax": "1"
  },
  {
   "id": "covid_sidarthe",
@@ -6004,6 +6177,54 @@ export default [
     "to": null,
     "rate": "mu",
     "absolute": false
+   },
+   {
+    "from": "S1",
+    "to": null,
+    "rate": "mu",
+    "absolute": false
+   },
+   {
+    "from": "E1",
+    "to": null,
+    "rate": "mu",
+    "absolute": false
+   },
+   {
+    "from": "I1",
+    "to": null,
+    "rate": "mu",
+    "absolute": false
+   },
+   {
+    "from": "R1",
+    "to": null,
+    "rate": "mu",
+    "absolute": false
+   },
+   {
+    "from": "S2",
+    "to": null,
+    "rate": "mu",
+    "absolute": false
+   },
+   {
+    "from": "E2",
+    "to": null,
+    "rate": "mu",
+    "absolute": false
+   },
+   {
+    "from": "I2",
+    "to": null,
+    "rate": "mu",
+    "absolute": false
+   },
+   {
+    "from": "R2",
+    "to": null,
+    "rate": "mu",
+    "absolute": false
    }
   ]
  },
@@ -6174,6 +6395,36 @@ export default [
    },
    {
     "from": "S",
+    "to": null,
+    "rate": "mu",
+    "absolute": false
+   },
+   {
+    "from": "Ip",
+    "to": null,
+    "rate": "mu",
+    "absolute": false
+   },
+   {
+    "from": "R",
+    "to": null,
+    "rate": "mu",
+    "absolute": false
+   },
+   {
+    "from": "V",
+    "to": null,
+    "rate": "mu",
+    "absolute": false
+   },
+   {
+    "from": "W",
+    "to": null,
+    "rate": "mu",
+    "absolute": false
+   },
+   {
+    "from": "Im",
     "to": null,
     "rate": "mu",
     "absolute": false
@@ -6370,6 +6621,42 @@ export default [
    },
    {
     "from": "M",
+    "to": null,
+    "rate": "mu",
+    "absolute": false
+   },
+   {
+    "from": "S0",
+    "to": null,
+    "rate": "mu",
+    "absolute": false
+   },
+   {
+    "from": "Sf",
+    "to": null,
+    "rate": "mu",
+    "absolute": false
+   },
+   {
+    "from": "V",
+    "to": null,
+    "rate": "mu",
+    "absolute": false
+   },
+   {
+    "from": "E",
+    "to": null,
+    "rate": "mu",
+    "absolute": false
+   },
+   {
+    "from": "Ip",
+    "to": null,
+    "rate": "mu",
+    "absolute": false
+   },
+   {
+    "from": "R",
     "to": null,
     "rate": "mu",
     "absolute": false
@@ -6620,6 +6907,36 @@ export default [
     "from": "Is",
     "to": null,
     "rate": "mu + mu_tb",
+    "absolute": false
+   },
+   {
+    "from": "Ir",
+    "to": null,
+    "rate": "mu + mu_tb",
+    "absolute": false
+   },
+   {
+    "from": "S",
+    "to": null,
+    "rate": "mu",
+    "absolute": false
+   },
+   {
+    "from": "Ls",
+    "to": null,
+    "rate": "mu",
+    "absolute": false
+   },
+   {
+    "from": "Lr",
+    "to": null,
+    "rate": "mu",
+    "absolute": false
+   },
+   {
+    "from": "Rt",
+    "to": null,
+    "rate": "mu",
     "absolute": false
    }
   ]
@@ -6884,6 +7201,48 @@ export default [
     "to": null,
     "rate": "mu",
     "absolute": false
+   },
+   {
+    "from": "Y1",
+    "to": null,
+    "rate": "mu",
+    "absolute": false
+   },
+   {
+    "from": "Y2",
+    "to": null,
+    "rate": "mu",
+    "absolute": false
+   },
+   {
+    "from": "Y12",
+    "to": null,
+    "rate": "mu",
+    "absolute": false
+   },
+   {
+    "from": "Xv",
+    "to": null,
+    "rate": "mu",
+    "absolute": false
+   },
+   {
+    "from": "Y1v",
+    "to": null,
+    "rate": "mu",
+    "absolute": false
+   },
+   {
+    "from": "Y2v",
+    "to": null,
+    "rate": "mu",
+    "absolute": false
+   },
+   {
+    "from": "Y12v",
+    "to": null,
+    "rate": "mu",
+    "absolute": false
    }
   ]
  },
@@ -7114,6 +7473,54 @@ export default [
     "to": null,
     "rate": "mu",
     "absolute": false
+   },
+   {
+    "from": "S",
+    "to": null,
+    "rate": "mu",
+    "absolute": false
+   },
+   {
+    "from": "E",
+    "to": null,
+    "rate": "mu",
+    "absolute": false
+   },
+   {
+    "from": "Ip",
+    "to": null,
+    "rate": "mu",
+    "absolute": false
+   },
+   {
+    "from": "Lb",
+    "to": null,
+    "rate": "mu",
+    "absolute": false
+   },
+   {
+    "from": "Zs",
+    "to": null,
+    "rate": "mu",
+    "absolute": false
+   },
+   {
+    "from": "Zo",
+    "to": null,
+    "rate": "mu",
+    "absolute": false
+   },
+   {
+    "from": "Rz",
+    "to": null,
+    "rate": "mu",
+    "absolute": false
+   },
+   {
+    "from": "V",
+    "to": null,
+    "rate": "mu",
+    "absolute": false
    }
   ]
  },
@@ -7321,6 +7728,18 @@ export default [
     "absolute": false
    },
    {
+    "from": "Iad",
+    "to": null,
+    "rate": "mu_ad",
+    "absolute": false
+   },
+   {
+    "from": "Rad",
+    "to": null,
+    "rate": "mu_ad",
+    "absolute": false
+   },
+   {
     "from": "V",
     "to": null,
     "rate": "1/70",
@@ -7487,6 +7906,30 @@ export default [
    },
    {
     "from": "S",
+    "to": null,
+    "rate": "mu",
+    "absolute": false
+   },
+   {
+    "from": "E",
+    "to": null,
+    "rate": "mu",
+    "absolute": false
+   },
+   {
+    "from": "Ip",
+    "to": null,
+    "rate": "mu",
+    "absolute": false
+   },
+   {
+    "from": "R",
+    "to": null,
+    "rate": "mu",
+    "absolute": false
+   },
+   {
+    "from": "V",
     "to": null,
     "rate": "mu",
     "absolute": false
@@ -7683,6 +8126,24 @@ export default [
    },
    {
     "from": "S",
+    "to": null,
+    "rate": "mu",
+    "absolute": false
+   },
+   {
+    "from": "Ca",
+    "to": null,
+    "rate": "mu",
+    "absolute": false
+   },
+   {
+    "from": "Rim",
+    "to": null,
+    "rate": "mu",
+    "absolute": false
+   },
+   {
+    "from": "V",
     "to": null,
     "rate": "mu",
     "absolute": false
@@ -16035,6 +16496,18 @@ export default [
     "absolute": false
    },
    {
+    "from": "Ib",
+    "to": null,
+    "rate": "mu_b",
+    "absolute": false
+   },
+   {
+    "from": "Rb",
+    "to": null,
+    "rate": "mu_b",
+    "absolute": false
+   },
+   {
     "from": null,
     "to": "Sp",
     "rate": "mu_p * Np",
@@ -16060,6 +16533,24 @@ export default [
    },
    {
     "from": "Sp",
+    "to": null,
+    "rate": "mu_p",
+    "absolute": false
+   },
+   {
+    "from": "Ep",
+    "to": null,
+    "rate": "mu_p",
+    "absolute": false
+   },
+   {
+    "from": "Ip",
+    "to": null,
+    "rate": "mu_p",
+    "absolute": false
+   },
+   {
+    "from": "Rp",
     "to": null,
     "rate": "mu_p",
     "absolute": false
@@ -16141,8 +16632,8 @@ export default [
     "description": "immune camels",
     "init": "0",
     "inN": false,
-    "col": 0,
-    "row": 1.35
+    "col": 2,
+    "row": 0
    },
    {
     "name": "S",
@@ -16150,7 +16641,7 @@ export default [
     "init": "1e6",
     "inN": true,
     "col": 0,
-    "row": 3.2
+    "row": 1.85
    },
    {
     "name": "E",
@@ -16158,7 +16649,7 @@ export default [
     "init": "0",
     "inN": true,
     "col": 1,
-    "row": 3.2
+    "row": 1.85
    },
    {
     "name": "Ii",
@@ -16166,7 +16657,7 @@ export default [
     "init": "0",
     "inN": true,
     "col": 2,
-    "row": 3.2
+    "row": 1.85
    },
    {
     "name": "Hh",
@@ -16174,7 +16665,7 @@ export default [
     "init": "0",
     "inN": true,
     "col": 3,
-    "row": 3.2
+    "row": 1.85
    },
    {
     "name": "R",
@@ -16182,7 +16673,7 @@ export default [
     "init": "0",
     "inN": true,
     "col": 4,
-    "row": 2.7
+    "row": 1.35
    },
    {
     "name": "D",
@@ -16190,7 +16681,7 @@ export default [
     "init": "0",
     "inN": false,
     "col": 4,
-    "row": 3.7
+    "row": 2.35
    }
   ],
   "params": [
@@ -16313,7 +16804,32 @@ export default [
     "absolute": false
    },
    {
+    "from": "Ic",
+    "to": "Rc",
+    "rate": "gamma_c",
+    "absolute": false
+   },
+   {
+    "from": "Rc",
+    "to": "Sc",
+    "rate": "wane_c",
+    "absolute": false,
+    "curve": 60
+   },
+   {
     "from": "Sc",
+    "to": null,
+    "rate": "mu_c",
+    "absolute": false
+   },
+   {
+    "from": "Ic",
+    "to": null,
+    "rate": "mu_c",
+    "absolute": false
+   },
+   {
+    "from": "Rc",
     "to": null,
     "rate": "mu_c",
     "absolute": false
@@ -16615,6 +17131,12 @@ export default [
     "to": null,
     "rate": "mu_h",
     "absolute": false
+   },
+   {
+    "from": "R",
+    "to": null,
+    "rate": "mu_h",
+    "absolute": false
    }
   ]
  },
@@ -16659,8 +17181,8 @@ export default [
     "description": "infectious rodents",
     "init": "100",
     "inN": false,
-    "col": 0,
-    "row": 1.35
+    "col": 2,
+    "row": 0
    },
    {
     "name": "S",
@@ -16668,7 +17190,7 @@ export default [
     "init": "1e5",
     "inN": true,
     "col": 0,
-    "row": 3.2
+    "row": 1.85
    },
    {
     "name": "V",
@@ -16676,7 +17198,7 @@ export default [
     "init": "2e4",
     "inN": true,
     "col": 1,
-    "row": 3.2
+    "row": 1.85
    },
    {
     "name": "E",
@@ -16684,7 +17206,7 @@ export default [
     "init": "0",
     "inN": true,
     "col": 2,
-    "row": 3.2
+    "row": 1.85
    },
    {
     "name": "Ii",
@@ -16692,7 +17214,7 @@ export default [
     "init": "0",
     "inN": true,
     "col": 3,
-    "row": 3.2
+    "row": 1.85
    },
    {
     "name": "R",
@@ -16700,7 +17222,7 @@ export default [
     "init": "0",
     "inN": true,
     "col": 4,
-    "row": 2.7
+    "row": 1.35
    },
    {
     "name": "D",
@@ -16708,7 +17230,7 @@ export default [
     "init": "0",
     "inN": false,
     "col": 4,
-    "row": 3.7
+    "row": 2.35
    }
   ],
   "params": [
@@ -16829,7 +17351,31 @@ export default [
     "absolute": false
    },
    {
+    "from": "Er",
+    "to": "Ir",
+    "rate": "sigma_r",
+    "absolute": false
+   },
+   {
+    "from": "Ir",
+    "to": null,
+    "rate": "gamma_r",
+    "absolute": false
+   },
+   {
     "from": "Sr",
+    "to": null,
+    "rate": "mu_r",
+    "absolute": false
+   },
+   {
+    "from": "Er",
+    "to": null,
+    "rate": "mu_r",
+    "absolute": false
+   },
+   {
+    "from": "Ir",
     "to": null,
     "rate": "mu_r",
     "absolute": false
@@ -16886,6 +17432,30 @@ export default [
    },
    {
     "from": "S",
+    "to": null,
+    "rate": "mu_h",
+    "absolute": false
+   },
+   {
+    "from": "V",
+    "to": null,
+    "rate": "mu_h",
+    "absolute": false
+   },
+   {
+    "from": "E",
+    "to": null,
+    "rate": "mu_h",
+    "absolute": false
+   },
+   {
+    "from": "Ii",
+    "to": null,
+    "rate": "mu_h",
+    "absolute": false
+   },
+   {
+    "from": "R",
     "to": null,
     "rate": "mu_h",
     "absolute": false
@@ -17365,6 +17935,24 @@ export default [
     "absolute": false
    },
    {
+    "from": "Es",
+    "to": null,
+    "rate": "mu_s",
+    "absolute": false
+   },
+   {
+    "from": "Is",
+    "to": null,
+    "rate": "mu_s",
+    "absolute": false
+   },
+   {
+    "from": "Vs",
+    "to": null,
+    "rate": "mu_s",
+    "absolute": false
+   },
+   {
     "from": null,
     "to": "W",
     "rate": "shed * Is",
@@ -17410,6 +17998,24 @@ export default [
    },
    {
     "from": "Sh",
+    "to": null,
+    "rate": "mu_h",
+    "absolute": false
+   },
+   {
+    "from": "Eh",
+    "to": null,
+    "rate": "mu_h",
+    "absolute": false
+   },
+   {
+    "from": "Iah",
+    "to": null,
+    "rate": "mu_h",
+    "absolute": false
+   },
+   {
+    "from": "Ich",
     "to": null,
     "rate": "mu_h",
     "absolute": false
@@ -17672,6 +18278,18 @@ export default [
     "absolute": false
    },
    {
+    "from": "Ed",
+    "to": null,
+    "rate": "md + cull_d",
+    "absolute": false
+   },
+   {
+    "from": "Vd",
+    "to": null,
+    "rate": "md + cull_d",
+    "absolute": false
+   },
+   {
     "from": "Sh",
     "to": "Eh",
     "rate": "lambda_h",
@@ -17891,6 +18509,18 @@ export default [
     "absolute": false
    },
    {
+    "from": "Ec",
+    "to": null,
+    "rate": "mu_c",
+    "absolute": false
+   },
+   {
+    "from": "Ic",
+    "to": null,
+    "rate": "mu_c",
+    "absolute": false
+   },
+   {
     "from": null,
     "to": "Sb",
     "rate": "(mu_b * Nb + alpha_b * Ib + cull_b * Nb)",
@@ -17912,6 +18542,18 @@ export default [
     "from": "Sb",
     "to": null,
     "rate": "mu_b + cull_b",
+    "absolute": false
+   },
+   {
+    "from": "Eb",
+    "to": null,
+    "rate": "mu_b + cull_b",
+    "absolute": false
+   },
+   {
+    "from": "Ib",
+    "to": null,
+    "rate": "mu_b + alpha_b + cull_b",
     "absolute": false
    }
   ]
@@ -18084,6 +18726,18 @@ export default [
    },
    {
     "from": "S",
+    "to": null,
+    "rate": "mub + hunt",
+    "absolute": false
+   },
+   {
+    "from": "E",
+    "to": null,
+    "rate": "mub + hunt",
+    "absolute": false
+   },
+   {
+    "from": "R",
     "to": null,
     "rate": "mub + hunt",
     "absolute": false

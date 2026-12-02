@@ -4,6 +4,33 @@
 ## Reference: I found no canonical population-level deterministic HTLV-1 transmission ODE paper in this session; published HTLV ODE models are mostly within-host. This is a composite model with illustrative values. The epidemiological facts behind it (about 2–5%…
 ## Source: https://doi.org/10.3389/fmicb.2012.00388
 ##
+## Assumptions:
+##   - Infection is lifelong; a small fixed share of carriers develops disease (ATL/HAM)
+##     each year.
+##   - Transmission from men to women is more efficient than from women to men.
+##   - A fixed share of babies born to carrier mothers is infected, and newborns enter the
+##     sexually active population straight away.
+##   - People with disease are counted as half women, half men, and disease deaths are
+##     replaced by births.
+##   - A composite teaching model, not a reproduction of a published one.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Not divided by a population total: the rate of Sf → Hf (driven by Hm, Sm, Dz); Sm →
+##     Hm (driven by Hf, Sf, Dz) grows with the absolute numbers in the driving compartments
+##     (density-dependent mass action, or another form such as a saturating dose-response).
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##

@@ -6,6 +6,28 @@
   "description": "Zika virus, Latin America 2015–16 (fitted to Brazil, Colombia, El Salvador).\nParameter values: 0 of 15 checked against the source; the rest are recalled or illustrative.",
   "reference": "Gao D, Lou Y, He D, Porco TC, Kuang Y, Chowell G, Ruan S (2016). Prevention and control of Zika as a mosquito-borne and sexually transmitted disease: a mathematical modeling analysis. Sci Rep 6:28070. https://doi.org/10.1038/srep28070 ; PMC:…",
   "referenceUrl": "https://doi.org/10.1038/srep28070",
+  "assumptions": [
+    {
+      "text": "Zika spreads both through mosquito bites and sexually.",
+      "type": "model"
+    },
+    {
+      "text": "Asymptomatic people infect neither mosquitoes nor sexual partners; convalescents transmit only sexually.",
+      "type": "model"
+    },
+    {
+      "text": "Exposed people are mildly infectious to mosquitoes (eta) and sexually (kappa).",
+      "type": "model"
+    },
+    {
+      "text": "No human births or deaths over the outbreak; mosquito births balance deaths.",
+      "type": "model"
+    },
+    {
+      "text": "The equations appear only as an image in the paper, so they were rebuilt from its text description of the transmission terms.",
+      "type": "simplification"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "365",

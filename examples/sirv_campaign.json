@@ -6,6 +6,20 @@
   "description": "Mass vaccination of susceptibles at rate v starting on day t_vac (assumes a perfect vaccine).",
   "reference": "Keeling & Rohani (2008), Modeling Infectious Diseases in Humans and Animals, §8.1",
   "referenceUrl": "",
+  "assumptions": [
+    {
+      "text": "The vaccine is perfect and lifelong: vaccinated people (V) can never be infected.",
+      "type": "model"
+    },
+    {
+      "text": "Only susceptibles are vaccinated; no doses go to infected or recovered people.",
+      "type": "model"
+    },
+    {
+      "text": "Vaccination starts abruptly on day t_vac and continues at a constant per-capita rate, with no limit on doses.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "200",

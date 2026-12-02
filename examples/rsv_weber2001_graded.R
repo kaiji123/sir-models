@@ -4,22 +4,58 @@
 ## Reference: Weber A, Weber M, Milligan P. "Modeling epidemics caused by respiratory syncytial virus (RSV)." Math Biosci 2001;172(2):95–113. https://doi.org/10.1016/S0025-5564(01)00066-9
 ## Source: https://doi.org/10.1016/S0025-5564(01)00066-9
 ##
+## Assumptions:
+##   - Maternal antibodies fully protect newborns until they wane.
+##   - Reinfections are less likely (f2) than first infections, but just as infectious and
+##     just as long.
+##   - Immunity after each infection is temporary; transmission varies with a sine wave over
+##     the year.
+##   - Births balance background deaths in every compartment, so the population size is
+##     constant.
+##   - [simplification] Two infection stages instead of the four in Weber et al. (2001); the
+##     paper's fitted b0, b1 and phase were not available.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - Rates change over time only where written as functions of t (beta1); everything else
+##     is constant during the run.
+##   - Frequency-dependent: the rate of S1 → E1 (driven by I1, I2); S2 → E2 (driven by I1,
+##     I2) is divided by a population total, so the number of contacts per person does not
+##     grow with population size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##
 ## Compartments: M, S1, E1, I1, R1, S2, E2, I2, R2
 ## Flows (time unit: years):
-##   (outside) -> M  : mu * N
-##   M -> S1         : xi_m * M
-##   S1 -> E1        : foi1 * S1
-##   E1 -> I1        : sig_lat * E1
-##   I1 -> R1        : nu * I1
-##   R1 -> S2        : gam_w * R1
-##   S2 -> E2        : f2 * foi1 * S2
-##   E2 -> I2        : sig_lat * E2
-##   I2 -> R2        : nu * I2
-##   R2 -> S2        : gam_w * R2
-##   M -> (outside)  : mu * M
+##   (outside) -> M   : mu * N
+##   M -> S1          : xi_m * M
+##   S1 -> E1         : foi1 * S1
+##   E1 -> I1         : sig_lat * E1
+##   I1 -> R1         : nu * I1
+##   R1 -> S2         : gam_w * R1
+##   S2 -> E2         : f2 * foi1 * S2
+##   E2 -> I2         : sig_lat * E2
+##   I2 -> R2         : nu * I2
+##   R2 -> S2         : gam_w * R2
+##   M -> (outside)   : mu * M
+##   S1 -> (outside)  : mu * S1
+##   E1 -> (outside)  : mu * E1
+##   I1 -> (outside)  : mu * I1
+##   R1 -> (outside)  : mu * R1
+##   S2 -> (outside)  : mu * S2
+##   E2 -> (outside)  : mu * E2
+##   I2 -> (outside)  : mu * I2
+##   R2 -> (outside)  : mu * R2
 
 library(deSolve)
 
@@ -67,14 +103,14 @@ rsv_weber2001_graded_model <- function(t, state, parameters) {
 
     # Rates of change
     dM <- mu * N - xi_m * M - mu * M
-    dS1 <- xi_m * M - foi1 * S1
-    dE1 <- foi1 * S1 - sig_lat * E1
-    dI1 <- sig_lat * E1 - nu * I1
-    dR1 <- nu * I1 - gam_w * R1
-    dS2 <- gam_w * R1 - f2 * foi1 * S2 + gam_w * R2
-    dE2 <- f2 * foi1 * S2 - sig_lat * E2
-    dI2 <- sig_lat * E2 - nu * I2
-    dR2 <- nu * I2 - gam_w * R2
+    dS1 <- xi_m * M - foi1 * S1 - mu * S1
+    dE1 <- foi1 * S1 - sig_lat * E1 - mu * E1
+    dI1 <- sig_lat * E1 - nu * I1 - mu * I1
+    dR1 <- nu * I1 - gam_w * R1 - mu * R1
+    dS2 <- gam_w * R1 - f2 * foi1 * S2 + gam_w * R2 - mu * S2
+    dE2 <- f2 * foi1 * S2 - sig_lat * E2 - mu * E2
+    dI2 <- sig_lat * E2 - nu * I2 - mu * I2
+    dR2 <- nu * I2 - gam_w * R2 - mu * R2
 
     list(c(dM, dS1, dE1, dI1, dR1, dS2, dE2, dI2, dR2))
   })

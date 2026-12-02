@@ -6,10 +6,32 @@
   "description": "Cryptosporidium (also adaptable to Giardia cysts).\nParameter values: 0 of 9 checked against the source; the rest are recalled or illustrative.",
   "reference": "Author-constructed SIRS + environment structure [I]. The dose–response is Haas CN et al., exponential model with r ≈ 0.004 per oocyst (IOWA strain): J Am Water Works Assoc 1996;88(9):131–136 [M]. Giardia exponential r ≈ 0.0199 (Rose, Haas & Regli 1991, Am…",
   "referenceUrl": "",
+  "assumptions": [
+    {
+      "text": "People are infected only through the water, with an exponential dose-response in the number of oocysts swallowed.",
+      "type": "model"
+    },
+    {
+      "text": "Every infected person sheds oocysts at the same rate; oocysts die at a constant rate, and water treatment removes a fixed fraction rem_t.",
+      "type": "model"
+    },
+    {
+      "text": "Immunity is complete while it lasts, then wanes back to full susceptibility.",
+      "type": "model"
+    },
+    {
+      "text": "Births balance background deaths in every compartment, so the population size is constant.",
+      "type": "model"
+    },
+    {
+      "text": "The SIRS-plus-environment structure and the transmission scaling are illustrative; only the dose-response comes from the literature.",
+      "type": "simplification"
+    }
+  ],
   "time": {
     "start": "0",
-    "stop": "3",
-    "step": "0.005",
+    "stop": "1095",
+    "step": "2",
     "unit": "days"
   },
   "population": {
@@ -196,6 +218,39 @@
       "curve": 0,
       "ox": 120,
       "oy": 486
+    },
+    {
+      "id": "f7",
+      "from": "c1",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu_h",
+      "output": "",
+      "curve": 0,
+      "ox": 120,
+      "oy": 270
+    },
+    {
+      "id": "f8",
+      "from": "c2",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu_h",
+      "output": "",
+      "curve": 0,
+      "ox": 320,
+      "oy": 270
+    },
+    {
+      "id": "f9",
+      "from": "c3",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu_h",
+      "output": "",
+      "curve": 0,
+      "ox": 520,
+      "oy": 270
     }
   ]
 }

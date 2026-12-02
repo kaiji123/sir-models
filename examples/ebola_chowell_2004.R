@@ -5,6 +5,32 @@
 ## Reference: Chowell G, Hengartner NW, Castillo-Chavez C, Fenimore PW, Hyman JM (2004). The basic reproductive number of Ebola and the effects of public health measures: the cases of Congo and Uganda. J Theor Biol 229(1):119–126
 ## Source: https://doi.org/10.1016/j.jtbi.2004.03.006
 ##
+## Assumptions:
+##   - Transmission is constant until interventions start on day tau, then falls
+##     exponentially at rate q.
+##   - Latently infected people (E) do not transmit, and the dead do not transmit: no
+##     funeral or hospital transmission.
+##   - A fixed proportion cfr of cases dies; fatal and non-fatal cases are infectious for
+##     the same average time.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - No births or immigration into N_total (S, E, I, R): it can only fall, and no new
+##     susceptibles are added.
+##   - Rates change over time only where written as functions of t (beta_t); everything else
+##     is constant during the run.
+##   - Frequency-dependent: the rate of S → E (driven by I) is divided by a population
+##     total, so the number of contacts per person does not grow with population size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##

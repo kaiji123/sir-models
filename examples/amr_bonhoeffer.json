@@ -6,6 +6,32 @@
   "description": "bacterial infection with antibiotic treatment.\nResistance takes over when f·h > Δr, as the ρ equation shows.\nParameter values: 0 of 9 checked against the source; the rest are recalled or illustrative.",
   "reference": "Bonhoeffer S., Lipsitch M., Levin B.R. (1997) \"Evaluating treatment protocols to prevent antibiotic resistance\", PNAS 94(22):12106–12111",
   "referenceUrl": "https://doi.org/10.1073/pnas.94.22.12106",
+  "assumptions": [
+    {
+      "text": "Each host carries one strain at a time: there is no coinfection with sensitive and resistant bacteria.",
+      "type": "model"
+    },
+    {
+      "text": "Both strains transmit equally well (b_tr); the cost of resistance appears only as a different clearance rate.",
+      "type": "model"
+    },
+    {
+      "text": "A fixed fraction f_tr of infected hosts is treated; treatment cures sensitive infections and has no effect on resistant ones.",
+      "type": "model"
+    },
+    {
+      "text": "Resistance emerges de novo in a fixed fraction s_res of treated sensitive infections.",
+      "type": "model"
+    },
+    {
+      "text": "Cured hosts are immediately susceptible again: infection gives no immunity.",
+      "type": "model"
+    },
+    {
+      "text": "The paper gives no value for the transmission rate b, so b_tr is illustrative.",
+      "type": "simplification"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "100",

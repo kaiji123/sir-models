@@ -6,6 +6,20 @@
   "description": "Hepatitis C virus within-host dynamics.\nStructurally identical to the HIV target-cell model — the scientific content is in how therapy enters.\nParameter values: 0 of 10 checked against the source; the rest are recalled or illustrative.",
   "reference": "Neumann AU, Lam NP, Dahari H, Gretch DR, Wiley TE, Layden TJ, Perelson AS (1998). Hepatitis C viral dynamics in vivo and the antiviral efficacy of interferon-α therapy. Science 282(5386):103–107",
   "referenceUrl": "https://doi.org/10.1126/science.282.5386.103",
+  "assumptions": [
+    {
+      "text": "Interferon can block virus production (eta) and new infections (eps); the paper found that it mainly blocks production.",
+      "type": "model"
+    },
+    {
+      "text": "Therapy takes effect after a short delay tau_lag and then has constant efficacy.",
+      "type": "model"
+    },
+    {
+      "text": "Target cells are produced at a constant rate; there is no immune response.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "28",

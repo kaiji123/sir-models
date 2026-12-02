@@ -6,6 +6,28 @@
   "description": "Bubonic plague (Yersinia pestis), Rattus rattus – Xenopsylla cheopis – humans; historical Europe.\nParameter values: 0 of 15 checked against the source; the rest are recalled or illustrative.",
   "reference": "Keeling MJ, Gilligan CA (2000). Metapopulation dynamics of bubonic plague. Nature 407:903–906. https://doi.org/10.1038/35038073 ; and Keeling MJ, Gilligan CA (2000) Bubonic plague: a metapopulation model of a zoonosis. Proc R Soc B 267:2219–2230,…",
   "referenceUrl": "https://doi.org/10.1038/35038073",
+  "assumptions": [
+    {
+      "text": "Rats are SIR; a fixed share p_inh of offspring of resistant rats inherit resistance, and infected rats do not breed.",
+      "type": "model"
+    },
+    {
+      "text": "Fleas leave rats that die of plague and search for a new host; when rats are scarce they bite humans instead.",
+      "type": "model"
+    },
+    {
+      "text": "Humans do not feed back into the rat-flea system.",
+      "type": "model"
+    },
+    {
+      "text": "Nf is the mean number of fleas per rat, not a head count.",
+      "type": "model"
+    },
+    {
+      "text": "The rat-flea equations and values were recalled, not read; the human SIR block is an illustrative add-on.",
+      "type": "simplification"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "50",

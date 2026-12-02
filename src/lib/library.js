@@ -79,6 +79,7 @@ function def(s) {
     description: s.description,
     reference: s.reference || '',
     referenceUrl: s.url || '',
+    ...assumptionsFor(s.id),
     keywords: s.keywords || [],
     time: { start: String(s.time[0]), stop: String(s.time[1]), step: String(s.time[2]), unit: s.time[3] },
     population: { name: s.pop || 'N' },
@@ -93,6 +94,16 @@ function def(s) {
 }
 
 import RESEARCH from './library-research.js';
+import ASSUMPTIONS from './library-assumptions.js';
+
+function assumptionsFor(id) {
+  const a = ASSUMPTIONS[id];
+  if (!a) return {};
+  return { assumptions: [
+    ...(a.model || []).map((text) => ({ text, type: 'model' })),
+    ...(a.simplified || []).map((text) => ({ text, type: 'simplification' })),
+  ] };
+}
 import { validate } from './generator.js';
 
 const KR = 'Keeling & Rohani (2008), Modeling Infectious Diseases in Humans and Animals';

@@ -6,6 +6,28 @@
   "description": "RSV.\nParameter values: 0 of 11 checked against the source; the rest are recalled or illustrative.",
   "reference": "Weber A, Weber M, Milligan P. \"Modeling epidemics caused by respiratory syncytial virus (RSV).\" Math Biosci 2001;172(2):95–113. https://doi.org/10.1016/S0025-5564(01)00066-9",
   "referenceUrl": "https://doi.org/10.1016/S0025-5564(01)00066-9",
+  "assumptions": [
+    {
+      "text": "Maternal antibodies fully protect newborns until they wane.",
+      "type": "model"
+    },
+    {
+      "text": "Reinfections are less likely (f2) than first infections, but just as infectious and just as long.",
+      "type": "model"
+    },
+    {
+      "text": "Immunity after each infection is temporary; transmission varies with a sine wave over the year.",
+      "type": "model"
+    },
+    {
+      "text": "Births balance background deaths in every compartment, so the population size is constant.",
+      "type": "model"
+    },
+    {
+      "text": "Two infection stages instead of the four in Weber et al. (2001); the paper's fitted b0, b1 and phase were not available.",
+      "type": "simplification"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "30",
@@ -293,6 +315,94 @@
       "output": "",
       "curve": 0,
       "ox": 120,
+      "oy": 270
+    },
+    {
+      "id": "f12",
+      "from": "c2",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu",
+      "output": "",
+      "curve": 0,
+      "ox": 320,
+      "oy": 270
+    },
+    {
+      "id": "f13",
+      "from": "c3",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu",
+      "output": "",
+      "curve": 0,
+      "ox": 520,
+      "oy": 270
+    },
+    {
+      "id": "f14",
+      "from": "c4",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu",
+      "output": "",
+      "curve": 0,
+      "ox": 720,
+      "oy": 270
+    },
+    {
+      "id": "f15",
+      "from": "c5",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu",
+      "output": "",
+      "curve": 0,
+      "ox": 920,
+      "oy": 270
+    },
+    {
+      "id": "f16",
+      "from": "c6",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu",
+      "output": "",
+      "curve": 0,
+      "ox": 1120,
+      "oy": 270
+    },
+    {
+      "id": "f17",
+      "from": "c7",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu",
+      "output": "",
+      "curve": 0,
+      "ox": 1320,
+      "oy": 270
+    },
+    {
+      "id": "f18",
+      "from": "c8",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu",
+      "output": "",
+      "curve": 0,
+      "ox": 1520,
+      "oy": 270
+    },
+    {
+      "id": "f19",
+      "from": "c9",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu",
+      "output": "",
+      "curve": 0,
+      "ox": 1720,
       "oy": 270
     }
   ]

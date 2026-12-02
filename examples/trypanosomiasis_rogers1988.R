@@ -4,6 +4,33 @@
 ## Reference: Rogers DJ (1988). A general model for the African trypanosomiases. Parasitology 97(1):193–212. https://doi.org/10.1017/S0031182000066853 . It is a multi-host, single-vector Ross–Macdonald generalisation with host-specific feeding fractions and…
 ## Source: https://doi.org/10.1017/S0031182000066853
 ##
+## Assumptions:
+##   - Tsetse take a fixed share of blood meals from humans (f_hum) and the rest from
+##     cattle, which act as a reservoir.
+##   - The extrinsic incubation period has two stages, so survival through it is only
+##     approximated.
+##   - Recovered humans and cattle are immune only temporarily.
+##   - Tsetse births balance deaths, so the tsetse population size is constant.
+##   - [simplification] All values are illustrative, chosen within ranges commonly quoted
+##     from Rogers (1988).
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Frequency-dependent: the rate of Sh → Eh (driven by If); Sc → Ec (driven by If); Sf →
+##     Ef1 (driven by Ih, Ic) is divided by a population total, so the number of contacts
+##     per person does not grow with population size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##

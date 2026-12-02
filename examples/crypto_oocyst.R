@@ -3,6 +3,34 @@
 ## Parameter values: 0 of 9 checked against the source; the rest are recalled or illustrative.
 ## Reference: Author-constructed SIRS + environment structure [I]. The dose–response is Haas CN et al., exponential model with r ≈ 0.004 per oocyst (IOWA strain): J Am Water Works Assoc 1996;88(9):131–136 [M]. Giardia exponential r ≈ 0.0199 (Rose, Haas & Regli 1991, Am…
 ##
+## Assumptions:
+##   - People are infected only through the water, with an exponential dose-response in the
+##     number of oocysts swallowed.
+##   - Every infected person sheds oocysts at the same rate; oocysts die at a constant rate,
+##     and water treatment removes a fixed fraction rem_t.
+##   - Immunity is complete while it lasts, then wanes back to full susceptibility.
+##   - Births balance background deaths in every compartment, so the population size is
+##     constant.
+##   - [simplification] The SIRS-plus-environment structure and the transmission scaling are
+##     illustrative; only the dose-response comes from the literature.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Not divided by a population total: the rate of S → I (driven by Oc) grows with the
+##     absolute numbers in the driving compartments (density-dependent mass action, or
+##     another form such as a saturating dose-response).
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##
@@ -14,11 +42,14 @@
 ##   R -> S           : omega_c * R
 ##   (outside) -> Oc  : sh_vol * I
 ##   Oc -> (outside)  : mu_o * Oc
+##   S -> (outside)   : mu_h * S
+##   I -> (outside)   : mu_h * I
+##   R -> (outside)   : mu_h * R
 
 library(deSolve)
 
 # ---- Time ------------------------------------------------------------
-times <- seq(0, 3, by = 0.005)  # days
+times <- seq(0, 1095, by = 2)  # days
 
 # ---- Parameters ------------------------------------------------------
 parameters <- c(
@@ -53,9 +84,9 @@ crypto_oocyst_model <- function(t, state, parameters) {
     R0_cr <- exp_c * r_dose * vol_d * sh_vol * N / (mu_o * (gam_c + mu_h))  # linearised R0 (about 2)
 
     # Rates of change
-    dS <- mu_h * N - lam * S + omega_c * R
-    dI <- lam * S - gam_c * I
-    dR <- gam_c * I - omega_c * R
+    dS <- mu_h * N - lam * S + omega_c * R - mu_h * S
+    dI <- lam * S - gam_c * I - mu_h * I
+    dR <- gam_c * I - omega_c * R - mu_h * R
     dOc <- sh_vol * I - mu_o * Oc
 
     list(c(dS, dI, dR, dOc))

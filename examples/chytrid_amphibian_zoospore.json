@@ -6,6 +6,28 @@
   "description": "Batrachochytrium dendrobatidis in a common toad (Bufo bufo) breeding population.\nStructurally an Anderson & May \"model G\" host–free-living-stage system.\nParameter values: 0 of 11 checked against the source; the rest are recalled or illustrative.",
   "reference": "Mitchell KM, Churcher TS, Garner TWJ, Fisher MC (2008). Persistence of the emerging pathogen Batrachochytrium dendrobatidis outside the amphibian host greatly increases the probability of host extinction. Proc R Soc B 275(1632):329–334",
   "referenceUrl": "https://doi.org/10.1098/rspb.2007.1356",
+  "assumptions": [
+    {
+      "text": "Toads are infected directly and by free-living zoospores, both density-dependent.",
+      "type": "model"
+    },
+    {
+      "text": "Zoospores can grow outside the host (saprobic growth), limited at high density.",
+      "type": "model"
+    },
+    {
+      "text": "All infected toads are alike: there is no variation in zoospore burden and no separate class for infected adults.",
+      "type": "model"
+    },
+    {
+      "text": "Toad births follow logistic growth towards carrying capacity Kz.",
+      "type": "model"
+    },
+    {
+      "text": "Only the functional forms are from the source; the values are illustrative.",
+      "type": "simplification"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "3650",

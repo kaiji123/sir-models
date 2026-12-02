@@ -6,6 +6,20 @@
   "description": "generic emerging infection; awareness/behaviour.\nAwareness is triggered only by prevalence, so the disease-free state has Sa = 0 and the epidemic threshold R0 = beta/gamma is unchanged.\nParameter values: 0 of 5 checked against the source; the rest are recalled or illustrative.",
   "reference": "The concept and qualitative result come from Funk S., Gilad E., Watkins C., Jansen V.A.A. (2009) \"The spread of awareness and its impact on epidemic outbreaks\", PNAS 106(16):6872–6877",
   "referenceUrl": "https://doi.org/10.1073/pnas.0810762106",
+  "assumptions": [
+    {
+      "text": "Susceptibles become aware through contact with infectious people only (rate phi_a * I / N), and forget at a constant rate.",
+      "type": "model"
+    },
+    {
+      "text": "Awareness reduces susceptibility by a fixed factor sigma_a and has no effect on infectious people.",
+      "type": "model"
+    },
+    {
+      "text": "Funk et al. (2009) used a network model with graded awareness levels; this is a simplified well-mixed synthesis with a single awareness level.",
+      "type": "simplification"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "200",

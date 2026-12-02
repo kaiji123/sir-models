@@ -6,6 +6,24 @@
   "description": "generic, limited treatment capacity.\nMass-action (density-dependent) incidence as in the source papers.\nParameter values: 0 of 7 checked against the source; the rest are recalled or illustrative.",
   "reference": "Wang W. & Ruan S. (2004) \"Bifurcations in an epidemic model with constant removal rate of the infectives\", J. Math. Anal. Appl. 291:775–793",
   "referenceUrl": "https://doi.org/10.1016/j.jmaa.2003.11.043",
+  "assumptions": [
+    {
+      "text": "Treatment capacity is limited: the per-capita treatment rate falls as r_max / (1 + alpha_t * I) as cases rise.",
+      "type": "model"
+    },
+    {
+      "text": "Incidence is mass action (beta * I * S), as in the source papers.",
+      "type": "model"
+    },
+    {
+      "text": "Recruitment into S is constant (Lambda), not proportional to population size.",
+      "type": "model"
+    },
+    {
+      "text": "Uses the saturated treatment form of Zhonghua & Yaohong (2009) rather than the constant, piecewise treatment rate of Wang & Ruan (2004).",
+      "type": "simplification"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "3650",

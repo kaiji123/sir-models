@@ -4,6 +4,33 @@
 ## Reference: Gaff HD, Hartley DM, Leahy NP (2007). An epidemiological model of Rift Valley fever. Electron J Differ Equ 2007(115):1–12. Open access: https://ejde.math.txstate.edu/Volumes/2007/115/abstr.html . The abstract confirms two mosquito populations (Aedes, which…
 ## Source: https://ejde.math.txstate.edu/Volumes/2007/115/abstr.html
 ##
+## Assumptions:
+##   - Aedes pass the virus to their eggs (transovarial transmission); Culex do not.
+##   - Eggs hatch only during the yearly flood window and only while adult mosquitoes are
+##     below carrying capacity.
+##   - Humans are dead-end hosts and are left out; livestock recover with lifelong immunity.
+##   - [simplification] The full text could not be fetched, so the equations and all values
+##     are reconstructed or illustrative.
+##   - [simplification] Gaff et al. (2007) has constant parameters; the flood forcing is an
+##     optional extension (set flood_len = 365 to switch it off).
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - Rates change over time only where written as functions of t (flood); everything else
+##     is constant during the run.
+##   - Frequency-dependent: the rate of Sa → Ea (driven by Il); Sc → Ec (driven by Il); Sl →
+##     El (driven by Ia, Ic) is divided by a population total, so the number of contacts per
+##     person does not grow with population size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##

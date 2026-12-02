@@ -6,6 +6,20 @@
   "description": "evolution of virulence; generic parasite.\nWithout superinfection (s_sup = 0) the strain with the highest R0 = b·(Λ/μ)/(μ+v) excludes the other.\nParameter values: 0 of 7 checked against the source; the rest are recalled or illustrative.",
   "reference": "Nowak M.A. & May R.M. (1994) \"Superinfection and the evolution of parasite virulence\", Proc. R. Soc. Lond. B 255:81–89",
   "referenceUrl": "https://doi.org/10.1098/rspb.1994.0012",
+  "assumptions": [
+    {
+      "text": "Only the more virulent strain 1 can superinfect: it takes over hosts infected with strain 2 instantly, never the reverse.",
+      "type": "model"
+    },
+    {
+      "text": "Infected hosts never recover; virulence is the extra death rate (v1, v2) of infected hosts.",
+      "type": "model"
+    },
+    {
+      "text": "Transmission is mass action (b * Y, not divided by N), and new hosts arrive at a constant rate Lambda.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "200",

@@ -5,6 +5,33 @@
 ## Reference: Rivers CM, Lofgren ET, Marathe M, Eubank S, Lewis BL (2014). Modeling the impact of interventions on an epidemic of Ebola in Sierra Leone and Liberia. PLOS Currents Outbreaks, Oct 16 ed
 ## Source: https://doi.org/10.1371/currents.outbreaks.fd38dd85078565450b0be3fcd78f5ccf
 ##
+## Assumptions:
+##   - Transmission happens in the community (I), in hospital (H) and at funerals (Fn), at
+##     separate rates.
+##   - A fixed share theta of cases is hospitalised; the case fatality cfr is the same in
+##     and out of hospital.
+##   - Safe burial ends transmission (Fn to R), and vaccination of susceptibles gives
+##     immediate, lifelong protection.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - Closed population: no births, deaths or migration, so the total N_total stays
+##     constant. Reasonable for a single epidemic that is short compared with a lifetime.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Frequency-dependent: the rate of S → E (driven by I, H, Fn) is divided by a
+##     population total, so the number of contacts per person does not grow with population
+##     size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##

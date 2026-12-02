@@ -2,6 +2,31 @@
 ## Contacts fall by a proportion eff between days t_on and t_off.
 ## Reference: Flaxman et al. (2020), Nature 584:257-261 (concept)
 ##
+## Assumptions:
+##   - Lockdown cuts transmission by the same proportion eff for everyone, switching on and
+##     off instantly at t_on and t_off.
+##   - Adherence does not fade during the lockdown, and contacts return exactly to normal
+##     afterwards.
+##   - The latent period (E) is not infectious.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - Closed population: no births, deaths or migration, so the total N stays constant.
+##     Reasonable for a single epidemic that is short compared with a lifetime.
+##   - Rates change over time only where written as functions of t (contact); everything
+##     else is constant during the run.
+##   - Frequency-dependent: the rate of S → E (driven by I) is divided by a population
+##     total, so the number of contacts per person does not grow with population size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##

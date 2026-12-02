@@ -141,6 +141,15 @@ input[type=color] { width: 44px; height: 32px; padding: 2px; border: 1px solid v
 .card .order { flex: 0 0 auto; display: flex; gap: 2px; }
 .card .order button { padding: 2px 6px; }
 
+.card.assumption.simplification { border-left: 3px solid #D9A441; }
+.card.assumption textarea { resize: vertical; }
+details.prompts { margin: 12px 0 4px; font-size: 13px; }
+details.prompts summary { cursor: pointer; color: var(--accent); }
+.prompt-keys { display: flex; flex-wrap: wrap; gap: 4px; }
+.prompt-keys button { padding: 2px 8px; font-size: 12.5px; }
+ul.implied { margin: 0; padding-left: 18px; font-size: 13px; color: #444; }
+ul.implied li { margin-bottom: 6px; }
+
 .greek-pad { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin-bottom: 10px; background: #fcfbf8; }
 .greek-keys { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 5px; }
 .greek-keys button { position: relative; min-width: 28px; padding: 2px 0; font-size: 14px; line-height: 20px; text-align: center; }
@@ -257,3 +266,8 @@ a.button { text-decoration: none; display: inline-block; }
 .pager-btn[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: #fff; cursor: default; }
 .pager-btn:disabled:not([aria-current]) { opacity: .4; cursor: default; }
 .pager-gap { padding: 0 4px; color: var(--muted); }
+
+/* ---- Library: assumptions ---- */
+.lib-card details.assumptions ul { margin: 6px 0; padding-left: 18px; font-size: 13px; }
+.lib-card details.assumptions li { margin-bottom: 4px; }
+.lib-card details.assumptions .tag { display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: 8px; font-size: 11px; background: #f6e7c4; color: #6b4e0f; }

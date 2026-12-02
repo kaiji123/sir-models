@@ -6,6 +6,24 @@
   "description": "Dengue (DENV, two co-circulating serotypes), tropical urban settings.\nParameter values: 0 of 8 checked against the source; the rest are recalled or illustrative.",
   "reference": "Esteva L, Vargas C (2003). Coexistence of different serotypes of dengue virus. J Math Biol 46:31–47",
   "referenceUrl": "https://doi.org/10.1007/s00285-002-0168-4",
+  "assumptions": [
+    {
+      "text": "Infection with one serotype gives lifelong immunity to it; secondary infections with the other serotype are possible, and immunity after two infections is complete.",
+      "type": "model"
+    },
+    {
+      "text": "Secondary infections are as infectious as primary ones (x_sec = 1, no antibody-dependent enhancement) and last as long.",
+      "type": "model"
+    },
+    {
+      "text": "Mosquitoes have no extrinsic incubation period and stay infectious for life; mosquito recruitment is constant (A_v).",
+      "type": "model"
+    },
+    {
+      "text": "There is no temporary cross-protection between serotypes.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "3650",

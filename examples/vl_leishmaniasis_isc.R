@@ -4,6 +4,33 @@
 ## Reference: Stauch A, Sarkar RR, Picado A, Ostyn B, Sundar S, Rijal S, Boelaert M, Dujardin J-C, Duerr H-P (2011). Visceral leishmaniasis in the Indian subcontinent: modelling epidemiology and control. PLoS NTD 5(11):e1405
 ## Source: https://doi.org/10.1371/journal.pntd.0001405
 ##
+## Assumptions:
+##   - Transmission is anthroponotic: sandflies are infected only by humans, with no animal
+##     reservoir.
+##   - Asymptomatic infections are weakly infectious but numerous; people with kala-azar,
+##     under treatment or with PKDL are more infectious.
+##   - Immunity after recovery wanes slowly.
+##   - Sandfly births balance deaths, so the sandfly population size is constant.
+##   - [simplification] Stauch et al. (2011) split infection into several serological and
+##     PCR stages; they are merged into Ah here, and all values are illustrative.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Frequency-dependent: the rate of Sh → Ah (driven by If); Sf → Ef (driven by Ah, Kh,
+##     Tx, Ph) is divided by a population total, so the number of contacts per person does
+##     not grow with population size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##

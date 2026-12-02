@@ -6,6 +6,24 @@
   "description": "HIV, heterogeneous sexual activity.\nParameter values: 0 of 10 checked against the source; the rest are recalled or illustrative.",
   "reference": "The core-group concept and the mixing structure come from Hethcote HW, Yorke JA. Gonorrhea Transmission Dynamics and Control. Lecture Notes in Biomathematics 56, Springer, 1984",
   "referenceUrl": "https://doi.org/10.1007/978-3-662-07544-9",
+  "assumptions": [
+    {
+      "text": "Two sexual-activity groups mix partly within their own group (eps_mix) and partly at random in proportion to partner numbers.",
+      "type": "model"
+    },
+    {
+      "text": "People with AIDS have no sexual partners, and people on ART are much less infectious (eps_art).",
+      "type": "model"
+    },
+    {
+      "text": "AIDS deaths are replaced by new susceptibles, a fixed share f_h of them high-activity.",
+      "type": "model"
+    },
+    {
+      "text": "One sex: the model does not separate men and women.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "60",

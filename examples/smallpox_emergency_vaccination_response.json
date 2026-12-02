@@ -6,6 +6,24 @@
   "description": "Smallpox, human; emergency public-health vaccination response.\nThis is a public-health response-logistics model: the policy question it answers is whether contact-traced vaccination or population-wide vaccination averts more deaths given a finite daily vaccination capacity.\nParameter values: 0 of 11 checked against the source; the rest are recalled or illustrative.",
   "reference": "Kaplan EH, Craft DL, Wein LM (2002). Emergency response to a smallpox attack: the case for mass vaccination. PNAS 99(16):10935–10940",
   "referenceUrl": "https://doi.org/10.1073/pnas.162282799",
+  "assumptions": [
+    {
+      "text": "Only infectious people in the community transmit; isolated people (Q) do not.",
+      "type": "model"
+    },
+    {
+      "text": "Vaccination starts on day tau_v and is limited to cap doses a day; doses go to susceptible and latent people.",
+      "type": "model"
+    },
+    {
+      "text": "Vaccine protection is immediate; it protects most susceptibles (eps_pre) and half of the already infected (eps_post), however long ago they were infected.",
+      "type": "model"
+    },
+    {
+      "text": "Kaplan et al. (2002) is a much richer queueing model with tracing queues, staffing and separate disease stages; this keeps only the capacity limit and the ring-versus-mass contrast.",
+      "type": "simplification"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "180",

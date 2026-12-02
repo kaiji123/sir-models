@@ -6,6 +6,28 @@
   "description": "Neisseria meningitidis C (applies to Hib with relabelling).\nParameter values: 0 of 10 checked against the source; the rest are recalled or illustrative.",
   "reference": "Trotter CL, Gay NJ, Edmunds WJ. \"Dynamic models of meningococcal carriage, disease, and the impact of serogroup C conjugate vaccination.\" Am J Epidemiol 2005;162:89–100. https://doi.org/10.1093/aje/kwi160 (record: https://researchonline.lshtm.ac.uk/6806/)",
   "referenceUrl": "https://doi.org/10.1093/aje/kwi160",
+  "assumptions": [
+    {
+      "text": "The conjugate vaccine protects against carriage (ve_c), not only disease, so it reduces transmission and gives herd protection.",
+      "type": "model"
+    },
+    {
+      "text": "Invasive disease is a fixed small fraction (ccr) of new carriage acquisitions and does not affect transmission.",
+      "type": "model"
+    },
+    {
+      "text": "Carriers are not vaccinated.",
+      "type": "model"
+    },
+    {
+      "text": "Births balance background deaths in every compartment, so the population size is constant.",
+      "type": "model"
+    },
+    {
+      "text": "Trotter et al. (2005) is age-structured; here there is one group, and only R0 is taken from the paper.",
+      "type": "simplification"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "30",
@@ -251,6 +273,39 @@
       "output": "",
       "curve": 0,
       "ox": 120,
+      "oy": 270
+    },
+    {
+      "id": "f12",
+      "from": "c2",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu",
+      "output": "",
+      "curve": 0,
+      "ox": 320,
+      "oy": 270
+    },
+    {
+      "id": "f13",
+      "from": "c3",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu",
+      "output": "",
+      "curve": 0,
+      "ox": 520,
+      "oy": 270
+    },
+    {
+      "id": "f14",
+      "from": "c4",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu",
+      "output": "",
+      "curve": 0,
+      "ox": 720,
       "oy": 270
     }
   ]

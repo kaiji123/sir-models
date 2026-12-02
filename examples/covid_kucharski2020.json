@@ -6,6 +6,24 @@
   "description": "COVID-19.\nParameter values: 0 of 7 checked against the source; the rest are recalled or illustrative.",
   "reference": "Kucharski AJ, Russell TW, Diamond C, Liu Y, Edmunds J, Funk S, Eggo RM; CMMID COVID-19 working group. \"Early dynamics of transmission and control of COVID-19: a mathematical modelling study.\" Lancet Infect Dis 2020;20:553–558.…",
   "referenceUrl": "https://doi.org/10.1016/S1473-3099(20)30144-4",
+  "assumptions": [
+    {
+      "text": "Incubation and infectious periods follow Erlang (shape 2) distributions.",
+      "type": "model"
+    },
+    {
+      "text": "Transmission drops from R_pre to R_post in one step on day t_switch (travel restrictions in Wuhan).",
+      "type": "model"
+    },
+    {
+      "text": "A fixed share p_rep of cases is reported, after a mean delay rep_delay from symptom onset; Qr and Cr are bookkeeping and do not transmit.",
+      "type": "model"
+    },
+    {
+      "text": "The original was stochastic, with the transmission rate following geometric Brownian motion and an observation model for exported cases; here it is a single step change.",
+      "type": "simplification"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "120",

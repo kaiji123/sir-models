@@ -2,6 +2,32 @@
 ## Children and adults with a who-acquires-infection-from-whom (WAIFW) matrix and ageing.
 ## Reference: Anderson & May (1991), Infectious Diseases of Humans, ch. 9; Keeling & Rohani (2008), Modeling Infectious Diseases in Humans and Animals, §3.1
 ##
+## Assumptions:
+##   - Mixing between children and adults is described by a fixed WAIFW matrix of four
+##     transmission rates.
+##   - Children age into adults at a constant rate, so time spent as a child is
+##     exponentially distributed rather than a fixed 15 years.
+##   - Adult mortality (mu_a) is set so that deaths balance births and the total population
+##     stays constant.
+##   - Recovery gives lifelong immunity in both age groups.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Frequency-dependent: the rate of Sc → Ic (driven by Ic, Ia); Sa → Ia (driven by Ic,
+##     Ia) is divided by a population total, so the number of contacts per person does not
+##     grow with population size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##

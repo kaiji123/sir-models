@@ -6,6 +6,28 @@
   "description": "Tuberculosis.\nParameter values: 0 of 14 checked against the source; the rest are recalled or illustrative.",
   "reference": "Dye C, Williams BG. \"Criteria for the control of drug-resistant tuberculosis.\" PNAS 2000;97:8180–8185",
   "referenceUrl": "https://doi.org/10.1073/pnas.140102797",
+  "assumptions": [
+    {
+      "text": "One drug-sensitive and one MDR strain; MDR transmits less well by a fixed factor fit_r.",
+      "type": "model"
+    },
+    {
+      "text": "Latent infection or past disease gives partial protection (x_prot) against reinfection.",
+      "type": "model"
+    },
+    {
+      "text": "Resistance is acquired during treatment of drug-sensitive TB at a fixed rate; MDR treatment is less successful.",
+      "type": "model"
+    },
+    {
+      "text": "Everyone dies at the background rate mu, and people with active TB also at mu_tb; births replace all deaths, so the population size is constant.",
+      "type": "model"
+    },
+    {
+      "text": "Cohen & Murray (2004) had three strains (sensitive, unfit MDR, fit MDR); this has one MDR strain.",
+      "type": "simplification"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "200",
@@ -317,6 +339,61 @@
       "output": "",
       "curve": 0,
       "ox": 520,
+      "oy": 350
+    },
+    {
+      "id": "f16",
+      "from": "c5",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu + mu_tb",
+      "output": "",
+      "curve": 0,
+      "ox": 920,
+      "oy": 350
+    },
+    {
+      "id": "f17",
+      "from": "c1",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu",
+      "output": "",
+      "curve": 0,
+      "ox": 120,
+      "oy": 350
+    },
+    {
+      "id": "f18",
+      "from": "c2",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu",
+      "output": "",
+      "curve": 0,
+      "ox": 320,
+      "oy": 270
+    },
+    {
+      "id": "f19",
+      "from": "c3",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu",
+      "output": "",
+      "curve": 0,
+      "ox": 320,
+      "oy": 430
+    },
+    {
+      "id": "f20",
+      "from": "c6",
+      "to": null,
+      "kind": "per_capita",
+      "rate": "mu",
+      "output": "",
+      "curve": 0,
+      "ox": 720,
       "oy": 350
     }
   ]

@@ -6,6 +6,20 @@
   "description": "SIR with disease-induced deaths. D is excluded from the living population N.",
   "reference": "Keeling & Rohani (2008), Modeling Infectious Diseases in Humans and Animals, §2.2",
   "referenceUrl": "",
+  "assumptions": [
+    {
+      "text": "Death and recovery end the infectious period at the same rate: deaths happen after the same average time as recoveries.",
+      "type": "model"
+    },
+    {
+      "text": "The dead do not transmit.",
+      "type": "model"
+    },
+    {
+      "text": "A fixed proportion cfr of infections is fatal, whatever the age or health of the person.",
+      "type": "model"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "200",

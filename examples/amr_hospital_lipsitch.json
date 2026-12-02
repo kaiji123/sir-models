@@ -6,6 +6,28 @@
   "description": "nosocomial antibiotic-resistant bacteria (e.g. VRE, MRSA).\nTotal admissions equal total discharges, so N is constant.\nParameter values: 0 of 8 checked against the source; the rest are recalled or illustrative.",
   "reference": "Lipsitch M., Bergstrom C.T., Levin B.R. (2000) \"The epidemiology of antibiotic resistance in hospitals: paradoxes and prescriptions\", PNAS 97(4):1938–1943",
   "referenceUrl": "https://doi.org/10.1073/pnas.97.4.1938",
+  "assumptions": [
+    {
+      "text": "Each patient is colonised by at most one strain; colonisation does not cause disease or change length of stay.",
+      "type": "model"
+    },
+    {
+      "text": "A fixed share of admissions already carries each strain (m_s, m_r), whatever happens inside the hospital.",
+      "type": "model"
+    },
+    {
+      "text": "Drug 1 clears only the sensitive strain; drug 2 clears both. Both strains transmit equally well.",
+      "type": "model"
+    },
+    {
+      "text": "Admissions exactly equal discharges, so the number of patients is constant.",
+      "type": "model"
+    },
+    {
+      "text": "The structure was reconstructed from memory of Lipsitch et al. (2000) and not checked against the paper.",
+      "type": "simplification"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "365",

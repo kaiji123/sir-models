@@ -4,6 +4,33 @@
 ## Reference: Codeço CT. Endemic and epidemic dynamics of cholera: the role of the aquatic reservoir. BMC Infect Dis 2001;1:1
 ## Source: https://doi.org/10.1186/1471-2334-1-1
 ##
+## Assumptions:
+##   - People are infected only from the water; there is no direct person-to-person
+##     transmission.
+##   - The probability of infection follows a saturating dose-response a * B / (K + B),
+##     where K is the dose that infects half of those exposed.
+##   - Every infected person sheds bacteria into the water at the same rate e; bacteria
+##     cannot multiply in the water (net loss rate -nb_mb).
+##   - [simplification] Adds a recovered compartment R for bookkeeping; the original has
+##     only S and I with a constant human population.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Not divided by a population total: the rate of S → I (driven by B) grows with the
+##     absolute numbers in the driving compartments (density-dependent mass action, or
+##     another form such as a saturating dose-response).
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##

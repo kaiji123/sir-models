@@ -4,6 +4,35 @@
 ## Reference: Granich RM, Gilks CF, Dye C, De Cock KM, Williams BG. Universal voluntary HIV testing with immediate antiretroviral therapy as a strategy for elimination of HIV transmission: a mathematical model. Lancet 2009;373(9657):48–57
 ## Source: https://doi.org/10.1016/S0140-6736(08)61697-9
 ##
+## Assumptions:
+##   - Untreated infection passes through four stages of equal mean length; people on ART
+##     progress more slowly.
+##   - People on ART are 99% less infectious (eps_art).
+##   - Transmission falls as prevalence rises (exp(-alpha_h * P)), standing in for
+##     heterogeneity in risk.
+##   - From t_start, everyone with HIV starts ART at the same rate whatever their stage;
+##     dropout returns them to the same stage.
+##   - All HIV deaths are replaced by new susceptible adults.
+##   - [simplification] The exp(-alpha * P^n) heterogeneity term is recalled from Granich et
+##     al. and not checked against the paper; all values are illustrative.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - Rates change over time only where written as functions of t (tau_t); everything else
+##     is constant during the run.
+##   - Frequency-dependent: the rate of S → I1 (driven by I1, I2, I3, I4, A1, A2, A3, A4) is
+##     divided by a population total, so the number of contacts per person does not grow
+##     with population size.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##

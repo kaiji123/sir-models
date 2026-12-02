@@ -5,6 +5,32 @@
 ## Reference: Iwami S, Takeuchi Y, Liu X (2007). Avian–human influenza epidemic model. Mathematical Biosciences 207(1):1–25
 ## Source: https://doi.org/10.1016/j.mbs.2006.08.001
 ##
+## Assumptions:
+##   - Birds use mass-action (density-dependent) incidence with constant recruitment.
+##   - Humans infected with the avian strain are a dead end; the strain mutates within them
+##     (rate nu) into a human-transmissible strain.
+##   - There are no latent periods.
+##   - [simplification] All values are illustrative; the paper's parameter table was not
+##     retrieved.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Not divided by a population total: the rate of Sa → Ia (driven by Ia); S → Ii (driven
+##     by Ia); S → Im (driven by Im) grows with the absolute numbers in the driving
+##     compartments (density-dependent mass action, or another form such as a saturating
+##     dose-response).
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##
@@ -23,6 +49,7 @@
 ##   Im -> D          : delta_m * Im
 ##   Im -> (outside)  : mu_h * Im
 ##   S -> (outside)   : mu_h * S
+##   R -> (outside)   : mu_h * R
 
 library(deSolve)
 
@@ -78,7 +105,7 @@ h5n1_poultry_human_iwami_model <- function(t, state, parameters) {
     dS <- ch - lambda_ah * S - lambda_m * S - mu_h * S
     dIi <- lambda_ah * S - nu * Ii - (mu_h + delta_i) * Ii
     dIm <- lambda_m * S + nu * Ii - gamma_m * Im - delta_m * Im - mu_h * Im
-    dR <- gamma_m * Im
+    dR <- gamma_m * Im - mu_h * R
     dD <- delta_m * Im
 
     list(c(dSa, dIa, dS, dIi, dIm, dR, dD))

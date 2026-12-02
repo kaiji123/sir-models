@@ -4,6 +4,35 @@
 ## Reference: Whittles LK, White PJ, Didelot X. Estimating the fitness cost and benefit of cefixime resistance in Neisseria gonorrhoeae to inform prescription policy: a modelling study. PLoS Med 2017;14(10):e1002416
 ## Source: https://doi.org/10.1371/journal.pmed.1002416
 ##
+## Assumptions:
+##   - Both strains are equally transmissible; resistance costs only through a different
+##     natural clearance rate (alpha_r).
+##   - A fixed share pi_cef of symptomatic cases is treated with cefixime, which fails for a
+##     share phi_f of resistant infections.
+##   - Infection gives no immunity, and everyone has the same sexual behaviour.
+##   - All infected states (incubating, symptomatic, asymptomatic and treated) are equally
+##     infectious.
+##   - [simplification] The original model is stochastic; this is its deterministic
+##     analogue.
+##   - [simplification] Which compartments are infectious could not be confirmed from the
+##     main text; all are assumed to be.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - Closed population: no births, deaths or migration, so the total N stays constant.
+##     Reasonable for a single epidemic that is short compared with a lifetime.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##

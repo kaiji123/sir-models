@@ -5,25 +5,61 @@
 ## Reference: Hou Q, Sun X, Zhang J, Liu Y, Wang Y, Jin Z (2013). Modeling the transmission dynamics of sheep brucellosis in Inner Mongolia Autonomous Region, China. Mathematical Biosciences 242(1):51–58
 ## Source: https://doi.org/10.1016/j.mbs.2012.11.012
 ##
+## Assumptions:
+##   - Sheep are infected both directly and from Brucella in the environment; the two routes
+##     add up.
+##   - Humans are a dead end: they are infected by sheep and the environment, but never
+##     infect anyone.
+##   - Humans recover to susceptible, not immune; some acute infections become chronic.
+##   - Sheep recruitment is constant and all sheep leave at rate mu_s; humans die at rate
+##     mu_h and are not replaced.
+##   - [simplification] Neither paper's full parameter table was retrieved; the values are
+##     illustrative.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - No births or immigration into N_total (Sh, Eh, Iah, Ich): it can only fall, and no
+##     new susceptibles are added.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Not divided by a population total: the rate of Ss → Es (driven by Is, W); Sh → Eh
+##     (driven by Is, W) grows with the absolute numbers in the driving compartments
+##     (density-dependent mass action, or another form such as a saturating dose-response).
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##
 ## Compartments: Ss, Es, Is, Vs, W, Sh, Eh, Iah, Ich
 ## Flows (time unit: years):
-##   (outside) -> Ss  : As
-##   Ss -> Es         : lambda_s * Ss
-##   Ss -> Vs         : nu_s * Ss
-##   Vs -> Ss         : wane_s * Vs
-##   Es -> Is         : sigma_s * Es
-##   Ss -> (outside)  : mu_s * Ss
-##   (outside) -> W   : shed * Is
-##   W -> (outside)   : (decay + disinf) * W
-##   Sh -> Eh         : lambda_h * Sh
-##   Eh -> Iah        : sigma_h * Eh
-##   Iah -> Ich       : chron * Iah
-##   Iah -> Sh        : gamma_a * Iah
-##   Ich -> Sh        : gamma_c * Ich
-##   Sh -> (outside)  : mu_h * Sh
+##   (outside) -> Ss   : As
+##   Ss -> Es          : lambda_s * Ss
+##   Ss -> Vs          : nu_s * Ss
+##   Vs -> Ss          : wane_s * Vs
+##   Es -> Is          : sigma_s * Es
+##   Ss -> (outside)   : mu_s * Ss
+##   Es -> (outside)   : mu_s * Es
+##   Is -> (outside)   : mu_s * Is
+##   Vs -> (outside)   : mu_s * Vs
+##   (outside) -> W    : shed * Is
+##   W -> (outside)    : (decay + disinf) * W
+##   Sh -> Eh          : lambda_h * Sh
+##   Eh -> Iah         : sigma_h * Eh
+##   Iah -> Ich        : chron * Iah
+##   Iah -> Sh         : gamma_a * Iah
+##   Ich -> Sh         : gamma_c * Ich
+##   Sh -> (outside)   : mu_h * Sh
+##   Eh -> (outside)   : mu_h * Eh
+##   Iah -> (outside)  : mu_h * Iah
+##   Ich -> (outside)  : mu_h * Ich
 
 library(deSolve)
 
@@ -80,14 +116,14 @@ brucellosis_sheep_human_environment_model <- function(t, state, parameters) {
 
     # Rates of change
     dSs <- As - lambda_s * Ss - nu_s * Ss + wane_s * Vs - mu_s * Ss
-    dEs <- lambda_s * Ss - sigma_s * Es
-    dIs <- sigma_s * Es
-    dVs <- nu_s * Ss - wane_s * Vs
+    dEs <- lambda_s * Ss - sigma_s * Es - mu_s * Es
+    dIs <- sigma_s * Es - mu_s * Is
+    dVs <- nu_s * Ss - wane_s * Vs - mu_s * Vs
     dW <- shed * Is - (decay + disinf) * W
     dSh <- -lambda_h * Sh + gamma_a * Iah + gamma_c * Ich - mu_h * Sh
-    dEh <- lambda_h * Sh - sigma_h * Eh
-    dIah <- sigma_h * Eh - chron * Iah - gamma_a * Iah
-    dIch <- chron * Iah - gamma_c * Ich
+    dEh <- lambda_h * Sh - sigma_h * Eh - mu_h * Eh
+    dIah <- sigma_h * Eh - chron * Iah - gamma_a * Iah - mu_h * Iah
+    dIch <- chron * Iah - gamma_c * Ich - mu_h * Ich
 
     list(c(dSs, dEs, dIs, dVs, dW, dSh, dEh, dIah, dIch), c(CHh_rate = CHh_rate))
   })

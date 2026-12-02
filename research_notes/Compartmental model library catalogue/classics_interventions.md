@@ -415,9 +415,10 @@ All 17 models below fit the flow format with at most 9 compartments. Each spec l
   - `gamma2` = 1/7 (1/day) — recovery, strain 2 — illustrative
   - `sigma12` = 0.5 (–) — susceptibility to strain 2 after strain 1 (1 = no cross-immunity, 0 = full) — illustrative
   - `sigma21` = 0.5 (–) — susceptibility to strain 1 after strain 2 — illustrative
+  - `imp` = 1/365 (1/day) — imported infections of each strain (about 1 a year); keeps the troughs between epidemics above zero so the 50-year run stays solvable — illustrative
 - Derived variables:
-  - `lambda1` = beta1*(I1 + J1)/N
-  - `lambda2` = beta2*(I2 + J2)/N
+  - `lambda1` = (beta1*(I1 + J1) + imp)/N
+  - `lambda2` = (beta2*(I2 + J2) + imp)/N
 - Flows:
   - ` > S : mu*N` (absolute)
   - `S > I1 : lambda1`

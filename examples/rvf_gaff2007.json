@@ -6,6 +6,28 @@
   "description": "Rift Valley fever, East Africa (Kenya-type floodplain).\nParameter values: 0 of 24 checked against the source; the rest are recalled or illustrative.",
   "reference": "Gaff HD, Hartley DM, Leahy NP (2007). An epidemiological model of Rift Valley fever. Electron J Differ Equ 2007(115):1–12. Open access: https://ejde.math.txstate.edu/Volumes/2007/115/abstr.html . The abstract confirms two mosquito populations (Aedes, which…",
   "referenceUrl": "https://ejde.math.txstate.edu/Volumes/2007/115/abstr.html",
+  "assumptions": [
+    {
+      "text": "Aedes pass the virus to their eggs (transovarial transmission); Culex do not.",
+      "type": "model"
+    },
+    {
+      "text": "Eggs hatch only during the yearly flood window and only while adult mosquitoes are below carrying capacity.",
+      "type": "model"
+    },
+    {
+      "text": "Humans are dead-end hosts and are left out; livestock recover with lifelong immunity.",
+      "type": "model"
+    },
+    {
+      "text": "The full text could not be fetched, so the equations and all values are reconstructed or illustrative.",
+      "type": "simplification"
+    },
+    {
+      "text": "Gaff et al. (2007) has constant parameters; the flood forcing is an optional extension (set flood_len = 365 to switch it off).",
+      "type": "simplification"
+    }
+  ],
   "time": {
     "start": "0",
     "stop": "730",

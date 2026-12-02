@@ -4,6 +4,34 @@
 ## Reference: Structure after Holt J, Davis S, Leirs H. A model of leptospirosis infection in an African rodent to determine risk to humans: seasonal fluctuations and the impact of rodent control. Acta Trop 2006;99(2–3):218–225
 ## Source: https://doi.org/10.1016/j.actatropica.2006.08.003
 ##
+## Assumptions:
+##   - Humans are dead-end hosts: they are infected from the environment and never transmit.
+##   - Infected rodents shed for life; rodents are infected both directly and from the
+##     environment.
+##   - Rodent births are logistic (the term can go negative above K_r).
+##   - Human immunity wanes; human births balance background deaths, and leptospirosis
+##     deaths come on top.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - All parameters are constant in time: no seasonality, interventions or behaviour
+##     change during the run.
+##   - Frequency-dependent: the rate of Sr → Ir (driven by Ir, Bl) is divided by a
+##     population total, so the number of contacts per person does not grow with population
+##     size.
+##   - Not divided by a population total: the rate of Sh → Ih (driven by Bl) grows with the
+##     absolute numbers in the driving compartments (density-dependent mass action, or
+##     another form such as a saturating dose-response).
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##
@@ -20,11 +48,14 @@
 ##   Ih -> Rh         : gam_h * Ih
 ##   Ih -> (outside)  : cfr_h * Ih
 ##   Rh -> Sh         : omega_h * Rh
+##   Sh -> (outside)  : mu_h * Sh
+##   Ih -> (outside)  : mu_h * Ih
+##   Rh -> (outside)  : mu_h * Rh
 
 library(deSolve)
 
 # ---- Time ------------------------------------------------------------
-times <- seq(0, 5, by = 0.005)  # days
+times <- seq(0, 1825, by = 2)  # days
 
 # ---- Parameters ------------------------------------------------------
 parameters <- c(
@@ -64,9 +95,9 @@ lepto_rodent_env_model <- function(t, state, parameters) {
     envB <- Bl / (K_b + Bl)
 
     # Rates of change
-    dSh <- mu_h * N - be_h * envB * Sh + omega_h * Rh
-    dIh <- be_h * envB * Sh - gam_h * Ih - cfr_h * Ih
-    dRh <- gam_h * Ih - omega_h * Rh
+    dSh <- mu_h * N - be_h * envB * Sh + omega_h * Rh - mu_h * Sh
+    dIh <- be_h * envB * Sh - gam_h * Ih - cfr_h * Ih - mu_h * Ih
+    dRh <- gam_h * Ih - omega_h * Rh - mu_h * Rh
     dSr <- b_r * Nr * (1 - Nr / K_r) - (bd_r * Ir / Nr + be_r * envB) * Sr - mu_r * Sr
     dIr <- (bd_r * Ir / Nr + be_r * envB) * Sr - mu_r * Ir
     dBl <- sh_r * Ir - del_b * Bl

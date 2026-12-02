@@ -4,6 +4,37 @@
 ## Reference: Giordano G, Blanchini F, Bruno R, Colaneri P, Di Filippo A, Di Matteo A, Colaneri M. "Modelling the COVID-19 epidemic and implementation of population-wide interventions in Italy." Nat Med 2020;26:855–860. https://doi.org/10.1038/s41591-020-0883-7
 ## Source: https://doi.org/10.1038/s41591-020-0883-7
 ##
+## Assumptions:
+##   - Undetected and detected infections transmit at different rates: diagnosis cuts
+##     transmission.
+##   - Transmission and diagnosis rates change in steps on fixed days (3 and 11), standing
+##     in for Italian lockdown measures.
+##   - Only people in intensive care (Th) can die, and recovery gives immunity: no
+##     reinfection.
+##   - No births and no deaths from other causes; all rates are divided by the constant
+##     Npop, including the dead.
+##   - [simplification] Values are from the arXiv preprint; the published Nature Medicine
+##     version uses somewhat different ones.
+##
+## Implied by the equations:
+##   - Deterministic: the equations follow average behaviour in a large population. Chance
+##     events (an outbreak dying out by luck, extinction at small numbers) are not modelled,
+##     and compartments can hold fractions of individuals.
+##   - Within each compartment all individuals are identical and mix at random. Differences
+##     between individuals (age, risk, place) exist only where the diagram splits them into
+##     separate compartments.
+##   - Per-capita flows are memoryless: the chance of leaving a compartment does not depend
+##     on how long someone has been in it. With a constant rate r the time spent there is
+##     exponentially distributed with mean 1/r; a chain of compartments gives a more
+##     realistic, peaked duration.
+##   - No births or immigration into N (S, Iu, Dg, A, Rd, Th, H): it can only fall, and no
+##     new susceptibles are added.
+##   - Rates change over time only where written as functions of t (alpha_v, gamma_v, bd_v,
+##     eps_v); everything else is constant during the run.
+##   - Not divided by a population total: the rate of S → Iu (driven by Iu, Dg, A, Rd) grows
+##     with the absolute numbers in the driving compartments (density-dependent mass action,
+##     or another form such as a saturating dose-response).
+##
 ## Generated from a compartmental model diagram (model format v1).
 ## Regenerating from the same diagram always gives this exact file.
 ##
